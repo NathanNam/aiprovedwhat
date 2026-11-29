@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How slow can fictitious play be? Google’s Cogentic claim | AI Proved What?</title>
+<meta name="description" content="A paper from Google’s Cogentic harness claims zero-sum games of quadratic size on which fictitious play converges as slowly as T^(−1/(d+1)); a concurrent paper by Abernethy, Lazarsfeld and Wibisono reached the same rates seven weeks earlier, with smaller games, a tight bound and Lean. Not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/go09-fictitious-play-slow-convergence/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="How slow can fictitious play be?">
+<meta property="og:description" content="A paper from Google’s Cogentic harness claims zero-sum games of quadratic size on which fictitious play converges as slowly as T^(−1/(d+1)); a concurrent paper by Abernethy, Lazarsfeld and Wibisono reached the same rates seven weeks earlier, with smaller games, a tight bound and Lean. Not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/go09-fictitious-play-slow-convergence/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/go09-fictitious-play-slow-convergence/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="GO09: fictitious play, how slow can it converge? Next to the title, our run of fictitious play on rock-paper-scissors: the players’ running scores spiral outward in a triangle; above it, the rate T to the minus one over d plus one.">
+<meta name="twitter:image:alt" content="GO09: fictitious play, how slow can it converge? Next to the title, our run of fictitious play on rock-paper-scissors: the players’ running scores spiral outward in a triangle; above it, the rate T to the minus one over d plus one.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">GO09 (Specials; Google Cogentic, posted before the six papers of <a href="../../specials/#go01-06-cogentic-2026-11-25">GO01–GO06</a>; see also <a href="../go06-nash-equilibrium-one-fifth/">GO06</a> and <a href="../go08-correlated-equilibria-convex-games/">GO08</a>), November 2026</p>
+<h1>How slow can fictitious play be?</h1>
+<p class="subtitle">A 32-page paper whose footnote says its main result was entirely obtained by Google’s Cogentic agent (Gemini 4) claims zero-sum games of quadratic size on which fictitious play converges as slowly as T^(−1/(d+1)). Three researchers, working with AI models, posted the same rates seven weeks earlier, with smaller games, a tight bound and a Lean proof. No Lean and no human check are mentioned for this paper.</p>
+
+<div class="player" data-youtube="JBn7Nf0RFzE" data-title="GO09: How slow can fictitious play be?">
+  <a href="https://youtu.be/JBn7Nf0RFzE">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play GO09: fictitious play, how slow can it converge? Next to the title, our run of fictitious play on rock-paper-scissors: the players’ running scores spiral outward in a triangle; above it, the rate T to the minus one over d plus one.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">8:38. English captions available. The video loads from YouTube when you press play.</p>
+
+<p>AI Proved What? is independent and not affiliated with Google.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/JBn7Nf0RFzE?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/JBn7Nf0RFzE?t=173" data-t="173"><span class="t">2:53</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/JBn7Nf0RFzE?t=309" data-t="309"><span class="t">5:09</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/JBn7Nf0RFzE?t=435" data-t="435"><span class="t">7:15</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>This is GO09, the second of four earlier Specials on papers from Google’s Cogentic. It went up on November 24, at 00:40 UTC, the day before the six papers of GO01 to GO06; in California it was still November 23. The paper has no author line. A footnote says the main result was entirely obtained by Cogentic, using Gemini 4 as the base model. It mentions no Lean, and says nothing else about human involvement. Google is not affiliated with this series. The topic is learning in games: how slowly the oldest learning rule for zero-sum games, fictitious play, can approach equilibrium. One thing up front: three researchers, working with AI models, posted the same rate seven weeks earlier. So what is the question?</p>
+<p>Take rock-paper-scissors. Both players start with nothing. In every round, each player plays the best reply to everything the other has played so far, and breaks ties by taking the first option. That is fictitious play, proposed by George Brown around 1950. Run it, and both players make the same move every round: rock once, paper three times, scissors five times, rock seven times, in ever longer runs. The running scores spiral outward. Meanwhile the frequencies of play approach 1/3 each, the equilibrium. How close are they? The duality gap measures it: how much the two players together could gain if each switched from its own average play to a best reply against the other’s. In our run, the gap shrinks like 4/3 over the square root of the number of rounds: at a million rounds, about 0.0013.</p>
+<p>In 1951, Julia Robinson proved that fictitious play always converges in two-player zero-sum games. Her argument, Shapiro showed in 1958, gives a rate: the gap shrinks at least like T^(−1/(N−2)), where N counts both players’ strategies. For big games, that is very slow. In 1959, Samuel Karlin conjectured that the true rate is always 1/√T, as in rock-paper-scissors. In 2014, Daskalakis and Pan refuted a strong form: with ties broken adversarially, the identity game with n strategies per player can converge as slowly as T^(−1/n). With fixed, first-option ties, Abernethy, Lai and Wibisono showed in 2021 that those diagonal games are fast again. Then in 2025, Yuanhao Wang refuted the weak form: a 10-by-10 game, built from three linked copies of rock-paper-scissors, with no ties after the first round, and a gap shrinking only like T to the minus 1/3. The question, as the paper puts it: how does the exponent shrink as games grow? Stacking Wang’s three copies level by level would need games growing like 3^d.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>The claim. The paper has 32 pages and is dated November 24. Its theorem: for every whole number d, an explicit zero-sum game, with payoffs between minus one and one and the same strategies for both players, 2d² + 7d − 5 each. Fictitious play from zero, breaking ties by the first option, plays strategy one in round one, and after that every best reply is unique: no ties ever. And from some round on, the gap is at least a constant times T^(−1/(d+1)). So with N strategies in all, the exponent shrinks like 1/√N: games of quadratic size, not exponential. At d = 1, the game has 4 strategies per player and the rate is Karlin’s own. The first case slower than Karlin is d = 2, with 17 per player, at T to the minus 1/3: the rate Wang reached with 10.</p>
+<p>In the paper’s words (Theorem 1, p. 3): for every integer d ≥ 1 there is an explicit rational skew-symmetric payoff matrix A_d ∈ [−1, 1]^(n_d×n_d) with n_d = 2d² + 7d − 5 (total strategy count N_d = 4d² + 14d − 10) such that simultaneous discrete-time fictitious play on A_d initialized at (0, 0) with fixed lexicographic tie-breaking is strictly tie-free at every round t ≥ 2 (after the initialization step i₁ = j₁ = 1), and there are explicit constants κ_d &gt; 0 and T₀(d) with Gap(x̄_T, ȳ_T) ≥ κ_d T^(−1/(d+1)) for every T ≥ T₀(d); so α_d = 1/(d+1) = Θ(N_d^(−1/2)). The paper adds: “We do not claim that this rate is the slowest possible.”</p>
+</section>
+
+<section aria-labelledby="new">
+<h2 id="new">The concurrent paper, and what is not claimed</h2>
+<p>Now the concurrent work. On October 6, Jacob Abernethy, John Lazarsfeld and Andre Wibisono posted Arbitrarily Slow Polynomial Convergence of Fictitious Play, on arXiv. Their games reach the same rates with fewer strategies, for every d of two or more: 11 per player instead of 17, then 20 instead of 34. A variant of theirs is smaller still: 7 per player at T to the minus 1/3. Their bound is tight, from above and below, and in November they added a Lean formalization. Their paper says the results came from extensive interaction with ChatGPT and an early internal version of Gemini 4 Pro, and that they had learned the Cogentic team had a similar result. The Cogentic paper cites them as concurrent and independent work, and says plainly that their games are smaller and their bound tight. So this is an independent second proof, in order of posting; it is not the first public one. Not claimed: that fictitious play fails to converge; Robinson’s theorem stands. That these games are the slowest possible; whether the exponent can fall to Shapiro’s 1/N is open. An upper bound for its own games. Other tie-breaking in round one. And practical size: by our reading, beyond the smallest case the constants grow astronomically.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proof goes</h2>
+<p>How the proof goes, following the paper. First, a reduction. The game is skew-symmetric: swapping the players flips the sign. So with the same tie-breaking, both players make the same move every round, and the gap is just twice the top running score, divided by the number of rounds. The task is to make the top score grow almost as fast as time itself. Second, a trick borrowed from Wang: an extra setup strategy, played in round one only, lifts all the other scores and nudges them apart by tiny amounts, so no tie ever occurs again. We built the paper’s smallest game this way, from its definitions, and ran it for a million rounds: no ties after round one, and the gap times the square root of T settles near 0.16, above the theorem’s constant, which works out to 2/99. Third, the base level is rock-paper-scissors, whose spiral gives the square-root rate.</p>
+<p>The new part is a run-and-reset gadget. Level l contains a single copy of level l − 1, plus 4l + 5 helper strategies. In each long cycle, the inner game is run from its start, and its top score climbs, fastest early on. Then the helpers take over, one after another, and push the inner scores back to their starting shape, all shifted up by the same amount. The gain is kept, and the next run starts over, a little longer. Adding up these gains over ever longer cycles gives a gap like T^(−1/(l+1)). Making the helpers fit exactly is linear algebra. The paper writes every count as a polynomial in the cycle number, in a basis of binomial coefficients, so infinitely many cycles become finitely many integer equations, solved without division. Abernethy, Lazarsfeld and Wibisono reached the same single-copy idea independently. What we checked: the rock-paper-scissors cycle formula the paper uses, and, by simulation, its smallest game. We did not check the general construction or its linear algebra, Sections 3 and 4.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd>On GitHub, <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/fictitious_play_convergence">google-research/google-research, cogentic_research_papers/fictitious_play_convergence</a>, added by <a href="https://github.com/google-research/google-research/commit/d138870bc3ca">commit d138870</a> (November 24, 2026, 00:40 UTC; the folder’s README lists it under November 23). Not on arXiv.</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Lean</dt>
+    <dd>None mentioned for this paper. The concurrent paper by Abernethy, Lazarsfeld and Wibisono added a <a href="https://github.com/awibisono/fictitious-play-experiments">Lean 4 formalization</a> in its second version (November 3, 2026); not built by us.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Checked by a human</dt>
+    <dd>None stated. The paper’s footnote says “The main result was entirely obtained by Cogentic … using Gemini 4 as the base model”; the <a href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/fictitious_play_convergence/README.md">README</a> says “This paper was generated by the Cogentic harness.” The paper has no author line. <a href="https://sites.google.com/view/cogentic">Cogentic’s site</a> (last updated September 30, 2026) lists five expert-verified results; this is not one of them.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Announcement; expert reaction</dt>
+    <dd>No post on research.google, blog.google or deepmind.google found. No expert reaction found; the <a href="https://news.ycombinator.com/item?id=50642086">Hacker News thread on the November 25 papers</a> does not mention it. Bluesky and X could not be read.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Prior work in order</dt>
+    <dd>Partly. Its 10 references are accurate by our check, and it credits <a href="https://arxiv.org/abs/2610.08768">arXiv:2610.08768</a> as “concurrent and independent work”, saying their games are smaller and their bound “tight up to constant factors” (p. 3). It does not say that paper appeared on October 6, seven weeks before this one, or that it has a Lean proof. Nothing on fictitious play is in OpenAI’s catalogue.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked November 29, 2026, about 16:00 UTC. Not built or run by us, beyond our simulation of the d = 1 game.</p>
+<p>This is a Specials episode, the second of four on Cogentic’s earlier papers. GO06 covered a Cogentic claim about approximate Nash equilibria, and GO08 a lower bound for correlated equilibria. Nothing in OpenAI’s catalogue is on fictitious play, and we have not covered the Abernethy, Lazarsfeld and Wibisono paper. If this one holds, it is an independent, AI-generated proof that fictitious play can be polynomially slow with only quadratically many strategies. Whether it can be as slow as Shapiro’s bound allows is still open. See <a href="../go06-nash-equilibrium-one-fifth/">GO06</a>, <a href="../go08-correlated-equilibria-convex-games/">GO08</a> and the <a href="../../specials/#go01-06-cogentic-2026-11-25">November 25 Cogentic papers</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: simultaneous fictitious play on rock-paper-scissors from zero counts, ties broken by the first option. Both players make the same move every round, in runs of rock 1, paper 3, scissors 5, rock 7, paper 9, …; after T = 9K² rounds the counts are (3K² − 2K, 3K², 3K² + 2K), as the paper’s Lemma 17 says, and the duality gap is exactly 4/(3√T). At a million rounds the gap is 0.001334; the fitted log-log slope from 10³ to 10⁶ is -0.4993.</li>
+  <li>Ours: the paper’s d = 1 game, built from its Definitions 3 and 8: A₁ = (1/99)·[[0, −99, −50, −73], [99, 0, −12, 12], [50, 12, 0, −12], [73, −12, 12, 0]] (4 strategies per player). In 10⁶ rounds of fictitious play there is no tie after round 1, and the gap times √T is 0.1632 at a million rounds; its smallest value on our checkpoints from T = 136 is 0.1632, above the theorem’s κ₁ = 2/99 ≈ 0.0202.</li>
+  <li>Strategies per player for the rate T^(−1/(d+1)): this paper 2d² + 7d − 5 (4, 17, 34, 55 for d = 1 to 4); Abernethy, Lazarsfeld and Wibisono (d + 2)² − 5 (4, 11, 20, 31); Wang’s game for T^(−1/3): 10.</li>
+  <li>Checked by us: Lemma 17’s formula for rock-paper-scissors and the d = 1 game. Not checked: the general construction (Section 3) and its linear algebra (Section 4).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>Cogentic (Google Research), <a href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/fictitious_play_convergence/Fictitious_Play_Convergence.pdf">Polynomial Dimension Dependence for Fictitious Play Convergence</a>, 32 pages (Apache 2.0; <a href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/fictitious_play_convergence/README.md">README</a>; <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers">all Cogentic papers</a>).</li>
+  <li>Y. Cai, V. Gupta, Y. Jiang, C. Liaw, A. Mehta, G. Velegkas and D. Wang, <a href="https://arxiv.org/abs/2609.40324">Cogentic: Multi-Agent Orchestration for Automated Proof Discovery</a>, arXiv:2609.40324 (2026).</li>
+  <li>Concurrent: J. Abernethy, J. Lazarsfeld and A. Wibisono, <a href="https://arxiv.org/abs/2610.08768">Arbitrarily Slow Polynomial Convergence of Fictitious Play</a>, arXiv:2610.08768 (v1 October 6, 2026; v2 November 3, with <a href="https://github.com/awibisono/fictitious-play-experiments">Lean</a>).</li>
+  <li>Background: G. W. Brown, Iterative solution of games by fictitious play (1951); J. Robinson, An iterative method of solving a game, Ann. of Math. 54 (1951); H. N. Shapiro, Note on a computation method in the theory of games, CPAM 11 (1958); S. Karlin, Mathematical Methods and Theory in Games, Programming, and Economics (1959); C. Daskalakis and Q. Pan, A counter-example to Karlin’s strong conjecture for fictitious play (FOCS 2014); J. Abernethy, K. A. Lai and A. Wibisono, Fast convergence of fictitious play for diagonal payoff matrices (SODA 2021); Y. Wang, <a href="https://arxiv.org/abs/2507.09902">Tie-breaking agnostic lower bound for fictitious play</a>, arXiv:2507.09902 (2025).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Google.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is GO09, the second of four earlier Specials on papers from Google’s Cogentic. It went up on November 24, at 00:40 UTC, the day before the six papers of GO01 to GO06; in California it was still November 23. The paper has no author line. A footnote says the main result was entirely obtained by Cogentic, using Gemini 4 as the base model. It mentions no Lean, and says nothing else about human involvement. Google is not affiliated with this series. The topic is learning in games: how slowly the oldest learning rule for zero-sum games, fictitious play, can approach equilibrium. One thing up front: three researchers, working with AI models, posted the same rate seven weeks earlier. So what is the question? Take rock-paper-scissors. Both players start with nothing. In every round, each player plays the best reply to everything the other has played so far, and breaks ties by taking the first option. That is fictitious play, proposed by George Brown around 1950. Run it, and both players make the same move every round: rock once, paper three times, scissors five times, rock seven times, in ever longer runs. The running scores spiral outward. Meanwhile the frequencies of play approach 1/3 each, the equilibrium. How close are they? The duality gap measures it: how much the two players together could gain if each switched from its own average play to a best reply against the other’s. In our run, the gap shrinks like 4/3 over the square root of the number of rounds: at a million rounds, about 0.0013. In 1951, Julia Robinson proved that fictitious play always converges in two-player zero-sum games. Her argument, Shapiro showed in 1958, gives a rate: the gap shrinks at least like T^(−1/(N−2)), where N counts both players’ strategies. For big games, that is very slow. In 1959, Samuel Karlin conjectured that the true rate is always 1/√T, as in rock-paper-scissors. In 2014, Daskalakis and Pan refuted a strong form: with ties broken adversarially, the identity game with n strategies per player can converge as slowly as T^(−1/n). With fixed, first-option ties, Abernethy, Lai and Wibisono showed in 2021 that those diagonal games are fast again. Then in 2025, Yuanhao Wang refuted the weak form: a 10-by-10 game, built from three linked copies of rock-paper-scissors, with no ties after the first round, and a gap shrinking only like T to the minus 1/3. The question, as the paper puts it: how does the exponent shrink as games grow? Stacking Wang’s three copies level by level would need games growing like 3^d.</p>
+<h3><span class="t num">2:53</span>The claim</h3>
+<p>The claim. The paper has 32 pages and is dated November 24. Its theorem: for every whole number d, an explicit zero-sum game, with payoffs between minus one and one and the same strategies for both players, 2d² + 7d − 5 each. Fictitious play from zero, breaking ties by the first option, plays strategy one in round one, and after that every best reply is unique: no ties ever. And from some round on, the gap is at least a constant times T^(−1/(d+1)). So with N strategies in all, the exponent shrinks like 1/√N: games of quadratic size, not exponential. At d = 1, the game has 4 strategies per player and the rate is Karlin’s own. The first case slower than Karlin is d = 2, with 17 per player, at T to the minus 1/3: the rate Wang reached with 10. Now the concurrent work. On October 6, Jacob Abernethy, John Lazarsfeld and Andre Wibisono posted Arbitrarily Slow Polynomial Convergence of Fictitious Play, on arXiv. Their games reach the same rates with fewer strategies, for every d of two or more: 11 per player instead of 17, then 20 instead of 34. A variant of theirs is smaller still: 7 per player at T to the minus 1/3. Their bound is tight, from above and below, and in November they added a Lean formalization. Their paper says the results came from extensive interaction with ChatGPT and an early internal version of Gemini 4 Pro, and that they had learned the Cogentic team had a similar result. The Cogentic paper cites them as concurrent and independent work, and says plainly that their games are smaller and their bound tight. So this is an independent second proof, in order of posting; it is not the first public one. Not claimed: that fictitious play fails to converge; Robinson’s theorem stands. That these games are the slowest possible; whether the exponent can fall to Shapiro’s 1/N is open. An upper bound for its own games. Other tie-breaking in round one. And practical size: by our reading, beyond the smallest case the constants grow astronomically.</p>
+<h3><span class="t num">5:09</span>How the proof goes</h3>
+<p>How the proof goes, following the paper. First, a reduction. The game is skew-symmetric: swapping the players flips the sign. So with the same tie-breaking, both players make the same move every round, and the gap is just twice the top running score, divided by the number of rounds. The task is to make the top score grow almost as fast as time itself. Second, a trick borrowed from Wang: an extra setup strategy, played in round one only, lifts all the other scores and nudges them apart by tiny amounts, so no tie ever occurs again. We built the paper’s smallest game this way, from its definitions, and ran it for a million rounds: no ties after round one, and the gap times the square root of T settles near 0.16, above the theorem’s constant, which works out to 2/99. Third, the base level is rock-paper-scissors, whose spiral gives the square-root rate. The new part is a run-and-reset gadget. Level l contains a single copy of level l − 1, plus 4l + 5 helper strategies. In each long cycle, the inner game is run from its start, and its top score climbs, fastest early on. Then the helpers take over, one after another, and push the inner scores back to their starting shape, all shifted up by the same amount. The gain is kept, and the next run starts over, a little longer. Adding up these gains over ever longer cycles gives a gap like T^(−1/(l+1)). Making the helpers fit exactly is linear algebra. The paper writes every count as a polynomial in the cycle number, in a basis of binomial coefficients, so infinitely many cycles become finitely many integer equations, solved without division. Abernethy, Lazarsfeld and Wibisono reached the same single-copy idea independently. What we checked: the rock-paper-scissors cycle formula the paper uses, and, by simulation, its smallest game. We did not check the general construction or its linear algebra, Sections 3 and 4.</p>
+<h3><span class="t num">7:15</span>Where it stands</h3>
+<p>Where it stands, on November 29. The paper is on GitHub, not on arXiv, and it is not peer reviewed. No Lean is mentioned for it; the concurrent paper has Lean. No human check is stated: the footnote says Cogentic obtained the main result, and Cogentic’s own list of expert-verified results, last updated in September, does not include it. We found no announcement from Google and no expert reaction. Its 10 references check out, by our reading. It credits the concurrent work fairly, but does not say that it appeared seven weeks earlier, or that it has a Lean proof. Not built or run by us, beyond the small games we simulated. This is a Specials episode, the second of four on Cogentic’s earlier papers. GO06 covered a Cogentic claim about approximate Nash equilibria, and GO08 a lower bound for correlated equilibria. Nothing in OpenAI’s catalogue is on fictitious play, and we have not covered the Abernethy, Lazarsfeld and Wibisono paper. If this one holds, it is an independent, AI-generated proof that fictitious play can be polynomially slow with only quadratically many strategies. Whether it can be as slow as Shapiro’s bound allows is still open.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=GO09%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Anthropic’s own results (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

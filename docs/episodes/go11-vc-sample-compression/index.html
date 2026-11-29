@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample compression, polynomial at last? Google’s Cogentic proof | AI Proved What?</title>
+<meta name="description" content="A paper by nine Google researchers, including Shay Moran and Manfred Warmuth, whose proof it says Google’s Cogentic agent found autonomously, claims that every concept class of VC dimension d has a sample compression scheme of size O(d² log² d): the weaker, polynomial form of the sample compression conjecture. On arXiv; not peer reviewed. Not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/go11-vc-sample-compression/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Sample compression, polynomial at last?">
+<meta property="og:description" content="A paper by nine Google researchers, including Shay Moran and Manfred Warmuth, whose proof it says Google’s Cogentic agent found autonomously, claims that every concept class of VC dimension d has a sample compression scheme of size O(d² log² d): the weaker, polynomial form of the sample compression conjecture. On arXiv; not peer reviewed. Not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/go11-vc-sample-compression/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/go11-vc-sample-compression/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="GO11: sample compression, polynomial? Next to the title, the bound going from 2 to the d to d squared log squared d, and our interval example: labeled points on a line with the two outermost positives circled, the only points kept.">
+<meta name="twitter:image:alt" content="GO11: sample compression, polynomial? Next to the title, the bound going from 2 to the d to d squared log squared d, and our interval example: labeled points on a line with the two outermost positives circled, the only points kept.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">GO11 (Specials; Google Cogentic, posted before the six papers of <a href="../../specials/#go01-06-cogentic-2026-11-25">GO01–GO06</a>; see also <a href="../go07-hadwiger-covering-3d/">GO07</a>, <a href="../go08-correlated-equilibria-convex-games/">GO08</a>, <a href="../go09-fictitious-play-slow-convergence/">GO09</a> and <a href="../go10-subadditive-prophet-inequalities/">GO10</a>), November 2026</p>
+<h1>Sample compression, polynomial at last?</h1>
+<p class="subtitle">A 30-page paper by nine Google researchers, including Shay Moran and Manfred Warmuth, says Google’s Cogentic agent found its proof autonomously on Gemini 4 Carbon for about $344. It claims that every concept class of VC dimension d compresses to O(d² log² d) examples plus O(d log² d) bits: the weaker, polynomial form of the sample compression conjecture, if it holds. The authors take responsibility for it; it is a first arXiv version, not peer reviewed.</p>
+
+<div class="player" data-youtube="i55YxzScT04" data-title="GO11: Sample compression, polynomial at last?">
+  <a href="https://youtu.be/i55YxzScT04">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play GO11: sample compression, polynomial? Next to the title, the bound going from 2 to the d to d squared log squared d, and our interval example: labeled points on a line with the two outermost positives circled, the only points kept.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">7:59. English captions available. The video loads from YouTube when you press play.</p>
+
+<p>AI Proved What? is independent and not affiliated with Google.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/i55YxzScT04?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/i55YxzScT04?t=180" data-t="180"><span class="t">3:00</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/i55YxzScT04?t=293" data-t="293"><span class="t">4:53</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/i55YxzScT04?t=404" data-t="404"><span class="t">6:44</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>This is GO11, the last of four earlier Specials on papers from Google’s Cogentic. It went up on arXiv on November 18, 2026, and on GitHub about 12 hours later. This one is different from the other three. It is signed by nine Google researchers: the seven who built the Cogentic harness, plus Shay Moran, who co-wrote the previous best result on this problem, and Manfred Warmuth, who helped pose the problem in the first place. Its AI disclosure says the proof was obtained autonomously by Cogentic, running on Gemini 4 Carbon, prompted without any hints, at a cost of about $344 at current Gemini prices. The authors then simplified the proof and improved the exposition, and they take responsibility for its correctness. No Lean is mentioned. Google is not affiliated with this series. The topic is learning theory: the sample compression conjecture. So what is the question?</p>
+<p>Here is our example. Points on a line are labeled: everything at or above some threshold is positive. To pass this sample on, you can keep a single point, the smallest positive one, and throw the rest away. From that point alone, anyone can rebuild the rule: positive from here on. It labels every original point correctly. If the positives form an interval, keep the leftmost and rightmost positive: two points. For rectangles in the plane, the paper’s opening figure keeps at most four. That is a sample compression scheme of size k: from any labeled sample the class can explain, keep at most k examples, plus maybe a few bits, and rebuild a rule that gets every example right. In our 10,000 random trials, the threshold and interval schemes never kept more than one and two points, and never failed. Those numbers match the VC dimension: the most points a class can label in every possible way. Thresholds have one, intervals two, rectangles four.</p>
+<p>Littlestone and Warmuth introduced compression schemes in 1986, and showed that compression implies learning: a rule rebuilt from a few examples generalizes. They asked whether every class compresses to a size that depends only on its VC dimension d. In 1995, Floyd and Warmuth conjectured size of order d. A weaker version asks only for a size polynomial in d. Neither was known. The first bound depending on d alone came in 2016, from Moran and Yehudayoff, and it is exponential: 2^O(d), because it pays for a so-called dual VC dimension that can be about 2^d. Many special classes compress to size d. Two earlier claims of polynomial bounds, one of size d and one of size d², posted in 2022, were later withdrawn by their own authors; the paper does not mention them. For ten years, exponential was the best known for all classes.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>The claim. The paper has 30 pages. Its main theorem: every class of VC dimension d, at least one, on any domain, has a labeled sample compression scheme that keeps of order d² log² d examples, plus of order d log² d bits of side information. That is polynomial, so it settles the weaker conjecture, if it holds. Two details. The rebuilt rule is a weighted majority vote of concepts from the class, so it need not belong to the class itself. And only about d log d of the kept examples are used with their labels; the rest serve as unlabeled points. The paper also gets a version for noisy data, the so-called agnostic case, by a known reduction.</p>
+<p>In the paper’s words (Theorem 1.1, p. 3): every concept class C ⊆ {0,1}^X of VC dimension d ≥ 1 admits a labeled sample compression scheme of size k = O(d² log² d) examples and b = O(d log² d) side-information bits. Remark 1.2 (p. 4): the rebuilt hypothesis is a weighted majority vote of at most (k + 1)^d concepts from C; only O(d log d) of the kept examples are used with their labels, the rest as unlabeled points. The bounds “concern the size of the compressed representation, not the computational complexity of finding or reconstructing it” (pp. 3–4).</p>
+</section>
+
+<section aria-labelledby="new">
+<h2 id="new">How big is this, and what is not claimed</h2>
+<p>How big is this? Our arithmetic, with constants dropped. At d = 20, d² log² d is about 7,500, while Moran and Yehudayoff’s bound on size, at its worst case, is about a billion. But the paper’s own constants are large: its count of kept examples includes about 500 million times d squared times a squared logarithm, and against that, the exponential bound, with its own constants dropped, only becomes larger at d = 33. So the gain is about growth, polynomial against exponential. The disclosure also lists the agent’s path: from roughly d^16, to d^6, to d³, to d² log³ d, and finally d² log² d. Not claimed: the original conjecture, size of order d, which the authors hope these ideas can reach. An efficient algorithm: the result is about size, not computing time. Explicit constants: one is left unspecified. An unlabeled scheme. Or peer review: it is a first version on arXiv.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proof goes</h2>
+<p>How the proof goes, following the paper. The compressor and the rebuilder agree in advance on the class, and on a fixed order of its concepts. Step one, cells. A small set of unlabeled sample points splits the class into cells: concepts that agree on those points. Each cell is represented by its first concept in the order. By the Sauer, Shelah and Perles lemma, a set of w points makes at most (w + 1)^d cells, and the rebuilder can list their representatives from the points alone. Step two, voting. Suppose some mix of these representatives errs, at every sample point, with chance at most 1/4. Then multiplicative weights, a standard learning method, run over the representatives and fed the worst point each round, ends with a weighted vote that is right on the whole sample, after about 8d times a logarithm rounds. Keep those few points; the rebuilder replays the method. This is how the dual dimension, and the exponential cost, disappear: the voters are named by unlabeled points, not listed one by one.</p>
+<p>The hard part is finding a small set of points whose representatives contain such a mix. The paper builds it in rounds. Each round adds a batch of points, of order d log d, and gains more than 1/128 of a bit of what it calls cell entropy. But that entropy is at most d times the log of the number of points, which grows only slowly, so after at most about 4,000 · d · log d rounds, the process must stop. Each round picks a distribution called a maximal lottery, from voting theory: the equilibrium of a game where the concept that comes earlier in the order wins. Linear-programming duality and epsilon-nets do the rest. What we checked: our examples, the bound shapes, and the explicit counts. We did not check the proof, Sections 3 and 4.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd><a href="https://arxiv.org/abs/2611.25011">arXiv:2611.25011</a> v1 (November 18, 2026, 18:57 UTC), and on GitHub, <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers/vc_sample_compression">google-research/google-research, cogentic_research_papers/vc_sample_compression</a>, added by <a href="https://github.com/google-research/google-research/commit/f4598eb0d4f8">commit f4598eb</a> (November 19, 07:04 UTC; the folder’s README lists it under November 18).</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No (a first arXiv version).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Lean</dt>
+    <dd>None mentioned.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Checked by its authors</dt>
+    <dd>Yes, by their own account. The paper is signed by nine Google researchers (Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Shay Moran, Grigoris Velegkas, Di Wang, Manfred K. Warmuth). Its AI Disclosure (p. 22): the proof “was obtained autonomously by the Cogentic multi-agent orchestration … using Gemini 4 Carbon”, the agent was prompted “without being given any hints or ideas of approaches that might work”, the cost was “approximately $344” at current Gemini API pricing, and “The authors take responsibility for the correctness of the results and the accuracy of the exposition.” That is the authors’ own check, not an independent one.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Independent check; announcement; expert reaction</dt>
+    <dd>None found or verified. No post on research.google, blog.google or deepmind.google; <a href="https://sites.google.com/view/cogentic">Cogentic’s site</a> (last updated September 30, 2026) does not list it; no Hacker News discussion (the <a href="https://news.ycombinator.com/item?id=50642086">thread on the November 25 papers</a> does not mention it). X and Bluesky could not be read, so no reaction is quoted.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Prior claims mentioned</dt>
+    <dd>No. Two earlier claims of polynomial bounds, <a href="https://arxiv.org/abs/2201.04131">Chase (arXiv:2201.04131)</a> and <a href="https://arxiv.org/abs/2212.12631">Mansouri and Zilles (arXiv:2212.12631)</a>, both from 2022, were withdrawn by their authors; the paper does not mention them (our check). Nothing on sample compression is in OpenAI’s catalogue.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked November 29, 2026, about 16:00 UTC. Not built or run by us.</p>
+<p>This is a Specials episode, the last of four on Cogentic’s earlier papers; GO08 to GO10 covered game theory and auctions. Like GO07, this is a signed paper whose proof came from a Gemini-based system. Nothing in OpenAI’s catalogue is on sample compression. If this one holds, every VC class compresses to a size polynomial in its dimension, forty years after the question was asked; whether size of order d is possible is still open. See <a href="../go07-hadwiger-covering-3d/">GO07</a>, <a href="../go08-correlated-equilibria-convex-games/">GO08</a>, <a href="../go09-fictitious-play-slow-convergence/">GO09</a>, <a href="../go10-subadditive-prophet-inequalities/">GO10</a> and the <a href="../../specials/#go01-06-cogentic-2026-11-25">November 25 Cogentic papers</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: thresholds on a line (positive at or above some point; VC dimension 1): keep the smallest positive point and rebuild “positive from here on”. Intervals (VC dimension 2): keep the leftmost and rightmost positives. In 10,000 random samples of 50 points each, the rebuilt rule was right on every point every time, keeping at most 1 and 2 points. Axis-aligned rectangles (VC dimension 4) keep at most four points (the paper’s Figure 1).</li>
+  <li>Ours, constants dropped: at d = 20, d² log₂² d ≈ 7,472, while Moran and Yehudayoff’s size k log₂ k with k = d·d* at the worst-case dual VC dimension d* = 2^(d+1) − 1 is about 1.06 × 10⁹. With the paper’s own explicit term 2^29 d² ⌈log₂(d+2)⌉² (from the proof of Theorem 1.1, p. 13), the exponential form only becomes larger at d = 33.</li>
+  <li>From the AI Disclosure (p. 22): the agent’s bounds went from Õ(d^16) to Õ(d^6) to Õ(d^3) to O(d² log³ d) and finally O(d² log² d).</li>
+  <li>Checked by us: the examples and the shapes above. Not checked: the proof (Sections 2–4).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>Y. Cai, V. Gupta, Y. Jiang, C. Liaw, A. Mehta, S. Moran, G. Velegkas, D. Wang and M. K. Warmuth, <a href="https://arxiv.org/abs/2611.25011">Near-Quadratic Sample Compression for All VC Classes</a>, arXiv:2611.25011 (30 pages; also <a href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/vc_sample_compression/Near_Quadratic_Sample_Compression.pdf">on GitHub</a>, <a href="https://github.com/google-research/google-research/blob/master/cogentic_research_papers/vc_sample_compression/README.md">README</a>).</li>
+  <li>Y. Cai, V. Gupta, Y. Jiang, C. Liaw, A. Mehta, G. Velegkas and D. Wang, <a href="https://arxiv.org/abs/2609.40324">Cogentic: Multi-Agent Orchestration for Automated Proof Discovery</a>, arXiv:2609.40324 (2026).</li>
+  <li>Background: N. Littlestone and M. Warmuth, Relating data compression and learnability (technical report, 1986); S. Floyd and M. Warmuth, Sample compression, learnability, and the Vapnik–Chervonenkis dimension, Machine Learning 21 (1995); S. Moran and A. Yehudayoff, <a href="https://arxiv.org/abs/1503.06960">Sample compression schemes for VC classes</a>, J. ACM 63 (2016).</li>
+  <li>Withdrawn earlier claims (not cited by the paper): <a href="https://arxiv.org/abs/2201.04131">arXiv:2201.04131</a>; <a href="https://arxiv.org/abs/2212.12631">arXiv:2212.12631</a>.</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Google.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is GO11, the last of four earlier Specials on papers from Google’s Cogentic. It went up on arXiv on November 18, 2026, and on GitHub about 12 hours later. This one is different from the other three. It is signed by nine Google researchers: the seven who built the Cogentic harness, plus Shay Moran, who co-wrote the previous best result on this problem, and Manfred Warmuth, who helped pose the problem in the first place. Its AI disclosure says the proof was obtained autonomously by Cogentic, running on Gemini 4 Carbon, prompted without any hints, at a cost of about $344 at current Gemini prices. The authors then simplified the proof and improved the exposition, and they take responsibility for its correctness. No Lean is mentioned. Google is not affiliated with this series. The topic is learning theory: the sample compression conjecture. So what is the question? Here is our example. Points on a line are labeled: everything at or above some threshold is positive. To pass this sample on, you can keep a single point, the smallest positive one, and throw the rest away. From that point alone, anyone can rebuild the rule: positive from here on. It labels every original point correctly. If the positives form an interval, keep the leftmost and rightmost positive: two points. For rectangles in the plane, the paper’s opening figure keeps at most four. That is a sample compression scheme of size k: from any labeled sample the class can explain, keep at most k examples, plus maybe a few bits, and rebuild a rule that gets every example right. In our 10,000 random trials, the threshold and interval schemes never kept more than one and two points, and never failed. Those numbers match the VC dimension: the most points a class can label in every possible way. Thresholds have one, intervals two, rectangles four. Littlestone and Warmuth introduced compression schemes in 1986, and showed that compression implies learning: a rule rebuilt from a few examples generalizes. They asked whether every class compresses to a size that depends only on its VC dimension d. In 1995, Floyd and Warmuth conjectured size of order d. A weaker version asks only for a size polynomial in d. Neither was known. The first bound depending on d alone came in 2016, from Moran and Yehudayoff, and it is exponential: 2^O(d), because it pays for a so-called dual VC dimension that can be about 2^d. Many special classes compress to size d. Two earlier claims of polynomial bounds, one of size d and one of size d², posted in 2022, were later withdrawn by their own authors; the paper does not mention them. For ten years, exponential was the best known for all classes.</p>
+<h3><span class="t num">3:00</span>The claim</h3>
+<p>The claim. The paper has 30 pages. Its main theorem: every class of VC dimension d, at least one, on any domain, has a labeled sample compression scheme that keeps of order d² log² d examples, plus of order d log² d bits of side information. That is polynomial, so it settles the weaker conjecture, if it holds. Two details. The rebuilt rule is a weighted majority vote of concepts from the class, so it need not belong to the class itself. And only about d log d of the kept examples are used with their labels; the rest serve as unlabeled points. The paper also gets a version for noisy data, the so-called agnostic case, by a known reduction. How big is this? Our arithmetic, with constants dropped. At d = 20, d² log² d is about 7,500, while Moran and Yehudayoff’s bound on size, at its worst case, is about a billion. But the paper’s own constants are large: its count of kept examples includes about 500 million times d squared times a squared logarithm, and against that, the exponential bound, with its own constants dropped, only becomes larger at d = 33. So the gain is about growth, polynomial against exponential. The disclosure also lists the agent’s path: from roughly d^16, to d^6, to d³, to d² log³ d, and finally d² log² d. Not claimed: the original conjecture, size of order d, which the authors hope these ideas can reach. An efficient algorithm: the result is about size, not computing time. Explicit constants: one is left unspecified. An unlabeled scheme. Or peer review: it is a first version on arXiv.</p>
+<h3><span class="t num">4:53</span>How the proof goes</h3>
+<p>How the proof goes, following the paper. The compressor and the rebuilder agree in advance on the class, and on a fixed order of its concepts. Step one, cells. A small set of unlabeled sample points splits the class into cells: concepts that agree on those points. Each cell is represented by its first concept in the order. By the Sauer, Shelah and Perles lemma, a set of w points makes at most (w + 1)^d cells, and the rebuilder can list their representatives from the points alone. Step two, voting. Suppose some mix of these representatives errs, at every sample point, with chance at most 1/4. Then multiplicative weights, a standard learning method, run over the representatives and fed the worst point each round, ends with a weighted vote that is right on the whole sample, after about 8d times a logarithm rounds. Keep those few points; the rebuilder replays the method. This is how the dual dimension, and the exponential cost, disappear: the voters are named by unlabeled points, not listed one by one. The hard part is finding a small set of points whose representatives contain such a mix. The paper builds it in rounds. Each round adds a batch of points, of order d log d, and gains more than 1/128 of a bit of what it calls cell entropy. But that entropy is at most d times the log of the number of points, which grows only slowly, so after at most about 4,000 · d · log d rounds, the process must stop. Each round picks a distribution called a maximal lottery, from voting theory: the equilibrium of a game where the concept that comes earlier in the order wins. Linear-programming duality and epsilon-nets do the rest. What we checked: our examples, the bound shapes, and the explicit counts. We did not check the proof, Sections 3 and 4.</p>
+<h3><span class="t num">6:44</span>Where it stands</h3>
+<p>Where it stands, on November 29. The paper is public, on arXiv and on GitHub. It is not peer reviewed. No Lean is mentioned. It is signed by nine authors, two of them central figures on this problem, who take responsibility for its correctness; that is the authors’ own check, not an independent one. We found no announcement from Google, no Hacker News discussion, and no expert reaction we could verify; social media could not be read. The paper’s references look accurate where we checked, but it does not mention the two withdrawn claims from 2022. Not built or run by us. This is a Specials episode, the last of four on Cogentic’s earlier papers; GO08 to GO10 covered game theory and auctions. Like GO07, this is a signed paper whose proof came from a Gemini-based system. Nothing in OpenAI’s catalogue is on sample compression. If this one holds, every VC class compresses to a size polynomial in its dimension, forty years after the question was asked; whether size of order d is possible is still open.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=GO11%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Anthropic’s own results (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
