@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond OpenAI’s catalogue | AI Proved What?</title>
-<meta name="description" content="Claims beyond OpenAI&#x27;s math catalogue, from OpenAI and other labs, with how far each has been checked.">
+<meta name="description" content="What&#x27;s new beyond OpenAI&#x27;s math catalogue: claims from OpenAI and other labs, newest first, with how far each has been checked.">
 <link rel="canonical" href="https://aiprovedwhat.com/specials/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Proved What?">
 <meta property="og:title" content="Beyond OpenAI’s catalogue | AI Proved What?">
-<meta property="og:description" content="Claims beyond OpenAI&#x27;s math catalogue, from OpenAI and other labs, with how far each has been checked.">
+<meta property="og:description" content="What&#x27;s new beyond OpenAI&#x27;s math catalogue: claims from OpenAI and other labs, newest first, with how far each has been checked.">
 <meta property="og:url" content="https://aiprovedwhat.com/specials/">
 <meta property="og:image" content="https://aiprovedwhat.com/assets/share-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -49,1208 +49,375 @@
 </header>
 <main id="main">
 <h1>Beyond OpenAI’s catalogue</h1>
-<p class="lede">Claims outside OpenAI’s math catalogue: an OpenAI announcement (S01), a researcher’s paper made with GPT-6 Astra (S02), a signed Oxford paper with its proof for every k derived by ChatGPT 6 Astra (S03) and results from other labs (Axiom Math, PSI (Physical Superintelligence), Anthropic, Google), with the same four-step record. They are kept out of the catalogue counts and added by hand from each lab’s announcements and repositories.</p>
-<p>By lab: <a href="../labs/openai/">OpenAI</a> · <a href="../labs/axiom/">Axiom Math</a> · <a href="../labs/psi/">PSI</a> · <a href="../labs/anthropic/">Anthropic</a> · <a href="../labs/google/">Google</a>. <a href="../labs/">All labs</a>, with progress side by side.</p>
-<section class="compare" aria-labelledby="cmp-ax01-an01">
-<h2 id="cmp-ax01-an01">Axiom and Anthropic: two large Lean formalizations, side by side</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/ax01-classification-finite-simple-groups-lean/">AX01</a><br><span class="meta">Axiom Math</span></th><th scope="col"><a href="../episodes/an01-fermats-last-theorem-lean/">AN01</a><br><span class="meta">Anthropic</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">Theorem</th><td>Classification of finite simple groups</td><td>Fermat’s Last Theorem</td></tr>
-<tr><th scope="row">Lines of Lean</th><td>about 43.1 million (Axiom’s post)</td><td>about 13 million (Anthropic’s post; our sample estimate 13 to 15 million)</td></tr>
-<tr><th scope="row">Time taken</th><td>24 days (Axiom’s post)</td><td>11 days, August 7 to 17 (the post also says “a little under two weeks”)</td></tr>
-<tr><th scope="row">Errata and outside checks</th><td>34 noteworthy deviations from the published record, described in Axiom’s post; the errata list itself is not yet published</td><td>Kevin Buzzard compiled it and ran comparator: “it checks out” (his blog, September 4)</td></tr>
-<tr><th scope="row">Review status in the metadata</th><td>“self-assessed”</td><td>“self-assessed”</td></tr>
-<tr><th scope="row">Announced</th><td>October 26, 2026</td><td>September 4, 2026</td></tr>
-</tbody>
-</table></div>
-<p class="meta">Figures as each lab reports them, checked in our AX01 and AN01 episodes. The two projects differ in scope and method; the numbers are not a ranking. Anthropic makes Claude, which helps make this series.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-378-an03">
-<h2 id="cmp-378-an03">Two claims that ETH is false, side by side</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/378-exponential-time-hypothesis-false/">378</a><br><span class="meta">OpenAI, in its catalogue</span></th><th scope="col"><a href="../episodes/an03-eth-false-3sat/">AN03</a><br><span class="meta">Anthropic</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">Dated</th><td>October 17, revised October 25, 2026</td><td>October 26, 2026 (core algorithm “found on October 16”, the paper)</td></tr>
-<tr><th scope="row">Bound</th><td>(n+m)^{O_k(1)} 2^{O_k(n log log n/√log n)}, each fixed k ≥ 2</td><td>2^{O(min{k² n log log n/√log n, km/√log m})}, absolute constant</td></tr>
-<tr><th scope="row">Space</th><td>polynomial</td><td>not stated</td></tr>
-<tr><th scope="row">Circuits</th><td>a language in E^NP needs more than c·n√log n gates on infinitely many lengths</td><td>E^NP has no circuits of linear size</td></tr>
-<tr><th scope="row">Lean</th><td>a slightly weaker bound, n(log log n)²/√log n</td><td>ETH false and the full main theorem</td></tr>
-<tr><th scope="row">Expert review</th><td>working group of Impagliazzo, Paturi and Williams announced (“should not be taken as certification”)</td><td>none named</td></tr>
-</tbody>
-</table></div>
-<p class="meta">From both papers, checked in our 378 and AN03 episodes. Not a ranking, and no judgement on priority. Anthropic makes Claude, which helps make this series.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-ax01-ax06">
-<h2 id="cmp-ax01-ax06">Two Axiom projects: one theorem, one reference library</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/ax01-classification-finite-simple-groups-lean/">AX01</a><br><span class="meta">Axiom Math</span></th><th scope="col"><a href="../episodes/ax06-stacks-project-lean/">AX06</a><br><span class="meta">Axiom Math</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">What</th><td>Classification of finite simple groups: one theorem</td><td>The Stacks Project: a reference library, nearly every formalizable tag</td></tr>
-<tr><th scope="row">Lines of Lean</th><td>about 43.1 million (Axiom’s post)</td><td>15,751,904 (the site’s data; the post says “some 16 million”)</td></tr>
-<tr><th scope="row">Time taken</th><td>24 days (Axiom’s post)</td><td>not stated</td></tr>
-<tr><th scope="row">Errata and outside checks</th><td>34 noteworthy deviations described in Axiom’s post; errata list not yet published</td><td>“dozens” of statements needing refinement (Axiom’s post), no list; no outside check found</td></tr>
-<tr><th scope="row">Review status in the metadata</th><td>“self-assessed”</td><td>“self-assessed”; StacksFrontier “has not yet had human review”</td></tr>
-<tr><th scope="row">Announced</th><td>October 26, 2026</td><td>November 4, 2026</td></tr>
-</tbody>
-</table></div>
-<p class="meta">Figures as Axiom reports them, checked in our AX01 and AX06 episodes. Not a ranking.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-ax06-ax07">
-<h2 id="cmp-ax06-ax07">Axiom’s Stacks library and the Weil conjectures built on it</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/ax06-stacks-project-lean/">AX06</a><br><span class="meta">Axiom Math</span></th><th scope="col"><a href="../episodes/ax07-weil-conjectures-lean/">AX07</a><br><span class="meta">Axiom Math</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">What</th><td>The Stacks Project: a reference library, nearly every formalizable tag</td><td>The four Weil conjectures, following Freitag–Kiehl (1988)</td></tr>
-<tr><th scope="row">Size</th><td>15,751,904 lines of Lean (the site’s data)</td><td>about 980 modules (README); 213,159 lines (our count)</td></tr>
-<tr><th scope="row">Written by</th><td>StacksFrontier: “formalizations written by AI agents” (README), about 97% of formalized tags (our tally)</td><td>“about 980 modules written by AI agents” (README); the blog post lists nine people and does not mention AI</td></tr>
-<tr><th scope="row">Human review</th><td>StacksFrontier “has not yet had human review” (metadata)</td><td>“the code has not yet been reviewed by humans” (README); its key estimate comes from StacksFrontier</td></tr>
-<tr><th scope="row">Outside statement check</th><td>none</td><td>proves the LeanEval statement verbatim, per its README (no Betti numbers); no comparator run found</td></tr>
-<tr><th scope="row">Announced</th><td>November 4, 2026</td><td>November 6, 2026</td></tr>
-</tbody>
-</table></div>
-<p class="meta">Figures as Axiom reports them, checked in our AX06 and AX07 episodes. Not a ranking.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-an01-an04">
-<h2 id="cmp-an01-an04">Anthropic’s two Lean formalizations of Fermat’s Last Theorem</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/an01-fermats-last-theorem-lean/">AN01</a><br><span class="meta">Anthropic</span></th><th scope="col"><a href="../episodes/an04-fermat-lean-fable-5-2/">AN04</a><br><span class="meta">Anthropic</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">Model</th><td>an internal research model “roughly comparable to Claude Fable 5.1”</td><td>“an early version of Claude Fable 5.2” (blog); “an earlier snapshot” (system card)</td></tr>
-<tr><th scope="row">Team and tools</th><td>dozens of agents on Prove2Me, a purpose-built platform</td><td>1 lead and 999 helpers, each in a sandbox; a shared Git repository and database</td></tr>
-<tr><th scope="row">People</th><td>occasional high-level instructions from Tianyi Peng</td><td>the prompt, the 60 statements with definitions and 47 lemmas, 19 automatic reminders, 12 hours added at hour 18; no researcher steering during the run (blog)</td></tr>
-<tr><th scope="row">Started from</th><td>Mathlib; adapted files from the Imperial FLT project and flt-regular</td><td>Mathlib; AN01’s definitions and 47 of its proved lemmas; a one-sentence route sketch</td></tr>
-<tr><th scope="row">Time</th><td>11 days, August 7 to 17</td><td>28.7 hours (a 30-hour budget, restarted at hour 18)</td></tr>
-<tr><th scope="row">Size and tokens</th><td>about 13 million lines; about 6 billion output tokens</td><td>“one-seventh the length” and “one-third as many output tokens” (no units or figures given)</td></tr>
-<tr><th scope="row">Code and checks</th><td>public; comparator against Mathlib’s statement; Kevin Buzzard ran it (“it checks out”)</td><td>not public; Anthropic’s grader only; no outside check named</td></tr>
-<tr><th scope="row">Announced</th><td>September 4, 2026</td><td>November 9, 2026</td></tr>
-</tbody>
-</table></div>
-<p class="meta">Figures as Anthropic reports them, checked in our AN01 and AN04 episodes. AN04 reproduces AN01’s result from AN01’s own definitions and lemmas; the numbers are not a ranking. Anthropic makes Claude, which helps make this series.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-ax07-ax08">
-<h2 id="cmp-ax07-ax08">Axiom’s Weil and cluster algebra libraries, side by side</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/ax07-weil-conjectures-lean/">AX07</a><br><span class="meta">Axiom Math</span></th><th scope="col"><a href="../episodes/ax08-cluster-algebras-lean/">AX08</a><br><span class="meta">Axiom Math</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">What</th><td>The four Weil conjectures, following Freitag–Kiehl (1988)</td><td>Chapters 1–7 of Fomin–Williams–Zelevinsky, Introduction to Cluster Algebras</td></tr>
-<tr><th scope="row">Size</th><td>213,159 lines (our count)</td><td>330,722 lines in 505 files (our count), 92,738 of them type E certificate data</td></tr>
-<tr><th scope="row">Written by</th><td>“about 980 modules written by AI agents” (README)</td><td>“AI agents (Anthropic’s Claude)” (project site); the post and README do not mention AI</td></tr>
-<tr><th scope="row">Human review</th><td>“the code has not yet been reviewed by humans” (README)</td><td>not described; site data label every declaration “reviewed”, reviewer not stated</td></tr>
-<tr><th scope="row">Machine checks</th><td>no CI, no comparator file</td><td>one CI build; comparator file for 11 statements, local run per README, no published log</td></tr>
-<tr><th scope="row">Depends on</th><td>Mathlib and AX06’s Stacks library</td><td>Mathlib only</td></tr>
-<tr><th scope="row">Announced</th><td>November 6, 2026</td><td>November 10, 2026 (repository created November 3)</td></tr>
-</tbody>
-</table></div>
-<p class="meta">Figures as Axiom reports them, checked in our AX07 and AX08 episodes. Not a ranking.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-ax07-ax09">
-<h2 id="cmp-ax07-ax09">Axiom’s Weil and Faltings formalizations, side by side</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/ax07-weil-conjectures-lean/">AX07</a><br><span class="meta">Axiom Math</span></th><th scope="col"><a href="../episodes/ax09-faltings-theorem-lean/">AX09</a><br><span class="meta">Axiom Math</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">What</th><td>The four Weil conjectures, following Freitag–Kiehl (1988)</td><td>Faltings’ theorem (Mordell conjecture), following Bombieri (1990)</td></tr>
-<tr><th scope="row">Size</th><td>213,159 lines (our count)</td><td>124,110 lines in 432 files (our count); the post says roughly 110,000</td></tr>
-<tr><th scope="row">Written by</th><td>“about 980 modules written by AI agents” (README)</td><td>“about 430 modules written by AI agents” (README); the post does not mention AI</td></tr>
-<tr><th scope="row">Human review</th><td>“not yet been reviewed by humans” (README)</td><td>“not yet been reviewed by humans” (README)</td></tr>
-<tr><th scope="row">Statement check</th><td>LeanEval statement, our text comparison identical</td><td>LeanEval statement, all 31 pieces in order (our text comparison)</td></tr>
-<tr><th scope="row">Machine checks</th><td>no CI, no comparator file</td><td>no CI, no comparator file; partial outside builds</td></tr>
-<tr><th scope="row">Depends on</th><td>Mathlib and AX06’s Stacks library</td><td>Mathlib and AX06’s Stacks library (StacksFrontier only)</td></tr>
-<tr><th scope="row">Announced</th><td>November 6, 2026</td><td>November 12, 2026 (repository November 10)</td></tr>
-</tbody>
-</table></div>
-<p class="meta">Figures as Axiom reports them, checked in our AX07 and AX09 episodes. Not a ranking.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-ax09-ax10">
-<h2 id="cmp-ax09-ax10">Axiom’s Faltings and minimal model program formalizations, side by side</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/ax09-faltings-theorem-lean/">AX09</a><br><span class="meta">Axiom Math</span></th><th scope="col"><a href="../episodes/ax10-minimal-model-program-lean/">AX10</a><br><span class="meta">Axiom Math</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">What</th><td>Faltings’ theorem (Mordell conjecture), a known theorem (1983), following Bombieri (1990)</td><td>The projective fourfold termination theorem of OpenAI’s result 056 (2026 preprint), plus classical background</td></tr>
-<tr><th scope="row">Size</th><td>124,110 lines in 432 files (our count)</td><td>2,054,277 lines in 2,269 files (our count); the post says 2.1 million</td></tr>
-<tr><th scope="row">Written by</th><td>“about 430 modules written by AI agents” (README)</td><td>“about 2,270 modules written by AI agents” (README)</td></tr>
-<tr><th scope="row">Human review</th><td>“not yet been reviewed by humans” (README)</td><td>“not yet been reviewed by humans” (README)</td></tr>
-<tr><th scope="row">Statement check</th><td>LeanEval statement, all 31 pieces in order (our text comparison)</td><td>No outside benchmark; matches the paper’s Theorem 1.2 by our reading</td></tr>
-<tr><th scope="row">Machine checks</th><td>no CI, no comparator file; partial outside builds</td><td>no CI, no comparator file; no outside build yet</td></tr>
-<tr><th scope="row">Depends on</th><td>Mathlib and AX06’s Stacks library at c496df0 (StacksFrontier only)</td><td>Mathlib and AX06’s Stacks library at the same commit (StacksFrontier only)</td></tr>
-<tr><th scope="row">Announced</th><td>November 12, 2026 (repository November 10)</td><td>November 17, 2026 (repository November 16)</td></tr>
-</tbody>
-</table></div>
-<p class="meta">Figures from Axiom’s READMEs and our counts, checked in our AX09 and AX10 episodes. Not a ranking.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-an02-an06">
-<h2 id="cmp-an02-an06">Two Anthropic-side claims about the zeros of the zeta function</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/an02-simple-zeros-riemann-zeta/">AN02</a><br><span class="meta">Anthropic</span></th><th scope="col"><a href="../episodes/an06-riemann-hypothesis-lean/">AN06</a><br><span class="meta">Anthropic</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">Claim</th><td>more than two thirds of the zeta zeros are simple and on the critical line</td><td>all nontrivial zeta zeros on the line (the Riemann hypothesis), and GRH for Dirichlet L-functions</td></tr>
-<tr><th scope="row">Who and how</th><td>first found by Claude; checked and written up by Levent Alpöge and Ralph Furman; reproved by Youness Lamzouri</td><td>Alpöge “working with Claude” (his note); Claude credited with key steps near the end</td></tr>
-<tr><th scope="row">Paper</th><td>arXiv preprints (Alpöge–Furman; Lamzouri)</td><td>none; a four-page note, Lean only</td></tr>
-<tr><th scope="row">Lean</th><td>by Anthropic and by Axiom, with comparator statements</td><td>a 17.4-million-line archive; main theorem is Mathlib’s RiemannHypothesis (our reading)</td></tr>
-<tr><th scope="row">Outside checks</th><td>the comparator reported by both; Lamzouri’s independent proof</td><td>full build, standard axioms only, independent kernels and comparator (November 21); Lean community statement</td></tr>
-<tr><th scope="row">Announced</th><td>August 10, 2026</td><td>November 20, 2026</td></tr>
-</tbody>
-</table></div>
-<p class="meta">Figures as the sources report them, checked in our AN02 and AN06 episodes. AN06 is checked in Lean but has no paper or peer review yet; not a ranking. Anthropic makes Claude, which helps make this series.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-an03-an08">
-<h2 id="cmp-an03-an08">Two complexity claims from Anthropic’s formal-math repository, side by side</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/an03-eth-false-3sat/">AN03</a><br><span class="meta">Anthropic</span></th><th scope="col"><a href="../episodes/an08-vp-vnp-lean/">AN08</a><br><span class="meta">Anthropic</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">Claim</th><td>the Exponential Time Hypothesis is false (a 2^o(n) algorithm for 3-SAT)</td><td>VP ≠ VNP over every field (Valiant’s conjecture)</td></tr>
-<tr><th scope="row">Paper</th><td>49 pages, dated October 26, 2026</td><td>70 pages, merged November 23, 2026</td></tr>
-<tr><th scope="row">Provenance (the paper or README)</th><td>core algorithm “found on October 16” by an internal Claude research model, 14M output tokens, no human input</td><td>“discovered by an internal research Claude model”; paper and Lean “written by AI models”; no date or token count given</td></tr>
-<tr><th scope="row">Lean</th><td>ETH false and the full main theorem; 1,050 files, 151,900 lines (our count)</td><td>the main theorems, VP ⊊ VNP and VNP ⊄ VP-bar; 324 files, 72,932 lines (our count)</td></tr>
-<tr><th scope="row">Checks</th><td>Comparator with nanoda in Anthropic’s CI (passed)</td><td>Comparator with nanoda and Lean’s kernel in Anthropic’s CI (passed)</td></tr>
-<tr><th scope="row">Human check</th><td>none known (the paper)</td><td>none (README; Appendix Q)</td></tr>
-<tr><th scope="row">Not claimed</th><td>anything for formulas met in practice; P vs NP</td><td>P vs NP; Boolean circuits</td></tr>
-</tbody>
-</table></div>
-<p class="meta">From both papers and READMEs, checked in our AN03 and AN08 episodes. Not a ranking. Anthropic makes Claude, which helps make this series.</p>
-</section>
-<section class="compare" aria-labelledby="cmp-379-an08">
-<h2 id="cmp-379-an08">Two claims that VP ≠ VNP, side by side</h2>
-<div class="compare-scroll"><table>
-<thead><tr><td></td><th scope="col"><a href="../episodes/379-separation-vp-vnp-every-field/">379</a><br><span class="meta">OpenAI, in its catalogue</span></th><th scope="col"><a href="../episodes/an08-vp-vnp-lean/">AN08</a><br><span class="meta">Anthropic</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">Posted</th><td>November 23, 2026, 17:30 PT (one paper), then seven papers on November 24, 16:18 PT that subsume it (OpenAI)</td><td>November 23, 2026, 13:43 PT; 70 pages; also on Hexagon</td></tr>
-<tr><th scope="row">Hamiltonian cycle and permanent (char ≠ 2)</th><td>exp(c(log N)²/(log log N)²), even for circuits approximating the degree-N coefficients (November 24 paper)</td><td>m^(c(log m)^(1/3)) = 2^(c(log m)^(4/3)), exact and approximating circuits</td></tr>
-<tr><th scope="row">Beyond VP ≠ VNP</th><td>VF ⊊ VBP ⊊ VP ⊊ VNP over every field (grid, tree and path state sums); Euclidean prices for tensors</td><td>VNP ⊄ border VP; border determinantal complexity in Remark N.6 (not in Lean)</td></tr>
-<tr><th scope="row">Lean</th><td>the hierarchy for exact classes and superpolynomial bounds; not the rates; no published build or comparator log</td><td>the quantitative bound and the approximate version; Anthropic’s CI passed (two kernels)</td></tr>
-<tr><th scope="row">Human check</th><td>not stated; the repository calls its manuscripts “raw research data”</td><td>none (README)</td></tr>
-<tr><th scope="row">Cites</th><td>Anthropic’s 3-SAT paper (AN03), 378, 108, 107; not AN08</td><td>108; not 379</td></tr>
-</tbody>
-</table></div>
-<p class="meta">From the papers, checked in our 379 and AN08 episodes. By our arithmetic, AN08’s exponent 4/3 exceeded the November 23 paper’s 5/4; the November 24 bound for the Hamiltonian cycle polynomial and the permanent is eventually larger than AN08’s whatever the constants (with constants 1 and base-2 logs, from N with about 296 digits). Not a ranking, and no judgement on priority. Anthropic makes Claude, which helps make this series.</p>
-</section>
-<section class="special" id="s01" aria-labelledby="s01-h">
-<p class="thumb-kicker">Special S01 · OpenAI, outside its catalogue · announced September 8, 2026 · Mathematical physics</p>
-<h2 id="s01-h">Finite-time blowup for Navier–Stokes and Euler</h2>
-<p>Two papers and Lean proofs claim Navier–Stokes breakdown alternatives (C) and (D), with a smooth force, and blowup for the unforced Euler equations.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>OpenAI, September 8, 2026: two PDFs (166 and 57 pages)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None named in the repository or the papers</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>OpenAI published Lean 4 proofs of the main theorems, with Comparator challenges (<a href="https://github.com/openai/NavierStokesAndEuler">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/s01-navier-stokes-euler-blowup/">Watch the episode and read the record</a> · <a href="../connections/#S01">See its connections</a></p>
-
-</section>
-<section class="special" id="s02" aria-labelledby="s02-h">
-<p class="thumb-kicker">Special S02 · OpenAI, outside its catalogue · Researcher’s paper, made with GPT-6 Astra · posted to arXiv November 25, 2026 · Mathematical physics</p>
-<h2 id="s02-h">An algebraic quantization of gravity from the null cone</h2>
-<p>One physicist’s 83-page arXiv paper proposes a quantum theory of four-dimensional vacuum gravity built from light cones: finite amplitudes, a finite-dimensional Hilbert space for a bounded causal diamond, and black hole entropy with Sen’s logarithmic correction. Human-authored; the acknowledgements say several calculations and proofs were developed with GPT-6 Astra (share not stated). Not peer reviewed; no independent check yet.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>arXiv:2611.34924v1, November 25, 2026 (hep-th; cross-listed gr-qc, math-ph)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 26, 2026, 08:41 UTC: no named physicist on the blogs checked (Not Even Wrong, Shtetl-Optimized, Backreaction, Preposterous Universe, Baez, Physics Forums); two Hacker News threads with a few comments, none from a physicist</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Not yet</dd>
-  </div>
-</dl>
-<p><a href="../episodes/s02-quantum-gravity-null-cone/">Watch the episode and read the record</a> · <a href="../connections/#S02">See its connections</a></p>
-
-</section>
-<section class="special" id="s03" aria-labelledby="s03-h">
-<p class="thumb-kicker">Special S03 · OpenAI, outside its catalogue · Signed arXiv paper; proof for every k derived by ChatGPT 6 Astra · posted to arXiv September 14, 2026 · Theoretical computer science</p>
-<h2 id="s03-h">The k-server conjecture is true</h2>
-<p>Three Oxford computer scientists, Christian Coester, Elias Koutsoupias and Marek Zbysiński, claim the k-server conjecture (1988): the work function algorithm is k-competitive on every metric space, the best possible for deterministic algorithms. Per their acknowledgements, their own potential proved three servers without AI, and “ChatGPT 6 Astra subsequently derived an algebraic proof of correctness for any k”, which the authors adapted and revised. Not peer reviewed; no Lean; no independent check yet.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>arXiv:2609.15979v1, September 14, 2026 (cs.DS)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 29, 2026, 15:57 UTC: no independent check and no claimed error; Aaron Roth (Bluesky, September 15) listed it under “Here are some that fell today” and later wrote “I haven’t read them”; Paul Goldberg (Oxford) called it “impressively short”; a Hacker News thread (35 comments) explained the problem; nothing on the theory blogs checked or in Quanta</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Not yet</dd>
-  </div>
-</dl>
-<p><a href="../episodes/s03-k-server-conjecture/">Watch the episode and read the record</a> · <a href="../connections/#S03">See its connections</a></p>
-
-</section>
-<section class="special" id="an01" aria-labelledby="an01-h">
-<p class="thumb-kicker">AN01 · Anthropic · announced September 4, 2026 · Number theory</p>
-<h2 id="an01-h">Fermat’s Last Theorem, formalized in Lean</h2>
-<p>Anthropic’s Lean proof of Fermat’s Last Theorem, written by Claude agents in 11 days: about 13 million lines, following Darmon, Diamond and Taylor.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Released by Anthropic</dt>
-    <dd>Anthropic’s post and the repository anthropics/fermats-last-theorem, September 4, 2026</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>Reviewed by Kevin Buzzard, outside check of the Lean code: “it checks out” (his blog); not a certification (<a href="https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/">Kevin Buzzard’s blog, September 4, 2026</a>)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Anthropic’s Lean proof of the claim itself: three standard axioms, checked with comparator and a second kernel, as its README reports; not built or run by us (<a href="https://github.com/anthropics/fermats-last-theorem">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an01-fermats-last-theorem-lean/">Watch the episode and read the record</a> · <a href="../connections/#AN01">See its connections</a></p>
-
-</section>
-<section class="special" id="ax01" aria-labelledby="ax01-h">
-<p class="thumb-kicker">AX01 · Axiom Math · announced October 26, 2026 · Group theory</p>
-<h2 id="ax01-h">The classification of finite simple groups, formalized in Lean</h2>
-<p>Axiom Math’s Lean formalization of the classification of finite simple groups, about 43.1 million lines in 24 days, with a new written proof of the Unbalanced Group Theorem.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>Axiom’s blog post, October 26, 2026; repository AxiomMath/CFSG (first commit October 27, UTC); “The Unbalanced Group Theorem” on Hexagon, version 1, October 27</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None independent in our sources; Axiom names Richard Lyons, Dan Nakano and Ronald Solomon as external advisors, and its metadata calls the review “self-assessed”</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean proof of the claim itself: sorry-free, three standard axioms, per its README; not built or run by us (<a href="https://github.com/AxiomMath/CFSG">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax01-classification-finite-simple-groups-lean/">Watch the episode and read the record</a> · <a href="../connections/#AX01">See its connections</a></p>
-
-</section>
-<section class="special" id="psi01" aria-labelledby="psi01-h">
-<p class="thumb-kicker">PSI01 · PSI · announced October 23, 2026 · Mathematical physics</p>
-<h2 id="psi01-h">Three copies of the Werner state: the sharp curve in dimensions three and four and a bound in every dimension</h2>
-<p>Open Quantum Problems 2: Undistillability implies PPT? By Ian MacCormack, Ning Bao.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>PSI GitHub repository, released October 23, 2026</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None independent. Co-author Ning Bao reviewed and edited as a paid contractor to PSI; the paper thanks an unnamed referee for a report on an earlier version, which the first author obtained.</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-partial">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Qutrit case only: Theorems 1.1 and 1.2 at d = 3 (endpoint from PSI&#x27;s own exact certificate), Proposition 4.2(a), Corollary 5.3 for k = 3; 48 Comparator statements. Theorem 1.3 (37/80) is not formalized. Not run by us. (<a href="https://github.com/physical-superintelligence/oqp-batch-2026/tree/main/oqp02-three-copy-werner/lean">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/psi01-05-open-quantum-problems/#psi01">Watch the episode and read the record</a> · <a href="../connections/#PSI01">See its connections</a></p>
-
-</section>
-<section class="special" id="psi02" aria-labelledby="psi02-h">
-<p class="thumb-kicker">PSI02 · PSI · announced October 23, 2026 · Mathematical physics</p>
-<h2 id="psi02-h">The vacuum Bell correlation of the massive free scalar field attains the classical bound for bounded regions beyond a finite separation</h2>
-<p>Open Quantum Problems 12: Bell inequalities for long range vacuum correlations By David Turturean.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>PSI GitHub repository, released October 23, 2026</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None independent. Ning Bao (not an author) wrote a referee report on an earlier draft as a paid contractor to PSI.</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Theorem 1.1 and Corollary 1.2 of the full manuscript as stated, the CHSH form, a direction-uniform version, vacuum existence and noncommutativity; 6 Comparator statements. Not run by us. (<a href="https://github.com/physical-superintelligence/oqp-batch-2026/tree/main/oqp12-vacuum-bell-correlations/lean">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/psi01-05-open-quantum-problems/#psi02">Watch the episode and read the record</a> · <a href="../connections/#PSI02">See its connections</a></p>
-
-</section>
-<section class="special" id="psi03" aria-labelledby="psi03-h">
-<p class="thumb-kicker">PSI03 · PSI · announced October 23, 2026 · Mathematical physics</p>
-<h2 id="psi03-h">The optimal CGLMP measurements on maximally entangled states</h2>
-<p>Open Quantum Problems 27: The power of CGLMP inequalities By David Turturean, Ning Bao.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>PSI GitHub repository, released October 23, 2026</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None independent. The paper thanks Ian MacCormack (PSI) for reviewing earlier drafts and Jim Halverson for coordinating the review (reviewers not named); co-author Ning Bao commented as a paid contractor to PSI.</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Projective bound and equality case (Theorems 1 and 3), attainment, witness tolerance; also statements not claimed by the current paper (tensor-CHSH noise and statistical-strength comparisons at d = 2^m, m ≥ 955 and m ≥ 41; Part A facet statements), from an earlier manuscript; 16 Comparator statements. Not run by us. (<a href="https://github.com/physical-superintelligence/oqp-batch-2026/tree/main/oqp27-cglmp-inequalities/lean">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/psi01-05-open-quantum-problems/#psi03">Watch the episode and read the record</a> · <a href="../connections/#PSI03">See its connections</a></p>
-
-</section>
-<section class="special" id="psi04" aria-labelledby="psi04-h">
-<p class="thumb-kicker">PSI04 · PSI · announced October 23, 2026 · Mathematical physics</p>
-<h2 id="psi04-h">Entanglement Breaking after 2(d−1) PPT Maps</h2>
-<p>Open Quantum Problems 38: The PPT squared conjecture By David Turturean, Ning Bao.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>PSI GitHub repository, released October 23, 2026</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None independent. The paper thanks Adam Levine for reviewing an earlier draft of the proof and Jim Halverson for coordinating the expert review (reviewers not named); co-author Ning Bao verified the result as a paid contractor to PSI.</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Theorem 1 (both sentences), N ≥ 2(d − 1) maps, and an interleaved version; 13 Comparator statements. Not run by us. (<a href="https://github.com/physical-superintelligence/oqp-batch-2026/tree/main/ppt-composition-bound/lean">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/psi01-05-open-quantum-problems/#psi04">Watch the episode and read the record</a> · <a href="../connections/#PSI04">See its connections</a></p>
-
-</section>
-<section class="special" id="psi05" aria-labelledby="psi05-h">
-<p class="thumb-kicker">PSI05 · PSI · announced October 23, 2026 · Mathematical physics</p>
-<h2 id="psi05-h">An extensibly causal quantum process with no purification</h2>
-<p>Open Quantum Problems 43: Are all extensibly causal processes purifiable? By David Turturean, Ning Bao.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>PSI GitHub repository, released October 23, 2026</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None independent. Co-author Ning Bao wrote a referee report (including improvements suggested by an AI review) as a paid contractor to PSI; the paper thanks Jim Halverson for coordinating the expert review (reviewers not named).</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>The counterexample, its Pauli form, the dimension dichotomy, purifiable ⇒ causally separable, ordered ⇒ purifiable and more; 11 Comparator statements. Not run by us. (<a href="https://github.com/physical-superintelligence/oqp-batch-2026/tree/main/oqp43-extensible-causality/lean">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/psi01-05-open-quantum-problems/#psi05">Watch the episode and read the record</a> · <a href="../connections/#PSI05">See its connections</a></p>
-
-</section>
-<section class="special" id="ax02" aria-labelledby="ax02-h">
-<p class="thumb-kicker">AX02 · Axiom Math · announced October 12, 2026 · Number theory</p>
-<h2 id="ax02-h">No zeros past 31/32 for the Dedekind zeta function of every number field</h2>
-<p>Dean Cureton and Jesse Thorner, with AxiomProver, claim a zero-free half-plane Re s > 31/32 for every Dedekind zeta function, building on OpenAI’s results 003 and 029.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>Hexagon 2610.00200: version 1 October 12, 2026; version 2 October 14 (“A mix of human-written and AI-generated”)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None named in our sources (the paper thanks Ken Ono for his helpful comments)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean proof: README says only Lean’s three standard axioms; metadata review “agent-reviewed”; not built or run by us (<a href="https://github.com/AxiomMath/DedekindZetaZeroFree">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax02-dedekind-zeta-zero-free-region/">Watch the episode and read the record</a> · <a href="../connections/#AX02">See its connections</a></p>
-
-</section>
-<section class="special" id="ax03" aria-labelledby="ax03-h">
-<p class="thumb-kicker">AX03 · Axiom Math · announced September 17, 2026 · Combinatorics</p>
-<h2 id="ax03-h">The Huang–Jiang–Oblomkov conjecture: Rogers–Ramanujan identities from X^a = Y^b</h2>
-<p>Yifeng Huang, Kenny Lau and Ken Ono prove the Huang–Jiang–Oblomkov conjecture for every coprime pair 1 < a < b, with a Lean proof by Axiom.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>arXiv 2609.20567: version 1 September 17, 2026; version 2 October 7</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None named in our sources</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean proof (with AxiomProver): the README says the comparator run on October 7, 2026 reported “Your solution is okay!”; not built or run by us (<a href="https://github.com/AxiomMath/HJO">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax03-huang-jiang-oblomkov-conjecture/">Watch the episode and read the record</a> · <a href="../connections/#AX03">See its connections</a></p>
-
-</section>
-<section class="special" id="ax04" aria-labelledby="ax04-h">
-<p class="thumb-kicker">AX04 · Axiom Math · announced October 14, 2026 · Number theory</p>
-<h2 id="ax04-h">Explicit positive lower density for the Collatz conjecture</h2>
-<p>Kenny Lau, with AxiomProver, makes Lech Mazur’s positive-proportion theorem explicit, with the constant 2^2^2^163. Not a proof of the Collatz conjecture.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>Hexagon 2610.00249: version 1 October 14, 2026; version 2 October 21 (“A mix of human-written and AI-generated”)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None named in our sources</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean proof: scope Theorem 1.3, Remark 1.4 and Corollary 1.2, no sorry, only Lean’s three standard axioms, review “author-verified”; not built or run by us (<a href="https://github.com/AxiomMath/CollatzPositiveDensity">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax04-collatz-positive-density/">Watch the episode and read the record</a> · <a href="../connections/#AX04">See its connections</a></p>
-
-</section>
-<section class="special" id="ax05" aria-labelledby="ax05-h">
-<p class="thumb-kicker">AX05 · Axiom Math · announced August 27, 2026 · Probability and statistical mechanics</p>
-<h2 id="ax05-h">The Lyons–White conjecture: rate-monotonicity of random walks on dihedral groups</h2>
-<p>Colin Defant and Ken Ono (Axiom Math), with AxiomProver, prove that on every dihedral group raising symmetric clock rates never increases the ℓ^p distance to uniform when p is an even integer, and that every other p > 1 fails on some dihedral group.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>arXiv 2608.27708: version 1 August 27, 2026 (the only version); both authors at Axiom Math</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None named in our sources</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean proof (the blog says AxiomProver generated it): human-written challenge file with Theorems A, B and C (C for p &gt; 1), only Lean’s three standard axioms permitted, README “locally verified with the comparator”; not built or run by us (<a href="https://github.com/AxiomMath/LyonsWhite">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax05-lyons-white-conjecture/">Watch the episode and read the record</a> · <a href="../connections/#AX05">See its connections</a></p>
-
-</section>
-<section class="special" id="ax06" aria-labelledby="ax06-h">
-<p class="thumb-kicker">AX06 · Axiom Math · announced November 4, 2026 · Algebraic and complex geometry</p>
-<h2 id="ax06-h">The Stacks Project, formalized in Lean</h2>
-<p>Axiom Math’s Lean formalization of the Stacks Project, about 15.75 million lines: 16,219 of 16,249 formalizable tags counted as complete by its own data, about 97% of the formalized tags written by AI agents and not yet human-reviewed. Known mathematics; counterexamples to some printed statements are Axiom’s claims.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Released by Axiom</dt>
-    <dd>Axiom’s blog post, website and repository AxiomMath/Stacks, November 4, 2026; no paper</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None in our sources; Axiom’s metadata says StacksFrontier (about 97% of the formalized tags, our tally) “has not yet had human review”, review status “self-assessed”</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean library: no sorry and three standard axioms, per its README; 16,219 of 16,249 formalizable tags counted as complete by the site’s data; no CI runs and no comparator file; not built or run by us (<a href="https://github.com/AxiomMath/Stacks">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax06-stacks-project-lean/">Watch the episode and read the record</a> · <a href="../connections/#AX06">See its connections</a></p>
-
-</section>
-<section class="special" id="an02" aria-labelledby="an02-h">
-<p class="thumb-kicker">AN02 · Anthropic · announced August 10, 2026 · Number theory</p>
-<h2 id="an02-h">More than two thirds of the zeta zeros are simple and on the critical line</h2>
-<p>A result first found by Claude and written up by Levent Alpöge and Ralph Furman of Anthropic, proved again by Youness Lamzouri, with Lean by Anthropic and by Axiom.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>arXiv 2608.13637 (Alpöge and Furman, August 13, 2026; v2 August 19) and 2609.02882 (Lamzouri, September 2; v2 September 8); Anthropic’s post, August 10</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None named in our sources; the proof was checked by its listed authors at Anthropic, and Brian Conrey and Daniel Goldston are thanked for reading the manuscript</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Lean by Anthropic (the Alpöge–Furman paper, 17 comparator statements) and by Axiom (Lamzouri’s proof, 12 statements); both report the comparator; not built or run by us (<a href="https://github.com/anthropics/formal-math">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an02-simple-zeros-riemann-zeta/">Watch the episode and read the record</a> · <a href="../connections/#AN02">See its connections</a></p>
-
-</section>
-<section class="special" id="an03" aria-labelledby="an03-h">
-<p class="thumb-kicker">AN03 · Anthropic · announced October 26, 2026 · Theoretical computer science</p>
-<h2 id="an03-h">A 2^o(n) time algorithm for 3-SAT</h2>
-<p>A paper credited to Claude (Anthropic) claims a deterministic 2^o(n) algorithm for 3-SAT, refuting the Exponential Time Hypothesis, released the same day as OpenAI’s paper with the same claim (result 378). Purely asymptotic; Lean by Anthropic.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (anthropics/formal-math, folder eth), dated October 26, 2026; not on arXiv; on Hexagon as 2610.00577v1, posted October 26, 2026, 22:12 Pacific time (noted November 9)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None named in our sources; the paper names no person who checked the printed proof. The Impagliazzo–Paturi–Williams letter concerns OpenAI’s claim and lists this paper among its resources</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Lean by Anthropic: ETHIsFalse and the full Main Theorem, checked by Comparator with nanoda in CI; written and reviewed by AI models, no person known to have checked it (the paper); not built or run by us (<a href="https://github.com/anthropics/formal-math/tree/main/eth">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an03-eth-false-3sat/">Watch the episode and read the record</a> · <a href="../connections/#AN03">See its connections</a></p>
-
-</section>
-<section class="special" id="ax07" aria-labelledby="ax07-h">
-<p class="thumb-kicker">AX07 · Axiom Math · announced November 6, 2026 · Algebraic and complex geometry</p>
-<h2 id="ax07-h">The Weil conjectures formalized in Lean</h2>
-<p>Axiom Math’s Lean formalization of the four Weil conjectures, following Freitag–Kiehl (1988): about 980 modules that its README says were written by AI agents and not yet reviewed by humans. The decisive weight estimate comes from the unreviewed StacksFrontier tier of AX06. Its README says it proves verbatim an outside LeanEval statement (without the Betti numbers); our text check agrees the statement matches. Known mathematics, not a new theorem.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Released by Axiom</dt>
-    <dd>Axiom’s blog post and repository AxiomMath/Weil, November 6, 2026; no paper</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found; the README says the about 980 modules were written by AI agents and “the code has not yet been reviewed by humans”; the decisive weight estimate is in StacksFrontier, which Axiom’s metadata says “has not yet had human review”; the blog post lists nine people and does not mention AI</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean library: all four conjectures, no sorry and no added axiom, per its README; proves the LeanEval statement weil_conjectures verbatim, per its README (our text check: the statements match; it omits the Betti numbers); no CI runs, no comparator file or run; Lean v4.34.0-rc2 on Stacks 012108f; not built or run by us (<a href="https://github.com/AxiomMath/Weil">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax07-weil-conjectures-lean/">Watch the episode and read the record</a> · <a href="../connections/#AX07">See its connections</a></p>
-
-</section>
-<section class="special" id="psi06" aria-labelledby="psi06-h">
-<p class="thumb-kicker">PSI06 · PSI · announced November 6, 2026 · Theoretical computer science</p>
-<h2 id="psi06-h">A proof of the Aaronson–Ambainis conjecture</h2>
-<p>PSI says a non-public Anthropic model found a proof of the Aaronson–Ambainis conjecture (open since 2008): every bounded polynomial on the cube of degree d with variance at least ε has a bit of influence at least (ε/d)<sup>7</sup>. A 60-page paper by David Turturean and a Lean proof of the influence bound; the recorded checks were PSI’s own (rented machines, private repositories). Not on arXiv, not peer reviewed; the quantum consequences are not in Lean.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>PSI GitHub repository, released November 6, 2026 (not on arXiv)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None independent. Jim Halverson (audited the proof) and Phiala Shanahan (commented on the Lean) are PSI advisors. The Stanford group of Guy Blanc, Jordan Docter, Carmen Strassle and Li-Yang Tan is quoted on PSI’s page (“This is a huge result”) and, PSI says, is writing a shorter exposition; no statement under their own names found, and none from Scott Aaronson or Andris Ambainis (checked November 6, 2026).</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>The influence bound (Theorem 1.1, Corollary 1.2) as PrintedConjecture, a Mathlib-only statement with the bound (ε/d)^7; four theorems, no placeholder and no added axiom, per the README; replays by leanchecker and lean4lean and a comparator run with nanoda, run by PSI itself on rented machines and in private GitHub repositories (0 public Actions runs). The quantum consequences (Section 1.3) are not formalized, nor Sections 1.4, 1.5 and 9. Not run by us. (<a href="https://github.com/physical-superintelligence/aaronson-ambainis/blob/main/AaronsonAmbainis/Conjecture.lean">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/psi06-aaronson-ambainis-conjecture/">Watch the episode and read the record</a> · <a href="../connections/#PSI06">See its connections</a></p>
-
-</section>
-<section class="special" id="an04" aria-labelledby="an04-h">
-<p class="thumb-kicker">AN04 · Anthropic · announced November 9, 2026 · Number theory</p>
-<h2 id="an04-h">Fermat’s Last Theorem in Lean in 30 hours (claimed)</h2>
-<p>Anthropic says about 1,000 Fable 5.2 agents redid its September Lean formalization of Fermat’s Last Theorem (AN01) in about 30 hours, with one-third the tokens and a proof seven times shorter. Its blog and system card say the agents started from 60 statements, definitions and 47 proved lemmas from the September run. No Lean code is public and no outside check is named. Known mathematics, not a new theorem.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Announced, paper not public</dt>
-    <dd>No paper yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 9, 2026; no outside check is named. The announcement’s footnote 4 says the external organizations it names (its pre-release safety evaluators) did not review the post or the system card.</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Not yet</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an04-fermat-lean-fable-5-2/">Watch the episode and read the record</a></p>
-
-</section>
-<section class="special" id="an05" aria-labelledby="an05-h">
-<p class="thumb-kicker">AN05 · Anthropic · announced November 7, 2026 · Mathematical physics</p>
-<h2 id="an05-h">The spinless modular bootstrap at large central charge</h2>
-<p>A Hexagon preprint contributed by Anthropic (author line “Claude (Anthropic)”, no named human author) claims the exact best slope Λ_V = 12π²/(π² + 4 arcsinh²1) ≈ 9.1266 of the spinless modular bootstrap bound Δ₁ ≤ c/Λ at large central charge, previously known only to lie between 8.503 and 12. Optimality proved by hand, attainment computer-assisted, finer details conjectured. Mathematical physics, at the edge of the series’ scope.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>Hexagon preprint hexagon:2611.00174v1, November 7, 2026; contributed by Anthropic, no human author claimed; not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 9, 2026. Per the provenance note, Claude wrote the paper “following brief guidance from a physicist, who also checked every main result”; the physicist is not named</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Not yet</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an05-modular-bootstrap-large-c/">Watch the episode and read the record</a> · <a href="../connections/#AN05">See its connections</a></p>
-
-</section>
-<section class="special" id="ax08" aria-labelledby="ax08-h">
-<p class="thumb-kicker">AX08 · Axiom Math · announced November 10, 2026 · Combinatorics</p>
-<h2 id="ax08-h">Cluster algebras, formalized in Lean</h2>
-<p>Axiom Math’s Lean library for the first seven chapters of Fomin, Williams and Zelevinsky’s <i>Introduction to Cluster Algebras</i>: the Laurent phenomenon, Somos-4 and the finite type classification (with the E8 counts checked by Lean’s kernel) are in; positivity is not. Cited results and some exercises enter as stated hypotheses. Axiom’s project site says AI agents (Anthropic’s Claude) wrote it; the blog post does not mention AI. A comparator file for 11 headline statements and one CI build; no independent check yet. Known mathematics, not a new theorem.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Released by Axiom</dt>
-    <dd>Axiom’s blog post, repository and project site, November 2026; no paper</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found; Axiom’s project site says AI agents (Anthropic’s Claude) formalized the blueprint entry by entry, with mathematicians deciding scope, assumptions and the treatment of exercises; its data label every declaration “reviewed” without saying who reviewed it; the blog post lists 32 people and does not mention AI; the README says nothing about authorship</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean library: no sorry and no axiom declarations (our grep); 17 assumed statements enter as hypotheses (the Laurent phenomenon takes 4, the classification 13 hypothesis inputs); comparator file for 11 statements, local run reported in the README, no published log; one CI build (success), which does not run the comparator; Lean v4.35.0, Mathlib only; not built or run by us (<a href="https://github.com/AxiomMath/ClusterAlgebras">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax08-cluster-algebras-lean/">Watch the episode and read the record</a> · <a href="../connections/#AX08">See its connections</a></p>
-
-</section>
-<section class="special" id="ax09" aria-labelledby="ax09-h">
-<p class="thumb-kicker">AX09 · Axiom Math · announced November 12, 2026 · Number theory</p>
-<h2 id="ax09-h">Faltings’ theorem (the Mordell conjecture), formalized in Lean</h2>
-<p>Axiom Math’s Lean proof of Faltings’ theorem (curves of genus at least two over a number field have finitely many rational points), following Bombieri’s 1990 simplification of Vojta’s proof. The statement matches the LeanEval benchmark problem written by Junyan Xu (our text comparison). The README says about 430 modules were written by AI agents and not yet reviewed by humans; the code rests on Axiom’s AI-written StacksFrontier library (AX06). No CI or comparator run; partial outside builds. A known theorem, not new mathematics.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Released by Axiom</dt>
-    <dd>Axiom’s blog post and repository, November 2026; no paper</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found; the README says the code was written by AI agents and “has not yet been reviewed by humans”; the blog post names no people and does not mention AI; an outside GitHub issue reports a partial build (179 modules, no error) and asks for build files</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean library: the full theorem over number fields, and the LeanEval statement verbatim (README; our text comparison agrees); no sorry and no axiom declarations (our grep); no CI, no comparator file; Lean v4.35.0, Mathlib and Axiom’s Stacks library (all 336 direct Stacks imports from StacksFrontier, not yet human-reviewed); not built or run by us (<a href="https://github.com/AxiomMath/Mordell">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax09-faltings-theorem-lean/">Watch the episode and read the record</a> · <a href="../connections/#AX09">See its connections</a></p>
-
-</section>
-<section class="special" id="ax10" aria-labelledby="ax10-h">
-<p class="thumb-kicker">AX10 · Axiom Math · announced November 17, 2026 · Algebraic and complex geometry</p>
-<h2 id="ax10-h">The minimal model program in dimension at most four, formalized in Lean (OpenAI’s result 056)</h2>
-<p>Axiom Math’s Lean library for the minimal model program in dimension at most four. By Axiom’s account, its Lean theorems formalize the main theorem of OpenAI’s projective fourfold paper (result 056): every program for a projective log canonical fourfold with rational boundary, over an algebraically closed field of characteristic zero, has finitely many birational steps, and a maximal one ends at a nef adjoint or a Mori fibre space. By our reading the Lean statement matches the paper’s Theorem 1.2. The README says about 2,270 modules were written by AI agents and not yet reviewed by humans; the code rests on Axiom’s AI-written StacksFrontier library (AX06). No CI or comparator run. No new mathematics beyond result 056; the four Kähler papers are not covered.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Released by Axiom</dt>
-    <dd>Axiom’s blog post and repository, November 2026; no paper (OpenAI’s projective paper is an unrefereed preprint)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found; the README says the code was written by AI agents and “has not yet been reviewed by humans”; neither the README nor the post names the AI model; no issues or outside builds as of November 17, 2026</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Axiom’s Lean library: the projective fourfold theorem of result 056 (continuation, termination for every program, endpoints of maximal programs) and a dimension-three theorem for ℚ-factorial dlt pairs over ℂ (README); by our reading the main statement matches the paper’s Theorem 1.2 (definitions underneath not checked); no sorry and no axiom declarations (our grep); no CI, no comparator file; Lean v4.35.0, Mathlib and Axiom’s Stacks library (all 1,536 direct Stacks imports from StacksFrontier, not yet human-reviewed); not built or run by us (<a href="https://github.com/AxiomMath/MMP">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/ax10-minimal-model-program-lean/">Watch the episode and read the record</a> · <a href="../connections/#AX10">See its connections</a></p>
-
-</section>
-<section class="special" id="an06" aria-labelledby="an06-h">
-<p class="thumb-kicker">AN06 · Anthropic · announced November 20, 2026 · Number theory</p>
-<h2 id="an06-h">The Riemann hypothesis and GRH for Dirichlet L-functions, claimed in Lean (Alpöge, with Claude)</h2>
-<p>Levent Alpöge, a mathematician at Anthropic, says that working with Claude he found a proof of the Riemann hypothesis and of the Generalized Riemann Hypothesis for Dirichlet L-functions, formalized in Lean “without assumptions” (note, November 20, 2026). There is no paper, only a Lean archive of 175,187 files (about 17.4 million lines; our count). By our reading the main theorem is Mathlib’s own RiemannHypothesis and the companion statements are GRH for Dirichlet L-functions; not the Extended RH. On November 21 Andrew Sutherland (MIT) published a full build with only Lean’s three standard axioms, independent kernels accepted the proof, and the Lean and Mathlib communities said they have “full confidence” it is correct. No human-readable proof or peer review yet; not built or run by us.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Announced; checked in Lean, no paper</dt>
-    <dd>No paper yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>Reviewed by Andrew Sutherland (MIT; checks run with Claude Code), outside check of the Lean code: full build, standard axioms only, independent kernels accept it; no human review of the argument yet; not a certification (<a href="https://math.mit.edu/~drew/grh/">Andrew Sutherland’s check log</a>)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Lean archive (Lean v4.33.1, Mathlib 0df444a; 175,187 files, 17,374,215 lines, our count): main theorem uses Mathlib’s RiemannHypothesis; four companion statements (GRH for Dirichlet L-functions) in a 16-line file importing only Mathlib; by our reading they say what is claimed; no sorry/axiom/native_decide by our text search; Sutherland’s #print axioms: only propext, Classical.choice, Quot.sound; kernel replay and independent kernels accept it; comparator confirms the statement (November 21); not built or run by us (<a href="https://alpo.ge/remark.pdf">note linking the archive</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an06-riemann-hypothesis-lean/">Watch the episode and read the record</a> · <a href="../connections/#AN06">See its connections</a></p>
-
-</section>
-<section class="special" id="an07" aria-labelledby="an07-h">
-<p class="thumb-kicker">AN07 · Anthropic · announced November 20, 2026 · Number theory</p>
-<h2 id="an07-h">The Riemann hypothesis in Lean, checked: what the kernels confirm (follow-up to AN06)</h2>
-<p>The follow-up to AN06. Levent Alpöge’s Lean proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, made working with Claude, has been checked by people outside Anthropic. Andrew Sutherland (MIT; checks run with Claude Code) reports all 175,187 modules compiling with zero errors, only Lean’s three standard axioms, the exported proof accepted by the independent kernels nanoda and con-leche, and the statements matched exactly to Mathlib’s; the Lean and Mathlib communities say they have “full confidence” it is correct. That means the formal statements follow from the standard axioms according to those kernels, relying on Mathlib’s definitions. No paper, human-readable proof or peer review yet; not built or run by us.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Announced; checked in Lean, no paper</dt>
-    <dd>No paper yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>Reviewed by Andrew Sutherland (MIT; checks run with Claude Code), outside check of the Lean code: full build, standard axioms only, independent kernels accept it; no human review of the argument yet; not a certification (<a href="https://math.mit.edu/~drew/grh/">Andrew Sutherland’s verification files</a>)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Same archive as AN06 (Lean v4.33.1, Mathlib v4.33.1; 175,187 modules, 17,374,215 lines, our count). Checked by others, not by us: statements = Mathlib’s RiemannHypothesis and GRH for Dirichlet L-functions (comparator and con-leche --compare); standard axioms only; independent kernels accept. Not built or run by us (<a href="https://math.mit.edu/~drew/grh/">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an07-riemann-hypothesis-lean-checked/">Watch the episode and read the record</a></p>
-
-</section>
-<section class="special" id="an08" aria-labelledby="an08-h">
-<p class="thumb-kicker">AN08 · Anthropic · announced November 23, 2026 · Theoretical computer science</p>
-<h2 id="an08-h">VP ≠ VNP over every field</h2>
-<p>A paper credited to Claude (Anthropic) claims that, over every field, arithmetic circuits for the Hamiltonian cycle polynomial, and for the permanent outside characteristic 2, need more than m^(c·(log m)^(1/3)) gates for all large m, so VP ≠ VNP: Valiant’s conjecture of 1979. Lean by Anthropic, passing its own CI; no human mathematician has checked the proof (README). Not P vs NP.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (anthropics/formal-math, folder vp-vnp), merged November 23, 2026, 13:43 Pacific time; on Hexagon as 2611.00954v1 (November 23, 2026); not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 23, 2026, about 17:00 PT. The README says no human mathematician has checked the proof; Appendix Q says whether the statements say what is meant “was judged only by AI readers”. Hexagon labels the text “A mix of human-written and AI-generated text”</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Lean by Anthropic: MainTheorem, MainTheoremApprox, Separation (VP ⊊ VNP), SeparationClosure and the real permanent bound, stated from Mathlib alone; Anthropic’s CI on the merge commit passed (build, Comparator, nanoda and Lean’s kernel, standard axioms only). The paper’s printed proofs rest on Lean at four points; Remark N.6 not formalized. 324 files, 72,932 lines (our count). Not built or run by us (<a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an08-vp-vnp-lean/">Watch the episode and read the record</a> · <a href="../connections/#AN08">See its connections</a></p>
-
-</section>
-<div class="special-group" id="go01-06-cogentic-2026-11-25">
-<h2 id="go01-06-cogentic-2026-11-25-h">Google Cogentic: six papers of November 25, 2026</h2>
-<p>Six papers attributed to Google’s Cogentic agent (Gemini 4), each with a Lean 4 formalization claimed but not yet released, added to google-research/google-research on November 25, 2026; one episode each. <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers">The repository folder</a>.</p>
+<p class="lede">What’s new beyond OpenAI’s catalogue: 39 claims from every lab, newest first, each with the same four-step record and kept out of the catalogue counts.</p>
+<p class="sp-links">By lab: <a href="../labs/openai/">OpenAI</a> · <a href="../labs/axiom/">Axiom Math</a> · <a href="../labs/psi/">PSI</a> · <a href="../labs/anthropic/">Anthropic</a> · <a href="../labs/google/">Google</a> · <a href="../labs/">How the labs compare</a> · <a href="../side-by-side/">Side by side</a></p>
+<div class="sp-filters" id="sp-filters" hidden>
+<div class="fgroup" role="group" aria-labelledby="f-lab"><span class="fgroup-k" id="f-lab">Lab</span><button type="button" class="fchip" data-filter="lab" data-value="" aria-pressed="true">All</button><button type="button" class="fchip" data-filter="lab" data-value="openai" aria-pressed="false">OpenAI</button><button type="button" class="fchip" data-filter="lab" data-value="axiom" aria-pressed="false">Axiom Math</button><button type="button" class="fchip" data-filter="lab" data-value="psi" aria-pressed="false">PSI</button><button type="button" class="fchip" data-filter="lab" data-value="anthropic" aria-pressed="false">Anthropic</button><button type="button" class="fchip" data-filter="lab" data-value="google" aria-pressed="false">Google</button></div>
+<div class="fgroup" role="group" aria-labelledby="f-field"><span class="fgroup-k" id="f-field">Field</span><button type="button" class="fchip" data-filter="field" data-value="" aria-pressed="true">All</button><button type="button" class="fchip" data-filter="field" data-value="algebraic-and-complex-geometry" aria-pressed="false">Algebraic and complex geometry</button><button type="button" class="fchip" data-filter="field" data-value="combinatorics" aria-pressed="false">Combinatorics</button><button type="button" class="fchip" data-filter="field" data-value="convex-and-metric-geometry" aria-pressed="false">Convex and metric geometry</button><button type="button" class="fchip" data-filter="field" data-value="group-theory" aria-pressed="false">Group theory</button><button type="button" class="fchip" data-filter="field" data-value="mathematical-physics" aria-pressed="false">Mathematical physics</button><button type="button" class="fchip" data-filter="field" data-value="number-theory" aria-pressed="false">Number theory</button><button type="button" class="fchip" data-filter="field" data-value="probability-and-statistical-mechanics" aria-pressed="false">Probability and statistical mechanics</button><button type="button" class="fchip" data-filter="field" data-value="theoretical-computer-science" aria-pressed="false">Theoretical computer science</button></div>
+<div class="fgroup" role="group" aria-labelledby="f-lean"><span class="fgroup-k" id="f-lean">Lean</span><button type="button" class="fchip" data-filter="lean" data-value="" aria-pressed="true">All</button><button type="button" class="fchip" data-filter="lean" data-value="yes" aria-pressed="false">Lean proof published</button><button type="button" class="fchip" data-filter="lean" data-value="no" aria-pressed="false">No Lean proof</button></div>
+<div class="fgroup" role="group" aria-labelledby="f-signed"><span class="fgroup-k" id="f-signed">Authors</span><button type="button" class="fchip" data-filter="signed" data-value="" aria-pressed="true">All</button><button type="button" class="fchip" data-filter="signed" data-value="yes" aria-pressed="false">Signed paper</button><button type="button" class="fchip" data-filter="signed" data-value="no" aria-pressed="false">Not signed</button></div>
+<p class="sp-status" role="status" aria-live="polite"><span id="sp-shown">39</span> of 39 shown <button type="button" class="fchip sp-reset" id="sp-reset" hidden>Show all</button></p>
 </div>
-<section class="special" id="go01" aria-labelledby="go01-h">
-<p class="thumb-kicker">GO01 · Google · announced November 25, 2026 · Theoretical computer science</p>
-<h2 id="go01-h">Unconditional Integer Factorization in Time L_N[1/3, O(1)]</h2>
-<p>A paper attributed to Google’s Cogentic agent (Gemini 4) claims a Las Vegas Turing machine that outputs the complete, AKS-certified prime factorization of every integer N in expected time L_N[1/3, 105] and memory L_N[1/3, 40], with no unproven hypotheses: the number field sieve’s exponent, proven, but with a constant far above the sieve’s 1.92, so no threat to RSA. Lean claimed, not released; no human check named.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/integer_factorization), commit 4a7bc8ab0bc7, November 25, 2026; not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None from a named expert found as of November 25, 2026, morning PT; news write-ups only. The README says the paper and its Lean “were entirely obtained by Cogentic”, with “no human interaction other than the initial prompt”; no human check is named</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Claimed, not released: the README says a complete, Mathlib-only Lean 4 (v4.35.0) formalization “has also been completed and will be released in a companion submission”. Nothing public as of 15:31 UTC, November 25</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go01-integer-factorization-l-one-third/">Watch the episode and read the record</a> · <a href="../connections/#GO01">See its connections</a></p>
-
+<section class="sp-month" aria-labelledby="m-2026-11">
+<h2 id="m-2026-11">November 2026 <span class="sp-count">· <span class="n">22</span> <span class="w">specials</span></span></h2>
+<ol class="sp-list">
+<li class="sp-item" id="s02" data-lab="openai" data-field="mathematical-physics" data-lean="no" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/s02-quantum-gravity-null-cone/">
+    <span class="k">S02 · OpenAI-linked, outside its catalogue · <span class="nowrap">November 25, 2026</span></span>
+    <span class="special-title">Quantum gravity from the null cone?</span>
+    <span class="chips"><span class="chip chip-signed" title="Venkatesa Chandrasekaran">Signed paper</span><span class="chip chip-dim">No Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Mathematical physics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go01" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="no"><span class="anchor" id="go01-06-cogentic-2026-11-25"></span>
+  <a class="special-card sp-card" href="../episodes/go01-integer-factorization-l-one-third/">
+    <span class="k">GO01 · Google · <span class="nowrap">November 25, 2026</span></span>
+    <span class="special-title">Factoring in proven time L[1/3, 105]?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip">Lean claimed, not public</span><span class="chip chip-unsigned">No author line</span><span class="chip chip-batch" title="Google Cogentic: six papers of November 25, 2026">Cogentic ×6</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Lean proof claimed, not released"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go02" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/go02-deterministic-subexponential-factoring/">
+    <span class="k">GO02 · Google · <span class="nowrap">November 25, 2026</span></span>
+    <span class="special-title">Factoring with no coin flips, below exponential time?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip">Lean claimed, not public</span><span class="chip chip-unsigned">No author line</span><span class="chip chip-batch" title="Google Cogentic: six papers of November 25, 2026">Cogentic ×6</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Lean proof claimed, not released"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go03" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/go03-discrete-log-small-characteristic/">
+    <span class="k">GO03 · Google · <span class="nowrap">November 25, 2026</span></span>
+    <span class="special-title">Discrete logarithms below quasi-polynomial time?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip">Lean claimed, not public</span><span class="chip chip-unsigned">No author line</span><span class="chip chip-batch" title="Google Cogentic: six papers of November 25, 2026">Cogentic ×6</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Lean proof claimed, not released"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go04" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/go04-log-rank-square-root-barrier/">
+    <span class="k">GO04 · Google · <span class="nowrap">November 25, 2026</span></span>
+    <span class="special-title">Past the square-root barrier for log-rank?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip">Lean claimed, not public</span><span class="chip chip-unsigned">No author line</span><span class="chip chip-batch" title="Google Cogentic: six papers of November 25, 2026">Cogentic ×6</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Lean proof claimed, not released"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go05" data-lab="google" data-field="combinatorics" data-lean="no" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/go05-edge-reconstruction-linear-density/">
+    <span class="k">GO05 · Google · <span class="nowrap">November 25, 2026</span></span>
+    <span class="special-title">Rebuild a graph from its cards?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip">Lean claimed, not public</span><span class="chip chip-unsigned">No author line</span><span class="chip chip-batch" title="Google Cogentic: six papers of November 25, 2026">Cogentic ×6</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Lean proof claimed, not released"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Combinatorics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go06" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/go06-nash-equilibrium-one-fifth/">
+    <span class="k">GO06 · Google · <span class="nowrap">November 25, 2026</span></span>
+    <span class="special-title">1/5-approximate Nash equilibria in polynomial time?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip">Lean claimed, not public</span><span class="chip chip-unsigned">No author line</span><span class="chip chip-batch" title="Google Cogentic: six papers of November 25, 2026">Cogentic ×6</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Lean proof claimed, not released"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go07" data-lab="google" data-field="convex-and-metric-geometry" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/go07-hadwiger-covering-3d/">
+    <span class="k">GO07 · Google · <span class="nowrap">November 24, 2026</span></span>
+    <span class="special-title">Hadwiger’s covering conjecture in 3D?</span>
+    <span class="chips"><span class="chip chip-signed" title="Dror Aiger, Sariel Har-Peled and Goran Žužić">Signed paper</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; the authors (Gemini 4 Carbon agentic harness, per the paper) published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Convex and metric geometry</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go09" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="no"><span class="anchor" id="go08-11-cogentic-2026-10-30"></span>
+  <a class="special-card sp-card" href="../episodes/go09-fictitious-play-slow-convergence/">
+    <span class="k">GO09 · Google · <span class="nowrap">November 24, 2026</span></span>
+    <span class="special-title">How slow can fictitious play be?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip chip-dim">No Lean</span><span class="chip chip-unsigned">No author line</span><span class="chip chip-concurrent">Concurrent work</span><span class="chip chip-batch" title="Google Cogentic: four earlier papers (October 30 – November 24, 2026)">Cogentic ×4</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="go10" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/go10-subadditive-prophet-inequalities/">
+    <span class="k">GO10 · Google · <span class="nowrap">November 24, 2026</span></span>
+    <span class="special-title">Posted prices: no constant guarantee?</span>
+    <span class="chips"><span class="chip chip-signed" title="Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Grigoris Velegkas, Di Wang and Mingfei Zhao">Signed paper</span><span class="chip chip-dim">No Lean</span><span class="chip chip-concurrent">Concurrent work</span><span class="chip chip-batch" title="Google Cogentic: four earlier papers (October 30 – November 24, 2026)">Cogentic ×4</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="an08" data-lab="anthropic" data-field="theoretical-computer-science" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/an08-vp-vnp-lean/">
+    <span class="k">AN08 · Anthropic · <span class="nowrap">November 23, 2026</span></span>
+    <span class="special-title">VP ≠ VNP over every field?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip chip-lean">Lean</span><span class="chip chip-unsigned">No human author</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Anthropic published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Theoretical computer science</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+<li class="sp-item" id="an06" data-lab="anthropic" data-field="number-theory" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/an06-riemann-hypothesis-lean/">
+    <span class="k">AN06 · Anthropic · <span class="nowrap">November 20, 2026</span></span>
+    <span class="special-title">The Riemann hypothesis in Lean? An Anthropic mathematician’s proof with Claude, checked in Lean; no paper yet</span>
+    <span class="chips"><span class="chip chip-kind">Announcement</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Announced; checked in Lean, no paper; reviewed by Andrew Sutherland (MIT; checks run with Claude Code), outside check of the Lean code; not yet peer reviewed; Levent Alpöge (Anthropic, with Claude) published a Lean proof of the main theorem"><span class="box"></span><span class="box on"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Number theory</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+<li class="sp-item" id="an07" data-lab="anthropic" data-field="number-theory" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/an07-riemann-hypothesis-lean-checked/">
+    <span class="k">AN07 · Anthropic · <span class="nowrap">November 20, 2026</span></span>
+    <span class="special-title">The Riemann hypothesis in Lean, checked: what the kernels confirm, and what they don’t</span>
+    <span class="chips"><span class="chip chip-kind">Announcement</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Announced; checked in Lean, no paper; reviewed by Andrew Sutherland (MIT; checks run with Claude Code), outside check of the Lean code; not yet peer reviewed; Levent Alpöge (Anthropic, with Claude) published a Lean proof of the main theorem"><span class="box"></span><span class="box on"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Number theory</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+<li class="sp-item" id="go11" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/go11-vc-sample-compression/">
+    <span class="k">GO11 · Google · <span class="nowrap">November 18, 2026</span></span>
+    <span class="special-title">Sample compression, polynomial at last?</span>
+    <span class="chips"><span class="chip chip-signed" title="Yang Cai, Vineet Gupta, Yanchen Jiang, Christopher Liaw, Aranyak Mehta, Shay Moran, Grigoris Velegkas, Di Wang and Manfred K. Warmuth">Signed paper</span><span class="chip chip-dim">No Lean</span><span class="chip chip-batch" title="Google Cogentic: four earlier papers (October 30 – November 24, 2026)">Cogentic ×4</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="ax10" data-lab="axiom" data-field="algebraic-and-complex-geometry" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/ax10-minimal-model-program-lean/">
+    <span class="k">AX10 · Axiom Math · <span class="nowrap">November 17, 2026</span></span>
+    <span class="special-title">The minimal model program in Lean? OpenAI’s fourfold proof, AI-formalized, not yet reviewed</span>
+    <span class="chips"><span class="chip chip-kind">Formalization</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Released by Axiom; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Algebraic and complex geometry</span></span>
+  </a>
+</li>
+<li class="sp-item" id="ax09" data-lab="axiom" data-field="number-theory" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/ax09-faltings-theorem-lean/">
+    <span class="k">AX09 · Axiom Math · <span class="nowrap">November 12, 2026</span></span>
+    <span class="special-title">Faltings’ theorem, all in Lean? AI-written, not yet reviewed by people</span>
+    <span class="chips"><span class="chip chip-kind">Formalization</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Released by Axiom; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Number theory</span></span>
+  </a>
+</li>
+<li class="sp-item" id="ax08" data-lab="axiom" data-field="combinatorics" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/ax08-cluster-algebras-lean/">
+    <span class="k">AX08 · Axiom Math · <span class="nowrap">November 10, 2026</span></span>
+    <span class="special-title">Cluster algebras, all in Lean? AI-written, with its assumptions stated</span>
+    <span class="chips"><span class="chip chip-kind">Formalization</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Released by Axiom; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Combinatorics</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+<li class="sp-item" id="an04" data-lab="anthropic" data-field="number-theory" data-lean="no" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/an04-fermat-lean-fable-5-2/">
+    <span class="k">AN04 · Anthropic · <span class="nowrap">November 9, 2026</span></span>
+    <span class="special-title">Fermat in Lean in 30 hours? Anthropic’s Fable 5.2 claim, no code yet</span>
+    <span class="chips"><span class="chip chip-kind">Formalization</span><span class="chip chip-dim">No Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Announced, paper not public; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Number theory</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+<li class="sp-item" id="an05" data-lab="anthropic" data-field="mathematical-physics" data-lean="no" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/an05-modular-bootstrap-large-c/">
+    <span class="k">AN05 · Anthropic · <span class="nowrap">November 7, 2026</span></span>
+    <span class="special-title">An exact limit for a quantum gravity bound?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip chip-dim">No Lean</span><span class="chip chip-unsigned">No human author</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Mathematical physics</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+<li class="sp-item" id="ax07" data-lab="axiom" data-field="algebraic-and-complex-geometry" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/ax07-weil-conjectures-lean/">
+    <span class="k">AX07 · Axiom Math · <span class="nowrap">November 6, 2026</span></span>
+    <span class="special-title">The Weil conjectures, all in Lean? AI-written, not yet human-reviewed</span>
+    <span class="chips"><span class="chip chip-kind">Formalization</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Released by Axiom; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Algebraic and complex geometry</span></span>
+  </a>
+</li>
+<li class="sp-item" id="psi06" data-lab="psi" data-field="theoretical-computer-science" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/psi06-aaronson-ambainis-conjecture/">
+    <span class="k">PSI06 · PSI · <span class="nowrap">November 6, 2026</span></span>
+    <span class="special-title">The Aaronson–Ambainis conjecture, proved? PSI’s AI proof in Lean, not yet checked outside</span>
+    <span class="chips"><span class="chip chip-signed" title="David Turturean">Signed paper</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; PSI published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Theoretical computer science</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+<li class="sp-item" id="ax06" data-lab="axiom" data-field="algebraic-and-complex-geometry" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/ax06-stacks-project-lean/">
+    <span class="k">AX06 · Axiom Math · <span class="nowrap">November 4, 2026</span></span>
+    <span class="special-title">The Stacks Project, all in Lean? Mostly AI-written, not yet human-reviewed</span>
+    <span class="chips"><span class="chip chip-kind">Formalization</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Released by Axiom; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Algebraic and complex geometry</span></span>
+  </a>
+</li>
+</ol>
 </section>
-<section class="special" id="go02" aria-labelledby="go02-h">
-<p class="thumb-kicker">GO02 · Google · announced November 25, 2026 · Theoretical computer science</p>
-<h2 id="go02-h">Unconditional Deterministic Subexponential Integer Factoring and Quadratic Nonresidue Construction</h2>
-<p>A 59-page paper from Google’s Cogentic agent (Gemini 4) claims deterministic factoring of every composite N in O(exp(3 (ln N)^(3/4))) bit operations, and deterministic quadratic nonresidues modulo any prime p in L_p[1/2] time, with no randomness and no unproven hypothesis. The README says a Lean 4 formalization exists; it has not been released. No human check is named. Not faster than randomized methods; no threat to RSA.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/deterministic_factoring_l34), commit 4a7bc8a, November 25, 2026, 10:11 UTC; not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 25, 2026, about 08:00 PT. The README says the paper and the Lean were “entirely obtained by Cogentic” with “no human interaction other than the initial prompt”; it names no human check. Hacker News discussion only</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Claimed in the README (“Mathlib-only Lean 4 (v4.33.0) formalization of the entire proof … will be released in a companion submission”); not released as of November 25, 2026</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go02-deterministic-subexponential-factoring/">Watch the episode and read the record</a> · <a href="../connections/#GO02">See its connections</a></p>
-
+<section class="sp-month" aria-labelledby="m-2026-10">
+<h2 id="m-2026-10">October 2026 <span class="sp-count">· <span class="n">11</span> <span class="w">specials</span></span></h2>
+<ol class="sp-list">
+<li class="sp-item" id="go08" data-lab="google" data-field="theoretical-computer-science" data-lean="no" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/go08-correlated-equilibria-convex-games/">
+    <span class="k">GO08 · Google · <span class="nowrap">October 30, 2026</span></span>
+    <span class="special-title">No fast approximation for correlated equilibria in convex games?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip chip-dim">No Lean</span><span class="chip chip-unsigned">No author line</span><span class="chip chip-batch" title="Google Cogentic: four earlier papers (October 30 – November 24, 2026)">Cogentic ×4</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="ax01" data-lab="axiom" data-field="group-theory" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/ax01-classification-finite-simple-groups-lean/">
+    <span class="k">AX01 · Axiom Math · <span class="nowrap">October 26, 2026</span></span>
+    <span class="special-title">The classification of finite simple groups, in Lean</span>
+    <span class="chips"><span class="chip chip-kind">Formalization</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Group theory</span></span>
+  </a>
+</li>
+<li class="sp-item" id="an03" data-lab="anthropic" data-field="theoretical-computer-science" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/an03-eth-false-3sat/">
+    <span class="k">AN03 · Anthropic · <span class="nowrap">October 26, 2026</span></span>
+    <span class="special-title">ETH false, a second time?</span>
+    <span class="chips"><span class="chip chip-kind">Lab preprint</span><span class="chip chip-lean">Lean</span><span class="chip chip-unsigned">No human author</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Anthropic published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Theoretical computer science</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+<li class="sp-item" id="psi01" data-lab="psi" data-field="mathematical-physics" data-lean="yes" data-signed="yes"><span class="anchor" id="psi01-05-open-quantum-problems"></span>
+  <a class="special-card sp-card" href="../episodes/psi01-05-open-quantum-problems/#psi01">
+    <span class="k">PSI01 · PSI · <span class="nowrap">October 23, 2026</span></span>
+    <span class="special-title">Three copies of the Werner state: the sharp curve in dimensions three and four and a bound in every dimension</span>
+    <span class="chips"><span class="chip chip-signed" title="Ian MacCormack and Ning Bao">Signed paper</span><span class="chip chip-lean">Lean, part of the claim</span><span class="chip chip-batch" title="PSI: five results on Open Quantum Problems">PSI ×5</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; PSI published a Lean proof of part of the claim"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box part"></span></span><span class="sp-field">Mathematical physics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="psi02" data-lab="psi" data-field="mathematical-physics" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/psi01-05-open-quantum-problems/#psi02">
+    <span class="k">PSI02 · PSI · <span class="nowrap">October 23, 2026</span></span>
+    <span class="special-title">The vacuum Bell correlation of the massive free scalar field attains the classical bound for bounded regions beyond a finite separation</span>
+    <span class="chips"><span class="chip chip-signed" title="David Turturean">Signed paper</span><span class="chip chip-lean">Lean</span><span class="chip chip-batch" title="PSI: five results on Open Quantum Problems">PSI ×5</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; PSI published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Mathematical physics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="psi03" data-lab="psi" data-field="mathematical-physics" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/psi01-05-open-quantum-problems/#psi03">
+    <span class="k">PSI03 · PSI · <span class="nowrap">October 23, 2026</span></span>
+    <span class="special-title">The optimal CGLMP measurements on maximally entangled states</span>
+    <span class="chips"><span class="chip chip-signed" title="David Turturean and Ning Bao">Signed paper</span><span class="chip chip-lean">Lean</span><span class="chip chip-batch" title="PSI: five results on Open Quantum Problems">PSI ×5</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; PSI published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Mathematical physics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="psi04" data-lab="psi" data-field="mathematical-physics" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/psi01-05-open-quantum-problems/#psi04">
+    <span class="k">PSI04 · PSI · <span class="nowrap">October 23, 2026</span></span>
+    <span class="special-title">Entanglement Breaking after 2(d−1) PPT Maps</span>
+    <span class="chips"><span class="chip chip-signed" title="David Turturean and Ning Bao">Signed paper</span><span class="chip chip-lean">Lean</span><span class="chip chip-batch" title="PSI: five results on Open Quantum Problems">PSI ×5</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; PSI published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Mathematical physics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="psi05" data-lab="psi" data-field="mathematical-physics" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/psi01-05-open-quantum-problems/#psi05">
+    <span class="k">PSI05 · PSI · <span class="nowrap">October 23, 2026</span></span>
+    <span class="special-title">An extensibly causal quantum process with no purification</span>
+    <span class="chips"><span class="chip chip-signed" title="David Turturean and Ning Bao">Signed paper</span><span class="chip chip-lean">Lean</span><span class="chip chip-batch" title="PSI: five results on Open Quantum Problems">PSI ×5</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; PSI published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Mathematical physics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="ax04" data-lab="axiom" data-field="number-theory" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/ax04-collatz-positive-density/">
+    <span class="k">AX04 · Axiom Math · <span class="nowrap">October 14, 2026</span></span>
+    <span class="special-title">Collatz: an explicit positive density (not a proof of Collatz)</span>
+    <span class="chips"><span class="chip chip-signed" title="Kenny Lau">Signed paper</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Number theory</span></span>
+  </a>
+</li>
+<li class="sp-item" id="ax02" data-lab="axiom" data-field="number-theory" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/ax02-dedekind-zeta-zero-free-region/">
+    <span class="k">AX02 · Axiom Math · <span class="nowrap">October 12, 2026</span></span>
+    <span class="special-title">No zeros past 31/32, for every number field</span>
+    <span class="chips"><span class="chip chip-signed" title="Dean Cureton and Jesse Thorner">Signed paper</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Number theory</span></span>
+  </a>
+</li>
+<li class="sp-item" id="an09" data-lab="anthropic" data-field="theoretical-computer-science" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/an09-3sum-apsp-subquadratic/">
+    <span class="k">AN09 · Anthropic · <span class="nowrap">October 5, 2026</span></span>
+    <span class="special-title">3SUM below n², shortest paths below n³?</span>
+    <span class="chips"><span class="chip chip-signed" title="Josh Alman and Virginia Vassilevska Williams">Signed paper</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Anthropic (an internal research model, after the paper was written, per the paper) published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Theoretical computer science</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+</ol>
 </section>
-<section class="special" id="go03" aria-labelledby="go03-h">
-<p class="thumb-kicker">GO03 · Google · announced November 25, 2026 · Theoretical computer science</p>
-<h2 id="go03-h">Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time</h2>
-<p>A paper attributed to Google’s Cogentic agent (Gemini 4) claims a zero-error Las Vegas algorithm for discrete logarithms in finite fields of fixed characteristic in expected time exp((2 + o(1))(ln n)²/ln ln ln n) = (pn)^o(log n), with no unproven hypotheses: a divisor of ln ln ln n beyond Kleinjung and Wesolowski’s proven quasi-polynomial bound. As defined, its new method runs only for n of at least 2^(2^25088) (p = 2; our arithmetic), so nothing changes in practice. Lean claimed, not released; no human check named.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/discrete_logarithm), commit 4a7bc8ab0bc7, November 25, 2026; not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None from a named expert found as of November 25, 2026, morning PT; news write-ups and a Hacker News thread only. The README says the paper and its Lean “were entirely obtained by Cogentic”, with “no human interaction other than the initial prompt”; no human check is named</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Claimed, not released: the README says a complete, Mathlib-only Lean 4 (v4.35.0) formalization “has also been completed and will be released in a companion submission”. Nothing public as of 16:07 UTC, November 25</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go03-discrete-log-small-characteristic/">Watch the episode and read the record</a> · <a href="../connections/#GO03">See its connections</a></p>
-
+<section class="sp-month" aria-labelledby="m-2026-09">
+<h2 id="m-2026-09">September 2026 <span class="sp-count">· <span class="n">4</span> <span class="w">specials</span></span></h2>
+<ol class="sp-list">
+<li class="sp-item" id="ax03" data-lab="axiom" data-field="combinatorics" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/ax03-huang-jiang-oblomkov-conjecture/">
+    <span class="k">AX03 · Axiom Math · <span class="nowrap">September 17, 2026</span></span>
+    <span class="special-title">Rogers–Ramanujan for every a, b</span>
+    <span class="chips"><span class="chip chip-signed" title="Yifeng Huang, Kenny Lau and Ken Ono">Signed paper</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Combinatorics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="s03" data-lab="openai" data-field="theoretical-computer-science" data-lean="no" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/s03-k-server-conjecture/">
+    <span class="k">S03 · OpenAI-linked, outside its catalogue · <span class="nowrap">September 14, 2026</span></span>
+    <span class="special-title">The k-server conjecture is true?</span>
+    <span class="chips"><span class="chip chip-signed" title="Christian Coester, Elias Koutsoupias and Marek Zbysiński">Signed paper</span><span class="chip chip-dim">No Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box"></span></span><span class="sp-field">Theoretical computer science</span></span>
+  </a>
+</li>
+<li class="sp-item" id="s01" data-lab="openai" data-field="mathematical-physics" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/s01-navier-stokes-euler-blowup/">
+    <span class="k">S01 · OpenAI-linked, outside its catalogue · <span class="nowrap">September 8, 2026</span></span>
+    <span class="special-title">Navier–Stokes and Euler: blowup in finite time</span>
+    <span class="chips"><span class="chip chip-kind">Announcement</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; OpenAI published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Mathematical physics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="an01" data-lab="anthropic" data-field="number-theory" data-lean="yes" data-signed="no">
+  <a class="special-card sp-card" href="../episodes/an01-fermats-last-theorem-lean/">
+    <span class="k">AN01 · Anthropic · <span class="nowrap">September 4, 2026</span></span>
+    <span class="special-title">Fermat’s Last Theorem, formalized in Lean</span>
+    <span class="chips"><span class="chip chip-kind">Formalization</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Released by Anthropic; reviewed by Kevin Buzzard, outside check of the Lean code; not yet peer reviewed; Anthropic published a Lean proof of the main theorem"><span class="box on"></span><span class="box on"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Number theory</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+</ol>
 </section>
-<section class="special" id="go04" aria-labelledby="go04-h">
-<p class="thumb-kicker">GO04 · Google · announced November 25, 2026 · Theoretical computer science</p>
-<h2 id="go04-h">Breaking the Square-Root Barrier for the Log-Rank Conjecture</h2>
-<p>A 37-page paper from Google’s Cogentic agent (Gemini 4) claims that every Boolean matrix of real rank r has a deterministic two-party protocol of C′ r^(1/2 − ε) bits, with ε = 5 × 10^−6 and C′ = 750 · 2^38: the first gain on the square root of the rank (Lovett 2014; Sudakov and Tomon 2023), if it holds. With these constants it beats √r only at ranks with millions of digits. The README says a Lean 4 formalization exists; it has not been released. No human check is named.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/logrank_conjecture), commit 4a7bc8a, November 25, 2026, 10:11 UTC; not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 25, 2026, about 09:10 PT. The README says the paper and the Lean were “entirely obtained by Cogentic” with “no human interaction other than the initial prompt”; it names no human check. News write-ups and a Hacker News thread only</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Claimed in the README (“Mathlib-only Lean 4 (v4.33.0) formalization of the entire proof … will be released in a companion submission”); not released as of November 25, 2026</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go04-log-rank-square-root-barrier/">Watch the episode and read the record</a> · <a href="../connections/#GO04">See its connections</a></p>
-
+<section class="sp-month" aria-labelledby="m-2026-08">
+<h2 id="m-2026-08">August 2026 <span class="sp-count">· <span class="n">2</span> <span class="w">specials</span></span></h2>
+<ol class="sp-list">
+<li class="sp-item" id="ax05" data-lab="axiom" data-field="probability-and-statistical-mechanics" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/ax05-lyons-white-conjecture/">
+    <span class="k">AX05 · Axiom Math · <span class="nowrap">August 27, 2026</span></span>
+    <span class="special-title">Faster random clocks, farther away? Only for p that is not even</span>
+    <span class="chips"><span class="chip chip-signed" title="Colin Defant and Ken Ono">Signed paper</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Axiom Math published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Probability and statistical mechanics</span></span>
+  </a>
+</li>
+<li class="sp-item" id="an02" data-lab="anthropic" data-field="number-theory" data-lean="yes" data-signed="yes">
+  <a class="special-card sp-card" href="../episodes/an02-simple-zeros-riemann-zeta/">
+    <span class="k">AN02 · Anthropic · <span class="nowrap">August 10, 2026</span></span>
+    <span class="special-title">Two thirds of the zeta zeros, simple and on the line</span>
+    <span class="chips"><span class="chip chip-signed" title="Levent Alpöge and Ralph Furman">Signed paper</span><span class="chip chip-lean">Lean</span></span>
+    <span class="sp-foot"><span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Anthropic and Axiom published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span><span class="sp-field">Number theory</span></span>
+    <span class="special-disc">Anthropic makes Claude, which helps make this series.</span>
+  </a>
+</li>
+</ol>
 </section>
-<section class="special" id="go05" aria-labelledby="go05-h">
-<p class="thumb-kicker">GO05 · Google · announced November 25, 2026 · Combinatorics</p>
-<h2 id="go05-h">Unconditional Edge Reconstruction of Simple Graphs of Linear Density</h2>
-<p>A paper attributed to Google’s Cogentic agent (Gemini 4) claims Harary’s 1964 edge reconstruction conjecture for every finite simple graph with at least 1000 times as many edges as vertices (and every graph of minimum degree at least 2000), replacing Müller’s 1977 bound of about n log₂ n edges. By Müller’s bound, which the paper uses as its first step, it is new only for graphs with more than about 10³⁰¹ vertices (our arithmetic). Lean claimed, not released; no human check named.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/edge_reconstruction), commit 4a7bc8ab0bc7, November 25, 2026; not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None from a named expert found as of November 25, 2026, morning PT; news write-ups and a Hacker News thread only. The README says the paper and its Lean “were entirely obtained by Cogentic”, with “no human interaction other than the initial prompt”; no human check is named</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Claimed, not released: the README says a complete, unconditional, Mathlib-only Lean 4 (v4.33.0) formalization “has also been completed and will be released in a companion submission”. Nothing public as of 17:04 UTC, November 25</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go05-edge-reconstruction-linear-density/">Watch the episode and read the record</a> · <a href="../connections/#GO05">See its connections</a></p>
-
-</section>
-<section class="special" id="go06" aria-labelledby="go06-h">
-<p class="thumb-kicker">GO06 · Google · announced November 25, 2026 · Theoretical computer science</p>
-<h2 id="go06-h">An Exact Polynomial-Time Algorithm for 1/5-Approximate Nash Equilibria in Bimatrix Games</h2>
-<p>A 41-page paper from Google’s Cogentic agent (Gemini 4) claims a deterministic polynomial-time algorithm, MaximinKiteNE, that finds a 1/5-approximate Nash equilibrium (neither player can gain more than 1/5 by switching alone) in every two-player game with payoffs in [0, 1]: below the published 1/3 + δ (Deligkas, Fasoulakis and Markakis, 2022) and October 2026’s preprints, if it holds. Its fixed constants are astronomically large (an iteration cap with about 3.9 × 10^17 digits). The README says a Lean 4 formalization exists; it has not been released. No human check is named.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/bimatrix_nash_equilibrium), commit 4a7bc8a, November 25, 2026, 10:11 UTC; not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 25, 2026, 09:49 PT. The README says the paper and the Lean were “entirely obtained by Cogentic” with “no human interaction other than the initial prompt”; it names no human check. News write-ups and one Hacker News comment only</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Claimed in the README (“Mathlib-only Lean 4 (v4.35.0) formalization of the entire proof … will be released in a companion submission”); not released as of November 25, 2026</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go06-nash-equilibrium-one-fifth/">Watch the episode and read the record</a> · <a href="../connections/#GO06">See its connections</a></p>
-
-</section>
-<div class="special-group" id="go08-11-cogentic-2026-10-30">
-<h2 id="go08-11-cogentic-2026-10-30-h">Google Cogentic: four earlier papers (October 30 – November 24, 2026)</h2>
-<p>Four papers in Google’s Cogentic folder of google-research/google-research, posted between October 30 and November 24, 2026, before the six of November 25 (GO01–GO06): correlated equilibria, fictitious play, prophet inequalities and sample compression. Two (GO08, GO09) carry no author line; two are signed by Google researchers, with the main results (GO10) or the proof (GO11) credited to Cogentic. No Lean is claimed for any of them; one episode each. <a href="https://github.com/google-research/google-research/tree/master/cogentic_research_papers">The repository folder</a>.</p>
-</div>
-<section class="special" id="go08" aria-labelledby="go08-h">
-<p class="thumb-kicker">GO08 · Google · announced October 30, 2026 · Theoretical computer science</p>
-<h2 id="go08-h">Intractability of Approximate Correlated Equilibria in Two-Player Convex Games</h2>
-<p>A 17-page paper that Google says was “generated by the Cogentic harness” claims that, in two-player games where each player picks a point in a ball and an algorithm can only query costs and gradients, an ε-approximate correlated equilibrium at ε = 1/d needs exponentially many queries in the sixteenth root of the dimension d: no fully polynomial approximation scheme, answering a question of Anagnostides et al. (2026), if it holds. The bound starts at about 10^29 dimensions, where it is 9 queries. The question’s authors had posted related hardness results, for answers of polynomial support, ten days earlier (not cited). No Lean; no human check stated.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/ce_convex_games), first posted October 30, 2026 (commit 8203b76, 17:27 UTC); not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 29, 2026, about 16:00 UTC. The README says only “This paper was generated by the Cogentic harness”; the PDF has no author line; no human check is stated, and the paper is not on Cogentic’s list of expert-verified results. No Hacker News story; title-only news listings</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Not yet</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go08-correlated-equilibria-convex-games/">Watch the episode and read the record</a> · <a href="../connections/#GO08">See its connections</a></p>
-
-</section>
-<section class="special" id="go09" aria-labelledby="go09-h">
-<p class="thumb-kicker">GO09 · Google · announced November 24, 2026 · Theoretical computer science</p>
-<h2 id="go09-h">Polynomial Dimension Dependence for Fictitious Play Convergence</h2>
-<p>A 32-page paper whose footnote says its main result was “entirely obtained by Cogentic” (Gemini 4) claims, for every d, a zero-sum game with 2d² + 7d − 5 strategies per player on which fictitious play (first-option ties, no ties after round 1) has duality gap at least a constant times T^(−1/(d+1)): an exponent shrinking like 1/√N, refuting Karlin’s conjectured T^(−1/2) at every slower rate, if it holds. Abernethy, Lazarsfeld and Wibisono (arXiv:2610.08768, working with AI models) posted the same rates seven weeks earlier, with smaller games, a tight bound and Lean; the paper credits them as concurrent. No Lean; no human check stated.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/fictitious_play_convergence), commit d138870, November 24, 2026, 00:40 UTC; not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 29, 2026, about 16:00 UTC. Footnote: “The main result was entirely obtained by Cogentic … using Gemini 4 as the base model”; no author line; no human check stated; not on Cogentic’s list of expert-verified results</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Not yet</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go09-fictitious-play-slow-convergence/">Watch the episode and read the record</a> · <a href="../connections/#GO09">See its connections</a></p>
-
-</section>
-<section class="special" id="go10" aria-labelledby="go10-h">
-<p class="thumb-kicker">GO10 · Google · Signed paper; main results credited to Cogentic · posted to GitHub November 24, 2026 · Theoretical computer science</p>
-<h2 id="go10-h">Nearly Tight O(log log log m) Prophet Inequalities for Subadditive Combinatorial Auctions</h2>
-<p>A 36-page paper by eight Google researchers, whose footnote says its “main results were obtained by Cogentic” (a version of Gemini 4), claims that static anonymous item prices always get within a factor of about 3 log log log m of the best welfare for buyers with subadditive valuations over m items, and that no such prices can beat log log log m / log log log log m, even with two buyers, if it holds: so no constant factor. Fotakis, Kritharidis, Platanos and Tolias posted the same two bounds four days earlier (crediting OpenAI’s Astra models). No Lean.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>On GitHub (google-research/google-research, cogentic_research_papers/subadditive_prophet_inequalities), commit ee42982, November 24, 2026; revised November 25 (citation only); not on arXiv</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 29, 2026, about 16:00 UTC. Signed by eight Google researchers; the paper does not say who checked the proofs; not on Cogentic’s list of expert-verified results</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Not yet</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go10-subadditive-prophet-inequalities/">Watch the episode and read the record</a> · <a href="../connections/#GO10">See its connections</a></p>
-
-</section>
-<section class="special" id="go11" aria-labelledby="go11-h">
-<p class="thumb-kicker">GO11 · Google · Signed arXiv paper; proof found by Cogentic · posted to arXiv November 18, 2026 · Theoretical computer science</p>
-<h2 id="go11-h">Near-Quadratic Sample Compression for All VC Classes</h2>
-<p>Nine Google researchers, including Shay Moran and Manfred Warmuth, claim that every concept class of VC dimension d has a labeled sample compression scheme keeping O(d² log² d) examples plus O(d log² d) bits: the weaker, polynomial form of the sample compression conjecture (Littlestone–Warmuth 1986; Floyd–Warmuth 1995), where the best bound for all classes had been exponential (Moran–Yehudayoff 2016), if it holds. Per the AI Disclosure, Google’s Cogentic agent found the proof autonomously on Gemini 4 Carbon, without hints, for about $344; the authors simplified it and take responsibility for its correctness. Not peer reviewed; no Lean.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>arXiv:2611.25011 v1, November 18, 2026; also on GitHub (commit f4598eb, November 19)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None independent found or verified as of November 29, 2026, about 16:00 UTC (X and Bluesky not readable; no Hacker News discussion). The nine authors, including Moran and Warmuth, “take responsibility for the correctness of the results”</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Not yet</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go11-vc-sample-compression/">Watch the episode and read the record</a> · <a href="../connections/#GO11">See its connections</a></p>
-
-</section>
-<div class="special-group" id="go07-group">
-<h2 id="go07-group-h">Google: a signed arXiv paper outside the Cogentic folder</h2>
-</div>
-<section class="special" id="go07" aria-labelledby="go07-h">
-<p class="thumb-kicker">GO07 · Google · Signed arXiv paper; proof found with Gemini 4 Carbon · posted to arXiv November 24, 2026 · Convex and metric geometry</p>
-<h2 id="go07-h">Hadwiger’s Covering Conjecture in Three Dimensions</h2>
-<p>Three named authors, Dror Aiger (Google), Sariel Har-Peled (University of Illinois) and Goran Žužić (Google Research), claim that every convex body in three dimensions is covered by eight smaller copies of itself, Hadwiger’s covering conjecture in dimension three (previous bound 14, Prymak 2023). Per the paper, an experimental Google harness on Gemini 4 Carbon discovered the proof “with minimal human steering”, an agentic harness produced a Lean 4 formalization (released in the arXiv files: 34 files, 13,725 lines), and the authors verified the mathematics. Not peer reviewed; not one of Google’s Cogentic papers.</p>
-
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>arXiv:2611.32334, v1 November 24, 2026; v2 November 25, 2026 (math.MG; cross-listed cs.CG)</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None found as of November 27, 2026, about 16:05 UTC: no named expert on covering or illumination (Kalai’s and Tao’s blogs, Tao’s Mathstodon feed, Hacker News (no thread), Prymak, Bezdek); John D. Cook’s blog (November 25) called it “the first announcement of a major theorem proved with the assistance of a Google model that I’ve noticed”</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Lean 4 (v4.33.1, Mathlib v4.33.1) in the arXiv ancillary files, produced per the paper by an agentic harness on Gemini 4 Carbon: 34 files, 13,725 lines (our count); the 18-line Challenge.lean states Theorem 1.1 (one-factor form) from Mathlib alone, matching the paper by our reading; sorry only in Challenge.lean, no axiom or native_decide (our text scan); ChallengeAudit contains a proof that the cube needs 8. Not built or run by us (<a href="https://arxiv.org/src/2611.32334v2/anc">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/go07-hadwiger-covering-3d/">Watch the episode and read the record</a> · <a href="../connections/#GO07">See its connections</a></p>
-
-</section>
-<div class="special-group" id="an09-group">
-<h2 id="an09-group-h">Anthropic: a signed arXiv paper, with Anthropic’s Lean</h2>
-</div>
-<section class="special" id="an09" aria-labelledby="an09-h">
-<p class="thumb-kicker">AN09 · Anthropic · Signed arXiv paper; algorithm discovered by Claude, Lean by Anthropic · posted to arXiv October 5, 2026 · Theoretical computer science</p>
-<h2 id="an09-h">Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs</h2>
-<p>Josh Alman (Columbia) and Virginia Vassilevska Williams (MIT) claim deterministic 3SUM in O(n^1.9992) and all-pairs shortest paths in O(n^2.99942), the first polynomial speedups over the textbook algorithms, refuting the 3SUM and APSP hypotheses of fine-grained complexity. The paper says Claude discovered the algorithm and the authors worked to understand, simplify, strengthen and extend it; Anthropic’s Lean proof of the five headline claims passes its own CI. Tiny exponent gains, enormous constants; not peer reviewed.</p>
-<p class="meta">Anthropic makes Claude, which helps make this series.</p>
-<dl class="ledger ledger-auto">
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>arXiv:2610.06783v1, October 5, 2026 (cs.DS; cs.CC); the only version as of November 29, 2026</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
-    <dd>None published as of November 29, 2026. Follow-up preprints by others (each with its own AI-use statement, none peer reviewed): Karingula and Lovett, a simplified proof with weaker exponents (October 11); Majdoddin, deterministic 3SUM in n^(1.9945+o(1)) (October 12); Chan, Itakura, Ma and Yu, a different randomized 3SUM algorithm without matrix multiplication (October 30). Gasarch (Computational Complexity blog, November 1): “All of these results are being looked at by experts.”</dd>
-  </div>
-  <div class="ledger-row">
-    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
-  </div>
-  <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>Lean 4 by Anthropic (v4.33.1, Mathlib v4.33.1): EndStatement.lean (139 lines, imports nothing) defines a word RAM and states Theorem 19, Theorem 22 for 3SUM, (min,+) and APSP, and Corollary 39 for weight zero; PaperStatements.lean states 132 further items. Anthropic’s CI on the merge commit passed (build; Comparator on both configurations; nanoda and Lean’s kernel; standard axioms only). Not proved: the real-input results, Theorems 33–34, Theorems 17 and 21 in their printed form (versions are proved). 434 files, 102,310 lines (our count). Not built or run by us (<a href="https://github.com/anthropics/formal-math/tree/main/3sum-apsp">repository</a>)</dd>
-  </div>
-</dl>
-<p><a href="../episodes/an09-3sum-apsp-subquadratic/">Watch the episode and read the record</a> · <a href="../connections/#AN09">See its connections</a></p>
-
+<p class="sp-none" id="sp-none" hidden>No claims match these filters.</p>
+<section class="sp-side" aria-labelledby="side-h">
+<h2 id="side-h">Side by side</h2>
+<p>11 pairs of similar claims, compared row by row on <a href="../side-by-side/">one page</a>:</p>
+<ul class="sources lab-links">
+  <li id="cmp-ax01-an01"><a href="../side-by-side/#cmp-ax01-an01">Axiom and Anthropic: two large Lean formalizations, side by side</a> <span class="meta">(AX01 and AN01)</span></li>
+  <li id="cmp-378-an03"><a href="../side-by-side/#cmp-378-an03">Two claims that ETH is false, side by side</a> <span class="meta">(378 and AN03)</span></li>
+  <li id="cmp-ax01-ax06"><a href="../side-by-side/#cmp-ax01-ax06">Two Axiom projects: one theorem, one reference library</a> <span class="meta">(AX01 and AX06)</span></li>
+  <li id="cmp-ax06-ax07"><a href="../side-by-side/#cmp-ax06-ax07">Axiom’s Stacks library and the Weil conjectures built on it</a> <span class="meta">(AX06 and AX07)</span></li>
+  <li id="cmp-an01-an04"><a href="../side-by-side/#cmp-an01-an04">Anthropic’s two Lean formalizations of Fermat’s Last Theorem</a> <span class="meta">(AN01 and AN04)</span></li>
+  <li id="cmp-ax07-ax08"><a href="../side-by-side/#cmp-ax07-ax08">Axiom’s Weil and cluster algebra libraries, side by side</a> <span class="meta">(AX07 and AX08)</span></li>
+  <li id="cmp-ax07-ax09"><a href="../side-by-side/#cmp-ax07-ax09">Axiom’s Weil and Faltings formalizations, side by side</a> <span class="meta">(AX07 and AX09)</span></li>
+  <li id="cmp-ax09-ax10"><a href="../side-by-side/#cmp-ax09-ax10">Axiom’s Faltings and minimal model program formalizations, side by side</a> <span class="meta">(AX09 and AX10)</span></li>
+  <li id="cmp-an02-an06"><a href="../side-by-side/#cmp-an02-an06">Two Anthropic-side claims about the zeros of the zeta function</a> <span class="meta">(AN02 and AN06)</span></li>
+  <li id="cmp-an03-an08"><a href="../side-by-side/#cmp-an03-an08">Two complexity claims from Anthropic’s formal-math repository, side by side</a> <span class="meta">(AN03 and AN08)</span></li>
+  <li id="cmp-379-an08"><a href="../side-by-side/#cmp-379-an08">Two claims that VP ≠ VNP, side by side</a> <span class="meta">(379 and AN08)</span></li>
+</ul>
 </section>
 <p class="attribution">Last checked November 29, 2026.</p>
 </main>
@@ -1267,5 +434,6 @@
 </footer>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/specials.js" defer></script>
 </body>
 </html>

@@ -1209,4 +1209,68 @@ main li { overflow-wrap: anywhere; }
 
 /* Stacked notes under an episode subtitle: only the first one tucks up under the lede. */
 .papers-note + .papers-note { margin-top: 0.35rem; }
+
+/* Labs and Specials redesign (November 29, 2026): chips on claim cards, lab cards, the Specials list and filters. */
+.nowrap { white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem 0.35rem; margin: 0.1rem 0 0.55rem; }
+.chip { display: inline-block; font-size: 0.78rem; line-height: 1.5; letter-spacing: 0.02em; padding: 0 0.5em; border: 1px solid var(--rule); border-radius: 999px; color: var(--soft); white-space: nowrap; font-style: normal; }
+.chip-kind { color: var(--paper); border-color: var(--soft); }
+.chip-signed { color: var(--ink); background: var(--soft); border-color: var(--soft); }
+.chip-unsigned { color: var(--dim); border-style: dashed; }
+.chip-lean { color: var(--gold); border-color: var(--gold); }
+.chip-dim { color: var(--dim); }
+.chip-concurrent { color: var(--red); border-color: var(--red); }
+.chip-batch { color: var(--blue); border-color: var(--blue); }
+.special-concurrent { display: block; margin: -0.3rem 0 0.6rem; color: var(--soft); font-size: 0.88em; }
+.special-disc { display: block; margin: 0.45rem 0 0; color: var(--dim); font-size: 0.85rem; }
+.claims-sub { font-size: 1.15rem; margin: 1.6rem 0 0.2rem; }
+.claims-n { color: var(--dim); font-weight: 400; }
+.lab-how { color: var(--soft); margin: 0.2rem 0 0.6rem; }
+.lab-how-page { max-width: var(--measure); border-left: 3px solid var(--rule); padding-left: 0.8rem; }
+.lab-how-page b { color: var(--paper); }
+.lab-sources { max-width: var(--measure); color: var(--dim); font-size: 0.92rem; }
+.lab-cards { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0.9rem; }
+.lab-card { border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); padding: 0.9rem 1.1rem; overflow-wrap: break-word; }
+.lab-card h3 { margin: 0 0 0.3rem; font-size: 1.25rem; }
+.lab-card p { margin: 0.35rem 0; }
+.lab-counts { color: var(--dim); font-size: 0.9rem; line-height: 1.4; }
+.lab-latest { font-size: 0.95rem; color: var(--soft); border-top: 1px solid var(--rule); padding-top: 0.45rem; }
+.lab-latest-k { display: block; color: var(--dim); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.lab-disc { color: var(--dim); font-size: 0.85rem; }
+.lab-table td.na { position: relative; }
+.lab-table sup { color: var(--dim); }
+.sp-links { color: var(--soft); }
+.sp-month { margin-top: 2rem; }
+.sp-month[hidden] { display: none; }
+.sp-month h2 { font-size: 1.3rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; margin: 0 0 0.8rem; }
+.sp-count { color: var(--dim); font-weight: 400; }
+.sp-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.8rem; }
+.sp-item { display: flex; position: relative; }
+.sp-item[hidden] { display: none; }
+.sp-item .anchor { position: absolute; top: 0; left: 0; }
+.sp-card { flex: 1; display: flex; flex-direction: column; }
+.sp-card .special-title { font-size: 1.05rem; line-height: 1.3; }
+.sp-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.sp-field { color: var(--dim); font-size: 0.82rem; text-align: right; line-height: 1.3; }
+.sp-filters { border: 1px solid var(--rule); border-radius: 6px; background: var(--raised); padding: 0.7rem 0.9rem; margin: 1.2rem 0 0.4rem; }
+.sp-filters[hidden] { display: none; }
+.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 0.5rem; }
+.fgroup-k { color: var(--dim); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; min-width: 4.2rem; }
+.fchip { font: inherit; font-size: 0.85rem; line-height: 1.4; color: var(--soft); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer; min-height: 2rem; }
+.fchip:hover { border-color: var(--blue); color: var(--paper); }
+.fchip[aria-pressed="true"] { color: var(--ink); background: var(--blue); border-color: var(--blue); }
+.fchip[hidden] { display: none; }
+.sp-status { margin: 0.2rem 0 0; color: var(--dim); font-size: 0.9rem; }
+.sp-reset { margin-left: 0.5rem; }
+.sp-none { color: var(--soft); }
+.sp-side { margin-top: 2.4rem; }
+.cmp-toc { margin: 0 0 1.4rem; }
+@media (max-width: 40rem) {
+  /* Phones: each filter group is one row that scrolls sideways inside the bar, so the list starts sooner. */
+  .sp-filters { padding: 0.6rem 0.7rem; }
+  .fgroup { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.25rem; margin-bottom: 0.35rem; }
+  .fgroup-k { min-width: 4.6rem; flex: none; }
+  .fchip { flex: none; white-space: nowrap; }
+}
+.lab-cards + .more, section + .more { margin-top: 1.6rem; }
 /* --- site_next additions: end --- */
