@@ -35,6 +35,7 @@
   <nav class="site-nav" aria-label="Main">
     <ul>
       <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../specials/">Specials</a></li>
       <li><a href="../../subjects/">Subjects</a></li>
       <li><a href="../../updates/">Updates</a></li>
       <li><a href="../../labs/">Labs</a></li>
@@ -72,7 +73,7 @@
 <div class="measure">
 <section aria-labelledby="question">
 <h2 id="question">The question</h2>
-<p>This is GO11, the last of four earlier Specials on papers from Google’s Cogentic. It went up on arXiv on November 18, 2026, and on GitHub about 12 hours later. This one is different from the other three. It is signed by nine Google researchers: the seven who built the Cogentic harness, plus Shay Moran, who co-wrote the previous best result on this problem, and Manfred Warmuth, who helped pose the problem in the first place. Its AI disclosure says the proof was obtained autonomously by Cogentic, running on Gemini 4 Carbon, prompted without any hints, at a cost of about $344 at current Gemini prices. The authors then simplified the proof and improved the exposition, and they take responsibility for its correctness. No Lean is mentioned. Google is not affiliated with this series. The topic is learning theory: the sample compression conjecture. So what is the question?</p>
+<p>This is GO11, the last of four earlier Specials on papers from Google’s Cogentic. It went up on arXiv on November 18, 2026, and on GitHub about 12 hours later. This one is different from the other three: it is on arXiv. Like GO10, it is signed, here by nine Google researchers: the seven who built the Cogentic harness, plus Shay Moran, who co-wrote the previous best result on this problem, and Manfred Warmuth, who helped pose the problem in the first place. Its AI disclosure says the proof was obtained autonomously by Cogentic, running on Gemini 4 Carbon, prompted without any hints, at a cost of about $344 at current Gemini prices. The authors then simplified the proof and improved the exposition, and they take responsibility for its correctness. No Lean is mentioned. Google is not affiliated with this series. The topic is learning theory: the sample compression conjecture. So what is the question?</p>
 <p>Here is our example. Points on a line are labeled: everything at or above some threshold is positive. To pass this sample on, you can keep a single point, the smallest positive one, and throw the rest away. From that point alone, anyone can rebuild the rule: positive from here on. It labels every original point correctly. If the positives form an interval, keep the leftmost and rightmost positive: two points. For rectangles in the plane, the paper’s opening figure keeps at most four. That is a sample compression scheme of size k: from any labeled sample the class can explain, keep at most k examples, plus maybe a few bits, and rebuild a rule that gets every example right. In our 10,000 random trials, the threshold and interval schemes never kept more than one and two points, and never failed. Those numbers match the VC dimension: the most points a class can label in every possible way. Thresholds have one, intervals two, rectangles four.</p>
 <p>Littlestone and Warmuth introduced compression schemes in 1986, and showed that compression implies learning: a rule rebuilt from a few examples generalizes. They asked whether every class compresses to a size that depends only on its VC dimension d. In 1995, Floyd and Warmuth conjectured size of order d. A weaker version asks only for a size polynomial in d. Neither was known. The first bound depending on d alone came in 2016, from Moran and Yehudayoff, and it is exponential: 2^O(d), because it pays for a so-called dual VC dimension that can be about 2^d. Many special classes compress to size d. Two earlier claims of polynomial bounds, one of size d and one of size d², posted in 2022, were later withdrawn by their own authors; the paper does not mention them. For ten years, exponential was the best known for all classes.</p>
 </section>
@@ -183,7 +184,7 @@
     <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
   </ul>
   <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
-  <p>AI Proved What? is made with Claude, Anthropic’s AI. Anthropic’s own results (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Results from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
   <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
 </footer>
 </div>
