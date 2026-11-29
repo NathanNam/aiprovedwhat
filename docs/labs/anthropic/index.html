@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://aiprovedwhat.com/assets/share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI Proved What? New mathematics claimed by AI labs, explained and checked: 414 claims, 5 labs, 762 papers. A map of OpenAI’s 375 math results, their 730 papers and the 11,380 earlier works they cite, and 39 results outside OpenAI’s catalogue, 37 of them on one arc per lab.">
-<meta name="twitter:image:alt" content="AI Proved What? New mathematics claimed by AI labs, explained and checked: 414 claims, 5 labs, 762 papers. A map of OpenAI’s 375 math results, their 730 papers and the 11,380 earlier works they cite, and 39 results outside OpenAI’s catalogue, 37 of them on one arc per lab.">
+<meta property="og:image:alt" content="AI Proved What? New mathematics claimed by AI labs, explained and checked: 414 claims, 5 labs, 762 papers. A map of OpenAI’s 375 math results, their 730 papers and the 11,380 earlier works they cite, and 39 claims outside OpenAI’s catalogue, 37 of them on one arc per lab.">
+<meta name="twitter:image:alt" content="AI Proved What? New mathematics claimed by AI labs, explained and checked: 414 claims, 5 labs, 762 papers. A map of OpenAI’s 375 math results, their 730 papers and the 11,380 earlier works they cite, and 39 claims outside OpenAI’s catalogue, 37 of them on one arc per lab.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1117">
 <meta name="generator" content="tools/site/build.py">
@@ -37,11 +37,11 @@
   <nav class="site-nav" aria-label="Main">
     <ul>
       <li><a href="../../episodes/">Results</a></li>
-      <li><a href="../../specials/">Specials</a></li>
       <li><a href="../../subjects/">Subjects</a></li>
-      <li><a href="../../updates/">Updates</a></li>
       <li><a href="../../labs/" aria-current="page">Labs</a></li>
+      <li><a href="../../specials/">Specials</a></li>
       <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
       <li><a href="../../about/">About</a></li>
       <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
     </ul>
@@ -52,7 +52,7 @@
 <h1>Anthropic</h1>
 <div class="banner banner-disclosure" role="note"><p>Anthropic makes Claude, which helps make this series.</p></div>
 <p class="lede">What Anthropic has claimed, and how solid each claim is: 9 claims (AN01–09), each with the same four-step record.</p>
-<p class="lab-how lab-how-page"><b>How this lab works.</b> Mostly Lean released in public repositories, checked by its own CI where stated; papers credited to Claude with no named human author (AN03, AN05, AN08); signed papers whose argument or algorithm is credited to Claude (AN02, AN09).</p>
+<p class="lab-how lab-how-page"><b>How this lab works.</b> Lean formalizations of known mathematics (AN01; AN04, no code public) and new claims: papers credited to Claude with no named human author (AN03, AN05, AN08), signed papers whose argument or algorithm is credited to Claude (AN02, AN09), and an Anthropic mathematician’s note with a Lean archive (AN06; outside checks AN07). Lean in anthropics/formal-math is checked by its own CI where stated.</p>
 <p class="lab-sources">Sources: its repositories <a href="https://github.com/anthropics/fermats-last-theorem">anthropics/fermats-last-theorem</a>, <a href="https://github.com/anthropics/formal-math">anthropics/formal-math</a>, <a href="https://arxiv.org/abs/2610.06783">arXiv (AN09, a signed paper by Columbia and MIT researchers whose algorithm is credited to Claude)</a>, and <a href="https://www.anthropic.com/research/">where it announces new claims</a>.</p>
 <section aria-labelledby="status">
 <h2 id="status">Where its claims stand</h2>
@@ -71,7 +71,7 @@
   </div>
   <div>
     <dt>Under expert review</dt>
-    <dd><span class="stat num">3</span>: Kevin Buzzard’s outside check of AN01’s Lean code; Andrew Sutherland’s outside check of the AN06/AN07 Lean archive</dd>
+    <dd><span class="stat num">3</span> of 9 claims: AN01, AN06, AN07. Kevin Buzzard’s outside check of AN01’s Lean code; Andrew Sutherland’s outside check of the AN06/AN07 Lean archive.</dd>
   </div>
   <div>
     <dt>Peer reviewed</dt>
@@ -85,7 +85,7 @@
 </section>
 <section aria-labelledby="claims">
 <h2 id="claims">Claims</h2>
-<h3 id="new-results" class="claims-sub">New results <span class="claims-n">(7)</span></h3>
+<h3 id="new-results" class="claims-sub">New results <span class="claims-n">(6)</span></h3>
 <div class="special-cards">
   <a class="special-card" href="../../episodes/an02-simple-zeros-riemann-zeta/">
     <span class="k">AN02 · Anthropic · Announced August 10, 2026</span>
@@ -119,14 +119,6 @@
     
     <span class="mini" role="img" aria-label="Announced; checked in Lean, no paper; reviewed by Andrew Sutherland (MIT; checks run with Claude Code), outside check of the Lean code; not yet peer reviewed; Levent Alpöge (Anthropic, with Claude) published a Lean proof of the main theorem"><span class="box"></span><span class="box on"></span><span class="box"></span><span class="box on"></span></span>
   </a>
-  <a class="special-card" href="../../episodes/an07-riemann-hypothesis-lean-checked/">
-    <span class="k">AN07 · Anthropic · Announced November 20, 2026 · checked in Lean, no paper</span>
-    <span class="special-title">The Riemann hypothesis in Lean, checked: what the kernels confirm, and what they don’t</span>
-    
-    <span class="special-text">The follow-up to AN06. Levent Alpöge’s Lean proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, made working with Claude, has been checked by people outside Anthropic. Andrew Sutherland (MIT; checks run with Claude Code) reports all 175,187 modules compiling with zero errors, only Lean’s three standard axioms, the exported proof accepted by the independent kernels nanoda and con-leche, and the statements matched exactly to Mathlib’s; the Lean and Mathlib communities say they have “full confidence” it is correct. That means the formal statements follow from the standard axioms according to those kernels, relying on Mathlib’s definitions. No paper, human-readable proof or peer review yet; not built or run by us. Anthropic makes Claude, which helps make this series.</span>
-    
-    <span class="mini" role="img" aria-label="Announced; checked in Lean, no paper; reviewed by Andrew Sutherland (MIT; checks run with Claude Code), outside check of the Lean code; not yet peer reviewed; Levent Alpöge (Anthropic, with Claude) published a Lean proof of the main theorem"><span class="box"></span><span class="box on"></span><span class="box"></span><span class="box on"></span></span>
-  </a>
   <a class="special-card" href="../../episodes/an08-vp-vnp-lean/">
     <span class="k">AN08 · Anthropic · Announced November 23, 2026</span>
     <span class="special-title">VP ≠ VNP over every field?</span>
@@ -144,7 +136,8 @@
     <span class="mini" role="img" aria-label="Posted as a preprint; no named review group; not yet peer reviewed; Anthropic (an internal research model, after the paper was written, per the paper) published a Lean proof of the main theorem"><span class="box on"></span><span class="box"></span><span class="box"></span><span class="box on"></span></span>
   </a>
 </div>
-<h3 id="formalizations" class="claims-sub">Formalizations of known theorems <span class="claims-n">(2)</span></h3>
+<h3 id="formalizations" class="claims-sub">Formalizations <span class="claims-n">(2)</span></h3>
+<p class="claims-subnote">Of known theorems.</p>
 <div class="special-cards">
   <a class="special-card" href="../../episodes/an01-fermats-last-theorem-lean/">
     <span class="k">AN01 · Anthropic · Announced September 4, 2026</span>
@@ -161,6 +154,18 @@
     <span class="special-text">Anthropic says about 1,000 Fable 5.2 agents redid its September Lean formalization of Fermat’s Last Theorem (AN01) in about 30 hours, with one-third the tokens and a proof seven times shorter. Its blog and system card say the agents started from 60 statements, definitions and 47 proved lemmas from the September run. No Lean code is public and no outside check is named. Known mathematics, not a new theorem. Anthropic makes Claude, which helps make this series.</span>
     
     <span class="mini" role="img" aria-label="Announced, paper not public; no named review group; not yet peer reviewed; not yet checked in Lean"><span class="box"></span><span class="box"></span><span class="box"></span><span class="box"></span></span>
+  </a>
+</div>
+<h3 id="follow-up" class="claims-sub">Follow-up checks <span class="claims-n">(1)</span></h3>
+<p class="claims-subnote">Follow-ups to a claim above (AN07, of AN06): counted among the lab’s claims, not as new results.</p>
+<div class="special-cards">
+  <a class="special-card" href="../../episodes/an07-riemann-hypothesis-lean-checked/">
+    <span class="k">AN07 · Anthropic · Announced November 20, 2026 · checked in Lean, no paper</span>
+    <span class="special-title">The Riemann hypothesis in Lean, checked: what the kernels confirm, and what they don’t</span>
+    <span class="chips"><span class="chip chip-kind">Follow-up check of AN06</span></span>
+    <span class="special-text">The follow-up to AN06. Levent Alpöge’s Lean proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, made working with Claude, has been checked by people outside Anthropic. Andrew Sutherland (MIT; checks run with Claude Code) reports all 175,187 modules compiling with zero errors, only Lean’s three standard axioms, the exported proof accepted by the independent kernels nanoda and con-leche, and the statements matched exactly to Mathlib’s; the Lean and Mathlib communities say they have “full confidence” it is correct. That means the formal statements follow from the standard axioms according to those kernels, relying on Mathlib’s definitions. No paper, human-readable proof or peer review yet; not built or run by us. Anthropic makes Claude, which helps make this series.</span>
+    
+    <span class="mini" role="img" aria-label="Announced; checked in Lean, no paper; reviewed by Andrew Sutherland (MIT; checks run with Claude Code), outside check of the Lean code; not yet peer reviewed; Levent Alpöge (Anthropic, with Claude) published a Lean proof of the main theorem"><span class="box"></span><span class="box on"></span><span class="box"></span><span class="box on"></span></span>
   </a>
 </div>
 </section>

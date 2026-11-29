@@ -25,7 +25,7 @@
       sec.hidden = c === 0;
       var num = sec.querySelector(".sp-count .n"), word = sec.querySelector(".sp-count .w");
       if (num) num.textContent = c;
-      if (word) word.textContent = c === 1 ? "special" : "specials";
+      if (word) word.textContent = c === 1 ? "claim" : "claims";
     });
     shown.textContent = n;
     none.hidden = n !== 0;

@@ -31,7 +31,7 @@
   function labOf(i) { var m = meta[numOf[i]]; return m && m.lab ? m.lab : "openai"; }
   // A result's group: "catalogue", or the lab of an entry outside it ("openai" is OpenAI outside its catalogue).
   function groupOf(i) { return special[i] ? labOf(i) : "catalogue"; }
-  function groupName(g) { return groups[g] || (g === "openai" ? "OpenAI, outside its catalogue" : labs[g] || g); }
+  function groupName(g) { return groups[g] || labs[g] || g; }
   var KIND = ["Result", "Paper", "Cited work", "Author"];
   var N, kind, X, Y, nodes, subjects, subjColor = [], links, adj, wMaxCite, visible;
   var view = { s: 1, ox: 0, oy: 0 }, W = 0, H = 0, dpr = 1, fitS = 1;
@@ -338,7 +338,7 @@
     if (mids) labSpans().forEach(function (sp) {
       var ang = (sp[1] + sp[2]) / 2, text = groupName(sp[0]) + " (" + sp[3] + ")";
       ctx.fillStyle = LAB[sp[0]] || C.red;
-      // A long name ("OpenAI, outside its catalogue") goes on two lines so it stays on the canvas.
+      // A long name ("OpenAI-linked, outside its catalogue") goes on two lines so it stays on the canvas.
       var cut = text.length > 18 ? text.indexOf(" ", Math.floor(text.length / 2) - 4) : -1;
       put(cut > 0 ? [text.slice(0, cut), text.slice(cut + 1)] : [text], ang, 1.08);
     });

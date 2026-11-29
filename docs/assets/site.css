@@ -1265,12 +1265,34 @@ main li { overflow-wrap: anywhere; }
 .sp-none { color: var(--soft); }
 .sp-side { margin-top: 2.4rem; }
 .cmp-toc { margin: 0 0 1.4rem; }
+.sp-hint { display: none; }
+.claims-subnote { color: var(--dim); font-size: 0.92rem; margin: 0 0 0.6rem; }
 @media (max-width: 40rem) {
-  /* Phones: each filter group is one row that scrolls sideways inside the bar, so the list starts sooner. */
+  /* Phones: each filter group is one row that scrolls sideways inside the bar, so the list starts sooner;
+     a hint line and the same gold edge shadow as the by-lab tables show that a row has more chips. */
   .sp-filters { padding: 0.6rem 0.7rem; }
-  .fgroup { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.25rem; margin-bottom: 0.35rem; }
+  .sp-hint { display: block; margin: 0 0 0.4rem; color: var(--dim); font-size: 0.8rem; text-align: right; }
+  .fgroup { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 0.25rem; margin-bottom: 0.35rem;
+    background:
+      linear-gradient(to left, var(--raised) 40%, transparent) right center / 2rem 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--gold) 55%, transparent), transparent) right center / 0.8rem 100% no-repeat scroll,
+      var(--raised); }
   .fgroup-k { min-width: 4.6rem; flex: none; }
   .fchip { flex: none; white-space: nowrap; }
 }
 .lab-cards + .more, section + .more { margin-top: 1.6rem; }
+/* Side by side on phones: cells wrap long words and the padding tightens so the tables fit their box;
+   anything still wider scrolls inside the box, with the same gold edge cue as the by-lab tables. */
+@media (max-width: 30rem) {
+  .compare { padding: 0.7rem 0.6rem; }
+  .compare table { font-size: 0.88rem; }
+  .compare th, .compare td { padding: 0.3rem 0.4rem 0.3rem 0; overflow-wrap: anywhere; hyphens: auto; }
+  .compare tbody th { overflow-wrap: normal; hyphens: manual; }
+  .compare-scroll {
+    background:
+      linear-gradient(to left, var(--ink) 40%, transparent) right center / 2rem 100% no-repeat local,
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--gold) 55%, transparent), transparent) right center / 0.8rem 100% no-repeat scroll,
+      var(--ink);
+  }
+}
 /* --- site_next additions: end --- */
