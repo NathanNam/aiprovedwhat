@@ -26,7 +26,7 @@
 
   var C = { paper: "#ece9e1", soft: "#cdcac2", dim: "#9aa0aa", blue: "#58c4dd", gold: "#ffd84d", red: "#fc6255", green: "#83c167", bg: "#0a0d12" };
   var meta = {}, rels = [], spSubj = null, special, numOf, match = null, labs = {}, groups = {}, arcs = [];
-  // Tints by lab: results outside OpenAI's catalogue always; the catalogue too with "Colour by lab".
+  // Tints by lab: claims outside OpenAI's catalogue always; the catalogue too with "Colour by lab".
   var LAB = { catalogue: "#83c1a0", openai: "#fc6255", axiom: "#c58af9", psi: "#f4a261", anthropic: "#e8a0bf", google: "#8ab4f8" };
   function labOf(i) { var m = meta[numOf[i]]; return m && m.lab ? m.lab : "openai"; }
   // A result's group: "catalogue", or the lab of an entry outside it ("openai" is OpenAI outside its catalogue).
