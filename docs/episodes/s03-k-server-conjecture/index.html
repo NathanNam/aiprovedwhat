@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The k-server conjecture is true? A signed proof, with the every-k step by ChatGPT 6 Astra | AI Proved What?</title>
+<meta name="description" content="Three Oxford computer scientists claim the 1988 k-server conjecture: the work function algorithm is k-competitive on every metric space. Per their acknowledgements, ChatGPT 6 Astra derived the algebraic proof for every k from the authors’ potential; the authors revised it. Not peer reviewed; no independent check yet.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/s03-k-server-conjecture/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="The k-server conjecture is true?">
+<meta property="og:description" content="Three Oxford computer scientists claim the 1988 k-server conjecture: the work function algorithm is k-competitive on every metric space. Per their acknowledgements, ChatGPT 6 Astra derived the algebraic proof for every k from the authors’ potential; the authors revised it. Not peer reviewed; no independent check yet.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/s03-k-server-conjecture/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/s03-k-server-conjecture/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="S03: The k-server conjecture is true? Three taxis on a city of points, one sent along a dashed path to a call, below the paper’s theorem WFA ≤ k·OPT + cl(C0).">
+<meta name="twitter:image:alt" content="S03: The k-server conjecture is true? Three taxis on a city of points, one sent along a dashed path to a call, below the paper’s theorem WFA ≤ k·OPT + cl(C0).">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">Special S03 (outside OpenAI’s math catalogue; see also <a href="../110-randomized-k-server-squared-log/">110</a>), September 2026</p>
+<h1>The k-server conjecture is true?</h1>
+<p class="subtitle">Three Oxford computer scientists claim the 1988 k-server conjecture: the work function algorithm is k-competitive on every metric space. Their acknowledgements say ChatGPT 6 Astra derived the algebraic proof for every k, building on a potential the authors designed; the authors revised it. Not peer reviewed; no independent check yet.</p>
+
+<div class="player" data-youtube="CirRmDyk2Po" data-title="S03: The k-server conjecture is true?">
+  <a href="https://youtu.be/CirRmDyk2Po">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play S03: The k-server conjecture is true? Three taxis on a city of points, one sent along a dashed path to a call, below the paper’s theorem WFA ≤ k·OPT + cl(C0).">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">11:30. English captions available. The video loads from YouTube when you press play.</p>
+
+<p>AI Proved What? is independent and not affiliated with OpenAI or the University of Oxford.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/CirRmDyk2Po?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/CirRmDyk2Po?t=246" data-t="246"><span class="t">4:06</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/CirRmDyk2Po?t=331" data-t="331"><span class="t">5:31</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/CirRmDyk2Po?t=551" data-t="551"><span class="t">9:11</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>This is Special S03, outside OpenAI’s math catalogue. On September 14, 2026, three computer scientists at the University of Oxford, Christian Coester, Elias Koutsoupias and Marek Zbysiński, posted a paper to arXiv with a bold title: The k-server conjecture is true. Its acknowledgements say, step by step, who did what. The authors designed a potential function for three servers, and their first proof for that case was obtained without AI assistance. Discussions with ChatGPT 5.5 Pro and Gemini 3.1 Pro then led to a more symmetric version, again designed by the authors. Then, in the paper’s words, ChatGPT 6 Astra subsequently derived an algebraic proof of correctness for any k. The authors gave the model a more natural representation; it adapted its proof, and helped draft some sections, which the authors revised. So, per the paper, the first proof for every k was derived by an OpenAI model, building on the authors’ potential, and three people signed the result. There is no Lean proof that we could find. AI Proved What? is independent, and not affiliated with OpenAI or the University of Oxford.</p>
+<p>The question. Picture k taxis waiting at points of a city. Calls come in one at a time. Each call must be answered at once, by sending some taxi to the caller, before the next call is known. The goal is to drive as little as possible in total. The city can be any metric space: any set of points with distances that obey the triangle inequality. Since the future is unknown, no rule can always be optimal. So we compare a rule’s total distance with the optimum of someone who knew every call in advance. If a rule never pays more than c times that optimum, plus a fixed amount set by the starting positions, it is called c-competitive. The obvious rule, send the nearest taxi, can be terrible. Our example: taxis at 0 and 10 on a street, and calls alternating between 4 and 6. The nearest taxi shuttles back and forth, paying 2 per call, forever. Knowing the future, you send one taxi to each spot, for 8 in total, and then pay nothing. After 1,000 calls, the greedy rule has paid 2,002. A special case is paging: a fast memory holds k pages, and fetching a missing page costs one. With k + 1 pages, an adversary can always ask for the one page that is missing, so every deterministic rule misses every time, while the optimum, knowing the future, misses about once every k requests. In our run with three slots, least recently used misses all 12 requests; the optimum misses 4.</p>
+<p>In 1988, Manasse, McGeoch and Sleator introduced the problem. They showed that no deterministic online algorithm can do better than k, on any space with more than k points; that k is achievable for two servers, and on spaces of k + 1 points; and they conjectured that k is achievable on every metric space. That is the k-server conjecture. The paper says the problem has repeatedly been called the holy grail of the field. The first algorithm with a finite ratio on every space, in 1990, had a ratio exponential in k. In 1995, Koutsoupias and Papadimitriou proved that the work function algorithm is 2k − 1 competitive. Meanwhile, k was reached in special cases: on lines and trees, in 1991, by an algorithm called double coverage, and by the work function algorithm on lines, on weighted stars, which are weighted paging, on spaces of k + 2 points, and for three servers on trees, circles and the Manhattan plane. One more distinction. A randomized version of the conjecture, asking for order log k, was refuted in 2023, by Bubeck, Coester and Rabani. Today’s claim is the original, deterministic one.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>The claim. The paper has 13 pages of text, 18 pages in all, with 62 references. Its main theorem, Theorem 1.2: on any metric space, from any starting positions, for every finite sequence of requests, the work function algorithm’s cost is at most k times the optimal cost, plus the clique weight of the start: the sum of the distances between the starting positions. So the work function algorithm is k-competitive on every metric space. Since no deterministic algorithm can do better on any space with more than k points, k would be exactly the best possible ratio. The abstract says it plainly: we prove the conjecture. The algorithm is not new; it has been studied since the early nineties. What is new is the proof.</p>
+<p>In the paper’s words (abstract): “The k-server conjecture states that a deterministic online algorithm can achieve competitive ratio k on every metric space. We prove the conjecture. Specifically, we show that the work function algorithm satisfies it.” Theorem 1.2: for every finite request sequence σ, WFA<sub>C₀</sub>(σ) ≤ k·OPT<sub>C₀</sub>(σ) + cl(C₀), where cl(C₀) is the sum of the distances between the starting positions.</p>
+</section>
+
+<section aria-labelledby="new">
+<h2 id="new">What is not claimed, or not shown</h2>
+<p>What is not claimed. Nothing about randomized algorithms: the paper notes that whether randomness helps on general spaces was still unknown. Nothing about running time. Our remark: the algorithm keeps one number for every placement of the k servers, which can be a lot of bookkeeping. The authors’ first proof for three servers, which showed a large family of linear programs to be infeasible, is described but not included, and the paper does not say how the general proof was checked, beyond the authors revising the drafts and using a computing cluster to test some ideas for four servers. And it is a preprint.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proof goes</h2>
+<p>How the proof goes, following the paper. First, the algorithm. Its key object is the work function: for each placement of the servers, the cheapest cost, with hindsight, of serving all requests so far and ending in that placement. After each request it is updated by a simple rule: a placement that already covers the request keeps its value; otherwise, take the cheapest way to arrive from a placement that covers it. The work function algorithm moves the server that minimizes the new placement’s work function value plus the distance moved: a balance between greed and hindsight. On our street, with ties broken toward the nearer taxi, it moves the first taxi for the first five calls, paying 12; at the sixth call, it brings the far taxi over, for 4: 16 in total, exactly twice the optimum, and nothing after that. The proof’s accounting, from Chrobak and Larmore, bounds the extended cost: at each request, the largest increase of the work function anywhere. It is enough to find a potential, a single number that starts at minus the clique weight of the start, rises at each request by at least the extended cost, and never exceeds k + 1 times the work function of any placement, minus that placement’s clique weight.</p>
+<p>The new idea is algebra. The work function is built from minimums and sums. The paper turns those into ordinary sums and products, with powers of a symbol z. z³ + z⁵ has lowest power 3: the minimum. z³ × z⁵ is z⁸: the sum. So distances become exponents. For every point, the paper keeps a column of k entries. For a placement of the servers, it takes the determinant of their columns. At the start, each term of that determinant matches the starting servers to the placement, and its power of z is the cost of that matching. Independent symbols as coefficients keep the cheapest term from cancelling. So the lowest power of z is exactly the work function value. When a request arrives, a change of basis with determinant one makes the request’s column the first basis vector; then the first row is replaced by new terms, with powers of z equal to the distances to the request. That one row replacement carries out the whole work function update. We ran this construction on our street, with random numbers in place of the symbols, and every determinant’s lowest power matched the work function.</p>
+<p>The potential lives in a larger matrix. For every pair of points, the paper multiplies their two columns like polynomials, which gives k(k + 1)/2 rows, and divides by z to the power of their distance. The potential is the lowest power among all the largest square determinants of this matrix. Why k + 1? A classical identity, which the paper traces to Schläfli in 1851: building this pair matrix from a k by k matrix raises the determinant to the power k + 1. That gives the upper bound. At each request, the paper proves three inequalities: one about a single well-chosen determinant before the request, one about every determinant after it, and one, by Cramer’s rule, about how far any work function value can rise. Together, the potential rises at least by the extended cost. Summing over all requests gives k + 1 times the optimum, and the accounting subtracts one copy, leaving k. In our toy run on the street, the potential went from −10 to −2, 6 and 10, while the extended costs were 8, 4 and 4. The whole argument takes about 8 pages, using linear algebra and determinants.</p>
+<p>Prior work as the paper cites it: the problem and the conjecture (<a href="https://doi.org/10.1145/62212.62243">Manasse, McGeoch and Sleator</a>, 1988); the first finite ratio (Fiat, Rabani and Ravid, 1990); the work function algorithm (Chrobak and Larmore, 1992, proposed independently by Karloff and by McGeoch and Sleator) and its 2k − 1 analysis (<a href="https://doi.org/10.1145/210118.210128">Koutsoupias and Papadimitriou</a>, 1995); extended-cost accounting (Chrobak and Larmore); special cases (Bartal and Koutsoupias 2004; Coester and Koutsoupias 2021; Huang and Zhang 2024; Chrobak, Karloff, Payne and Vishwanathan 1991; Chrobak and Larmore 1991); valuated matroids (Dress and Wenzel) and tropical geometry, as background; the symmetric-square determinant (Schläfli 1851, as reported by Muir). The randomized conjecture was refuted by <a href="https://doi.org/10.1145/3564246.3585132">Bubeck, Coester and Rabani</a> (STOC 2023).</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd><a href="https://arxiv.org/abs/2609.15979">arXiv:2609.15979v1</a> (cs.DS), submitted September 14, 2026, 17:58 UTC; the only version as of November 29. 18 pages: 13 of text, 62 references, a one-page appendix. No comments field, journal reference or ancillary files.</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No acceptance found (no journal reference; no conference list we checked includes it).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Lean or formal proof</dt>
+    <dd>None found (GitHub, the Lean Zulip archive, arXiv). The community library <a href="https://github.com/cslib-community/cslib-frontier">cslib-frontier</a> formalizes the 1988 lower bound and double coverage on the line, not this proof.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>AI role</dt>
+    <dd>Only what the acknowledgements say (p. 13): the authors’ potential for three servers and its first proof (“obtained without AI assistance”); discussions with ChatGPT 5.5 Pro and Gemini 3.1 Pro, then a reformulation “again designed by the authors”; “ChatGPT 6 Astra subsequently derived an algebraic proof of correctness for any k”; the paper’s proof is “an adaptation thereof” using a column representation the authors supplied, which the model adapted, and it “assisted with drafting some sections of this paper. The authors subsequently revised those drafts.”</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Human check</dt>
+    <dd>The three authors’ own: they sign the paper, and say they revised the drafts. Koutsoupias proved, with Papadimitriou, the earlier 2k − 1 bound (1995). The paper does not describe a separate line-by-line check.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Independent check</dt>
+    <dd>None found, and no claimed error or gap. Several later arXiv papers cite the result; citing is not checking. MathWorld noted that independent verification “had not been reported” as of September 18.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>OpenAI or Google announcement</dt>
+    <dd>None found. An OpenAI preprint dated September 24, later part of OpenAI’s math release (<a href="../110-randomized-k-server-squared-log/">result 110</a>), cites the paper as a preprint that “announces a k-competitive analysis of that algorithm”.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert reaction</dt>
+    <dd>Brief. <a href="https://bsky.app/profile/aaroth.bsky.social/post/3mvklgt4yqc2m">Aaron Roth</a> (Bluesky, September 15) listed it under “Here are some that fell today”, and later wrote “I haven’t read them”; Paul Goldberg (Oxford) replied that “the k-server paper is impressively short”. A <a href="https://news.ycombinator.com/item?id=49709129">Hacker News thread</a> (35 comments) explained the problem; no comment checked the proof. Nothing on Shtetl-Optimized, Gil Kalai’s blog, Windows on Theory, Gödel’s Lost Letter, the Computational Complexity blog, Theory Dish or Quanta. X could not be searched.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked November 29, 2026, 15:57 UTC. We did not check the proof; nothing was built or run by us beyond our illustrations.</p>
+<p>This is a Specials episode. Episode 110 covered that randomized claim. If it holds, randomness helps a lot when k is large, since no deterministic rule beats k. If both hold, it is order log² k, against exactly k without it. If this proof holds, the k-server conjecture, posed in 1988, is settled: the work function algorithm is k-competitive on every metric space, the best any deterministic algorithm can do, with the proof for every k derived by an OpenAI model, building on a three-server potential its human authors designed. Whether it holds is now for other computer scientists to check. See <a href="../110-randomized-k-server-squared-log/">episode 110</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: two taxis at 0 and 10 on a street, calls alternating at 4 and 6. Sending the nearest taxi pays 4 + 2 per later call: 22 after 10 calls, 2,002 after 1,000. The offline optimum (dynamic programming over placements) pays 8. The work function algorithm (lazy, as the paper defines it, with ties broken toward the nearer taxi) moves the taxi at 0 five times (12), then brings the taxi at 10 to 6 (4): 16 in total, twice the optimum, for any number of calls from 6 on. Its rule ties at calls 4 and 5; breaking ties toward the farther taxi pays 12 (the paper allows any tie-breaking).</li>
+  <li>Ours: paging with k = 3 slots and pages A–D requested D, A, B, C, … : least recently used misses all 12 of 12 requests, the optimum (Belady: evict the page needed furthest ahead) 4; after 1,200 requests the ratio is 3.00. An adversary that always requests the missing page makes any deterministic rule miss every time, while the optimum misses at most about once in k requests.</li>
+  <li>Ours (illustration, not a proof): on 400 random small metrics (k = 2 and 3, 40 requests each), the work function algorithm always stayed within k·OPT + cl(C₀), the bound of Theorem 1.2; the largest ratio to the optimum was 1.67 for k = 2 and 1.91 for k = 3.</li>
+  <li>Ours (illustration): the paper’s construction on the street (k = 2; requests at 4, 6, 4), with random integers in place of its independent symbols: all 40 lowest powers of z matched the work function; the potential Ψ went -10, -2, 6, 10, the extended costs were 8, 4, 4, and Ψ stayed below (k + 1)·w(X) − cl(X) for every placement.</li>
+  <li>Not checked: the paper’s proof. Nothing was built or run by us beyond the illustrations above.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>C. Coester, E. Koutsoupias, M. Zbysiński, <a href="https://arxiv.org/abs/2609.15979">The k-server conjecture is true</a>, arXiv:2609.15979v1 (September 2026; <a href="https://arxiv.org/pdf/2609.15979v1">PDF</a>), 18 pages, 62 references.</li>
+  <li>M. Manasse, L. McGeoch, D. Sleator, <a href="https://doi.org/10.1145/62212.62243">Competitive algorithms for on-line problems</a>, STOC 1988.</li>
+  <li>E. Koutsoupias, C. Papadimitriou, <a href="https://doi.org/10.1145/210118.210128">On the k-server conjecture</a>, J. ACM 42 (1995).</li>
+  <li>S. Bubeck, C. Coester, Y. Rabani, <a href="https://doi.org/10.1145/3564246.3585132">The randomized k-server conjecture is false!</a>, STOC 2023.</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with OpenAI or the University of Oxford.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is Special S03, outside OpenAI’s math catalogue. On September 14, 2026, three computer scientists at the University of Oxford, Christian Coester, Elias Koutsoupias and Marek Zbysiński, posted a paper to arXiv with a bold title: The k-server conjecture is true. Its acknowledgements say, step by step, who did what. The authors designed a potential function for three servers, and their first proof for that case was obtained without AI assistance. Discussions with ChatGPT 5.5 Pro and Gemini 3.1 Pro then led to a more symmetric version, again designed by the authors. Then, in the paper’s words, ChatGPT 6 Astra subsequently derived an algebraic proof of correctness for any k. The authors gave the model a more natural representation; it adapted its proof, and helped draft some sections, which the authors revised. So, per the paper, the first proof for every k was derived by an OpenAI model, building on the authors’ potential, and three people signed the result. There is no Lean proof that we could find. AI Proved What? is independent, and not affiliated with OpenAI or the University of Oxford. The question. Picture k taxis waiting at points of a city. Calls come in one at a time. Each call must be answered at once, by sending some taxi to the caller, before the next call is known. The goal is to drive as little as possible in total. The city can be any metric space: any set of points with distances that obey the triangle inequality. Since the future is unknown, no rule can always be optimal. So we compare a rule’s total distance with the optimum of someone who knew every call in advance. If a rule never pays more than c times that optimum, plus a fixed amount set by the starting positions, it is called c-competitive. The obvious rule, send the nearest taxi, can be terrible. Our example: taxis at 0 and 10 on a street, and calls alternating between 4 and 6. The nearest taxi shuttles back and forth, paying 2 per call, forever. Knowing the future, you send one taxi to each spot, for 8 in total, and then pay nothing. After 1,000 calls, the greedy rule has paid 2,002. A special case is paging: a fast memory holds k pages, and fetching a missing page costs one. With k + 1 pages, an adversary can always ask for the one page that is missing, so every deterministic rule misses every time, while the optimum, knowing the future, misses about once every k requests. In our run with three slots, least recently used misses all 12 requests; the optimum misses 4. In 1988, Manasse, McGeoch and Sleator introduced the problem. They showed that no deterministic online algorithm can do better than k, on any space with more than k points; that k is achievable for two servers, and on spaces of k + 1 points; and they conjectured that k is achievable on every metric space. That is the k-server conjecture. The paper says the problem has repeatedly been called the holy grail of the field. The first algorithm with a finite ratio on every space, in 1990, had a ratio exponential in k. In 1995, Koutsoupias and Papadimitriou proved that the work function algorithm is 2k − 1 competitive. Meanwhile, k was reached in special cases: on lines and trees, in 1991, by an algorithm called double coverage, and by the work function algorithm on lines, on weighted stars, which are weighted paging, on spaces of k + 2 points, and for three servers on trees, circles and the Manhattan plane. One more distinction. A randomized version of the conjecture, asking for order log k, was refuted in 2023, by Bubeck, Coester and Rabani. Today’s claim is the original, deterministic one.</p>
+<h3><span class="t num">4:06</span>The claim</h3>
+<p>The claim. The paper has 13 pages of text, 18 pages in all, with 62 references. Its main theorem, Theorem 1.2: on any metric space, from any starting positions, for every finite sequence of requests, the work function algorithm’s cost is at most k times the optimal cost, plus the clique weight of the start: the sum of the distances between the starting positions. So the work function algorithm is k-competitive on every metric space. Since no deterministic algorithm can do better on any space with more than k points, k would be exactly the best possible ratio. The abstract says it plainly: we prove the conjecture. The algorithm is not new; it has been studied since the early nineties. What is new is the proof. What is not claimed. Nothing about randomized algorithms: the paper notes that whether randomness helps on general spaces was still unknown. Nothing about running time. Our remark: the algorithm keeps one number for every placement of the k servers, which can be a lot of bookkeeping. The authors’ first proof for three servers, which showed a large family of linear programs to be infeasible, is described but not included, and the paper does not say how the general proof was checked, beyond the authors revising the drafts and using a computing cluster to test some ideas for four servers. And it is a preprint.</p>
+<h3><span class="t num">5:31</span>How the proof goes</h3>
+<p>How the proof goes, following the paper. First, the algorithm. Its key object is the work function: for each placement of the servers, the cheapest cost, with hindsight, of serving all requests so far and ending in that placement. After each request it is updated by a simple rule: a placement that already covers the request keeps its value; otherwise, take the cheapest way to arrive from a placement that covers it. The work function algorithm moves the server that minimizes the new placement’s work function value plus the distance moved: a balance between greed and hindsight. On our street, with ties broken toward the nearer taxi, it moves the first taxi for the first five calls, paying 12; at the sixth call, it brings the far taxi over, for 4: 16 in total, exactly twice the optimum, and nothing after that. The proof’s accounting, from Chrobak and Larmore, bounds the extended cost: at each request, the largest increase of the work function anywhere. It is enough to find a potential, a single number that starts at minus the clique weight of the start, rises at each request by at least the extended cost, and never exceeds k + 1 times the work function of any placement, minus that placement’s clique weight. The new idea is algebra. The work function is built from minimums and sums. The paper turns those into ordinary sums and products, with powers of a symbol z. z³ + z⁵ has lowest power 3: the minimum. z³ × z⁵ is z⁸: the sum. So distances become exponents. For every point, the paper keeps a column of k entries. For a placement of the servers, it takes the determinant of their columns. At the start, each term of that determinant matches the starting servers to the placement, and its power of z is the cost of that matching. Independent symbols as coefficients keep the cheapest term from cancelling. So the lowest power of z is exactly the work function value. When a request arrives, a change of basis with determinant one makes the request’s column the first basis vector; then the first row is replaced by new terms, with powers of z equal to the distances to the request. That one row replacement carries out the whole work function update. We ran this construction on our street, with random numbers in place of the symbols, and every determinant’s lowest power matched the work function. The potential lives in a larger matrix. For every pair of points, the paper multiplies their two columns like polynomials, which gives k(k + 1)/2 rows, and divides by z to the power of their distance. The potential is the lowest power among all the largest square determinants of this matrix. Why k + 1? A classical identity, which the paper traces to Schläfli in 1851: building this pair matrix from a k by k matrix raises the determinant to the power k + 1. That gives the upper bound. At each request, the paper proves three inequalities: one about a single well-chosen determinant before the request, one about every determinant after it, and one, by Cramer’s rule, about how far any work function value can rise. Together, the potential rises at least by the extended cost. Summing over all requests gives k + 1 times the optimum, and the accounting subtracts one copy, leaving k. In our toy run on the street, the potential went from −10 to −2, 6 and 10, while the extended costs were 8, 4 and 4. The whole argument takes about 8 pages, using linear algebra and determinants.</p>
+<h3><span class="t num">9:11</span>Where it stands</h3>
+<p>Where it stands, on November 29, 2026. The paper is on arXiv, version one from September 14, still the only version, and we found no journal or conference acceptance: it is not peer reviewed. We found no Lean or other formal proof of it. A community Lean library has the 1988 lower bound and double coverage on the line, but not this proof. The AI’s role is what the acknowledgements say: the proof for every k was derived by ChatGPT 6 Astra, from the authors’ potential, and the authors revised the drafts. The human check is the authors’ own. Three people signed it, including Koutsoupias, who with Papadimitriou proved the 2k − 1 bound in 1995. The paper does not describe a separate line by line check. We found no independent check, no claimed error, and no announcement by OpenAI or Google. Reactions were brief. On Bluesky, the computer scientist Aaron Roth listed it among open problems that fell that day, and later said he had not read the papers. Paul Goldberg, at Oxford like the authors, called it impressively short. A Hacker News thread had 35 comments, none checking the proof. Later papers already cite it, but citing is not checking. Ten days after it, an OpenAI preprint, dated September 24 and later part of OpenAI’s math release, claimed a randomized bound of order log² k, and cited the Oxford paper as announcing a k-competitive analysis. This is a Specials episode. Episode 110 covered that randomized claim. If it holds, randomness helps a lot when k is large, since no deterministic rule beats k. If both hold, it is order log² k, against exactly k without it. If this proof holds, the k-server conjecture, posed in 1988, is settled: the work function algorithm is k-competitive on every metric space, the best any deterministic algorithm can do, with the proof for every k derived by an OpenAI model, building on a three-server potential its human authors designed. Whether it holds is now for other computer scientists to check.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=S03%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Anthropic’s own results (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
