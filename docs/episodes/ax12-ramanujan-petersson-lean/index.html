@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramanujan’s bound in Lean? Axiom formalizes Deligne’s theorem by what it calls a new route, not yet reviewed | AI Proved What?</title>
+<meta name="description" content="Axiom Math’s Lean formalization of Deligne’s theorem, the Ramanujan–Petersson conjecture for holomorphic cusp forms of weight two and up. By our reading the challenge statements match the textbook theorem. By its technical report, AxiomProver produced the proof along a route different from Deligne’s. A known theorem; no human review of the Lean stated; neither CI run finished (disk space, then the 6-hour limit); not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/ax12-ramanujan-petersson-lean/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Ramanujan’s bound in Lean?">
+<meta property="og:description" content="Axiom Math’s Lean formalization of Deligne’s theorem, the Ramanujan–Petersson conjecture for holomorphic cusp forms of weight two and up. By our reading the challenge statements match the textbook theorem. By its technical report, AxiomProver produced the proof along a route different from Deligne’s. A known theorem; no human review of the Lean stated; neither CI run finished (disk space, then the 6-hour limit); not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/ax12-ramanujan-petersson-lean/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/ax12-ramanujan-petersson-lean/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AX12: Ramanujan’s bound in Lean? Our ratios tau(p) divided by 2 p to the 11/2 for the 303 primes below 2,000, all inside the band from minus one to one, with a histogram beside them.">
+<meta name="twitter:image:alt" content="AX12: Ramanujan’s bound in Lean? Our ratios tau(p) divided by 2 p to the 11/2 for the 303 primes below 2,000, all inside the band from minus one to one, with a histogram beside them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AX12 (Specials), November 2026</p>
+<h1>Ramanujan’s bound in Lean?</h1>
+<p class="subtitle">Axiom Math has published a Lean formalization of Deligne’s theorem, the Ramanujan–Petersson conjecture for holomorphic cusp forms of weight two and up, and calls its proof a new route. It is a known theorem, not a new one. By our reading the statements match; by Axiom’s report, AxiomProver produced the proof; no human review of the Lean is stated, and we did not build or run it.</p>
+
+<div class="player" data-youtube="cQCg4WFdRYo" data-title="AX12: the Ramanujan–Petersson conjecture in Lean">
+  <a href="https://youtu.be/cQCg4WFdRYo">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AX12: Ramanujan’s bound in Lean? Our ratios tau(p) divided by 2 p to the 11/2 for the 303 primes below 2,000, all inside the band from minus one to one, with a histogram beside them.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">8:27. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/cQCg4WFdRYo?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/cQCg4WFdRYo?t=148" data-t="148"><span class="t">2:28</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/cQCg4WFdRYo?t=273" data-t="273"><span class="t">4:33</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/cQCg4WFdRYo?t=451" data-t="451"><span class="t">7:31</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>This is AX12. In 1916, Srinivasa Ramanujan multiplied out an infinite product: q ∏ (1 − qⁿ)²⁴. The coefficients are his τ function: 1, −24, 252, −1,472, 4,830. Ramanujan guessed a precise limit: at every prime p, the size of τ(p) is at most 2p^(11/2). We computed τ at all 303 primes below 2,000, and divided each by its bound. Every ratio stays between minus one and one; the closest, at p equals 103, reaches about −0.96. Stacked up, they pile into a semicircle: the Sato–Tate pattern, proved in 2011, and not part of this Lean.</p>
+<p>A year later, Louis Mordell proved two of Ramanujan’s other guesses: τ is multiplicative, and its values at prime powers follow a recurrence. That recurrence gives two numbers, α and β, whose sum is τ(p), and whose product is p¹¹. The bound says exactly that α and β are complex conjugates, on a circle of radius p^(11/2). Elliptic curves have the same shape. For y² = x³ − x + 1, modulo a prime p, Hasse’s theorem says p plus one, minus the number of points, is at most 2√p in size: two Frobenius numbers sit on a circle of radius √p.</p>
+<p>Between 1939 and 1948, Hans Petersson, with Hecke, extended the guess to cusp forms that are eigenforms of the Hecke operators, of weight k, level N, and any character: at primes not dividing N, the p-th coefficient is at most 2p^((k−1)/2). Weight two followed in the 1950s, from Eichler, Shimura and Igusa, with Weil’s theorem for curves. In 1969, Pierre Deligne showed how Ramanujan’s case would follow from the Weil conjectures, using an 11-dimensional variety built from elliptic curves. In 1974 he completed the proof of the Weil conjectures, and with them the bound, for every weight from two up. Weight one followed from Deligne and Serre, by another argument. For Maass forms, the conjecture is still open.</p>
+<p>Now the claim. On November 11, 2026, a repository appeared on Axiom Math’s GitHub, committed by Jesse Thorner from an Axiom address. Its README calls it a Lean formalization of Deligne’s theorem, for weight two and up. On November 29, a 10-page technical report was added, and Axiom announced on X what it calls a new route to the generalized Ramanujan–Petersson conjecture, using the Weil conjectures, next to a second result, covered in AX11. By our count, Axiom’s own Lean is 698 files and about 106,000 lines, plus about 122,000 lines of TauCeti, an open library written by AI under human roadmaps. With comments removed, our text search finds no axiom declarations, and sorry only in the challenge file’s two statements.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What it doesn’t claim</h2>
+<p>What exactly is stated? The challenge file imports only Mathlib. Take a cusp form f of weight k, at least two, on Γ₀(N), with first coefficient one, and an eigenform of T_p for every prime p not dividing N, written as a rule on coefficients: a(pn) + p^(k−1) a(n/p) = c·a(n). Then |a(p)|, at each such prime, is at most 2p^((k−1)/2). A second theorem allows any character, χ, on Γ₁(N); its structure is called holomorphic newform, but no newform condition is imposed. Another file restates the LeanEval problem for τ, posed by Seewoo Lee, with the identical statement, by our text comparison. By reading, both theorems match the README and the textbook statement; we did not check Mathlib’s definitions underneath, or run the comparator. Not claimed: weight one, primes dividing the level, Maass forms, Sato–Tate, or any new theorem. The bound has been accepted for over 50 years; the claim is a Lean proof, and, by Axiom’s account, a different route.</p>
+<p>The theorems give the bound at primes only; the consequence for every coefficient, |a(n)| ≤ d(n) n^((k−1)/2), is not stated. The report itself says: “mathematical review must still assess whether those definitions express the intended theorem.”</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>The theorem itself</dt>
+    <dd>Deligne, <i>La conjecture de Weil I</i> (1974), Theorem 8.2: the bound for weight two and up, any level and character, at primes not dividing the level; accepted for decades. Weight one is Deligne–Serre (1974), not covered here.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>The Lean, public</dt>
+    <dd><a href="https://github.com/AxiomMath/RamanujanPetersson">Repository</a> created November 11, 2026 (commit 53826c8, “Publication of Files”, by Jesse Thorner, an axiommath.ai address); <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/TechnicalReport.pdf">technical report</a> (10 pages) added November 29 (commit <a href="https://github.com/AxiomMath/RamanujanPetersson/tree/dd91d581966c5c49e9b1221afe2530e326718dba">dd91d58</a>, Ashvin A. Swaminathan). Not built or run by us.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Formal challenge and machine checks</dt>
+    <dd>A <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/Challenge/Basic.lean">challenge file</a> that imports only Mathlib and a <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/Comparator/comparator.json">comparator configuration</a> (both theorems; axioms propext, Quot.sound, Classical.choice), but no published comparator run. GitHub CI: the <a href="https://github.com/AxiomMath/RamanujanPetersson/actions/runs/43121297353">first run</a> (November 11) failed after 5.9 hours, “No space left on device”; the <a href="https://github.com/AxiomMath/RamanujanPetersson/actions/runs/46298348895">second run</a> (November 29, with the report) was cancelled after 6.0 hours by GitHub’s 6-hour job limit (“The job has exceeded the maximum execution time of 6h0m0s”), after building 319 of Axiom’s 698 RamanujanPetersson files with none failing (some with warnings; most of the six hours went to the 5,461 Stacks and 557 TauCeti modules it built first); the main assembly file was not reached (checked November 29, about 17:05 PST).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Human check, expert reaction</dt>
+    <dd>None stated: the README does not mention AI or review; the report says AxiomProver “produced and formalized a proof” and names Brian Conrad for private correspondence with Ken Ono, Axiom’s founding mathematician; it names no reviewers. No expert reaction found (web search, Hacker News, Mathstodon) as of November 29, 2026, about 17:05 PST.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Axiom’s announcement</dt>
+    <dd>A post on X on November 29, 2026 (about 11:03 PST), announcing two results, the other being the extended Riemann hypothesis for totally real and CM fields (<a href="../ax11-erh-totally-real-lean/">AX11</a>); as quoted in news reports, “a new route to the generalized Ramanujan–Petersson conjecture using the Weil conjectures”. Carina Hong, Axiom’s CEO, <a href="https://x.com/CarinaLHong/status/2127117208589574409">on X</a>: “a new proof of Ramanujan Petersson deviating from Deligne’s arguments”. No post on axiommath.ai when we checked (November 29, about 17:05 PST).</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Statement matches the textbook theorem</dt>
+    <dd>By our reading of the text: the two challenge theorems match the README and the standard statement (Γ₀(N), and Γ₁(N) with any character; no newform condition, which is more general). We did not check Mathlib’s definitions underneath.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked November 29, 2026, about 17:05 PST. Where this claim stands, on the evening of November 29, Pacific time. The theorem: Deligne, 1974, accepted for decades. The Lean: public since November 11, not built by us. Machine checks: neither CI run finished; the first ran out of disk space, the second hit the 6-hour limit; and no public comparator run. Human check: none stated, and no expert reaction found. The announcement: Axiom’s post on X, November 29.</p>
+<p>This is a Specials episode, after AX06, the Stacks Project, and AX07, the Weil conjectures. If it holds, the bound Ramanujan guessed in 1916, in Petersson’s form for every weight from two up, is checked by Lean’s kernel, from a statement written with Mathlib’s definitions, along a route that Axiom calls new, and that experts have yet to review. See <a href="../ax06-stacks-project-lean/">AX06</a> and <a href="../ax07-weil-conjectures-lean/">AX07</a>; the same announcement’s other result is <a href="../ax11-erh-totally-real-lean/">AX11</a>; Axiom’s Stacks library is pinned as in <a href="../ax09-faltings-theorem-lean/">AX09</a> and <a href="../ax10-minimal-model-program-lean/">AX10</a>. Related catalogue episodes: <a href="../014-restricted-geometric-langlands-global-arthur/">014</a> (a Ramanujan bound over function fields) and <a href="../178-deterministic-nonbipartite-ramanujan-graphs-every/">178</a> (Ramanujan graphs).</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">How the proof goes, and the checks</h2>
+<ol class="steps">
+  <li><strong>The route, by the report’s account.</strong> Deligne’s route uses the cohomology of an 11-dimensional variety, made smooth and compact. The report says AxiomProver produced and formalized a proof that follows a slightly different route, in four steps. First, trace formulas of Popa and Zagier, of Popa, and of Kaplan and Petrow, turn the power sums, αⁿ + βⁿ, into sums over elliptic curves over finite fields. Second, each curve contributes the trace of Frobenius on its tenth symmetric power: eleven terms, from u¹⁰ down to v¹⁰, all of the same size. Third, a trace formula on an open curve, and Deligne’s Weil II theorem for curves, bound the degree-one eigenvalues by p^(11/2), on the open curve, without the 11-dimensional compactification, which Deligne’s Weil II had already made unnecessary. Fourth, a power-sum argument going back to Pál Turán: if alpha, beta, or any other term were larger than p^(11/2), the power sums would grow too fast. So α and β are at most p^(11/2), and since their product is p¹¹, both sit on the circle. The report credits Ihara’s 1967 comparison as earlier work of this kind. Axiom’s chief executive calls it a new proof, deviating from Deligne’s arguments; whether it is new is for experts to judge.</li>
+  <li><strong>What it sits on.</strong> Lean v4.35.0, Mathlib, and Axiom’s Stacks library from AX06, pinned to the same commit as AX09 and AX10. By our count, it imports 122 StacksFrontier modules directly, the part that Axiom’s metadata says has not yet had human review. The Weil II bound for curves comes from there. And 69 files share their paths with Axiom’s Weil library from AX07, all adapted, none identical. The Weil II bound for curves is <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/RamanujanPetersson/Geometric/WeightBound/CurveBound.lean">assembled here</a> from StacksFrontier modules along Laumon’s route.</li>
+  <li><strong>What has been checked, and who did the work.</strong> The repository has a continuous integration workflow. Its first run, on November 11, failed after almost six hours, when the machine ran out of disk space. A second run, started with the report, hit GitHub’s 6-hour time limit and was cancelled, after compiling 319 of Axiom’s 698 files, none failing. A comparator file names both theorems and allows only Lean’s three standard axioms, but no comparator run is published, and no outside build is reported. We did not build or run the Lean proof. Who did the work? The README does not mention AI. The report says AxiomProver produced and formalized the proof. It names Brian Conrad, for private correspondence with Ken Ono, Axiom’s founding mathematician, but names no reviewers. No human review of the Lean is stated, and we found no expert reaction.</li>
+</ol>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: Ramanujan’s τ(n) for n up to 2,000, computed exactly; τ(1) to τ(5) = 1, −24, 252, −1,472, 4,830. For all 303 primes below 2,000, |τ(p)| ≤ 2p^(11/2); the ratio τ(p)/(2p^(11/2)) comes closest to ±1 at p = 103 (-0.9594). Its histogram follows the semicircle shape (Sato–Tate, proved by Barnet-Lamb, Geraghty, Harris and Taylor in 2011; not part of this Lean). We also checked the report’s 24-squares formula, N(p) = 16/691 (p¹¹ + 1) + 33152/691 τ(p), for the odd primes up to 59.</li>
+  <li>Ours: for the elliptic curve y² = x³ − x + 1, |a_p| ≤ 2√p for 301 primes below 2,000; at p = 5 it has 8 points, a₅ = -2, and the 11 terms of the tenth symmetric power all have size 5⁵ = 3,125.</li>
+  <li>Ours: Axiom’s own Lean is 698 files, 106,040 lines (93,230 not blank), of which 69 files (16,995 lines) share their paths with Axiom’s Weil library (AX07), none identical; the vendored TauCeti copy is 558 files, 121,831 lines. With comments removed: no axiom declarations, admit or native_decide; sorry only in the challenge file’s two statements. 122 StacksFrontier modules imported directly, none from StacksCore.</li>
+  <li>From the repository: Lean v4.35.0, Mathlib 56a0058, Axiom’s Stacks library at c496df0 (the same commit as AX09 and AX10). The report’s reference list gives the Weil library’s pins instead (Stacks 012108f, Mathlib 16edf57).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li><a href="https://github.com/AxiomMath/RamanujanPetersson">AxiomMath/RamanujanPetersson</a>, the Lean repository (Apache 2.0; not built or run by us): <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/README.md">README</a>, <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/Challenge/Basic.lean">challenge statements</a>, <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/Comparator/comparator.json">comparator configuration</a>, <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/RamanujanPetersson/RamanujanTau.lean">the τ statement</a>, <a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/lakefile.lean">lakefile</a>.</li>
+  <li><a href="https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/TechnicalReport.pdf">“A proof of the Ramanujan–Petersson conjecture, formalized in Lean”</a>, Axiom Math technical report, November 29, 2026 (10 pages).</li>
+  <li><a href="https://github.com/leanprover/lean-eval/blob/main/LeanEval/NumberTheory/RamanujanTau.lean">LeanEval: RamanujanTau</a>, the outside statement for τ (Seewoo Lee).</li>
+  <li><a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a>, the AI-written Lean library with human roadmaps, vendored in the repository.</li>
+  <li>Axiom’s <a href="https://github.com/AxiomMath/Stacks/blob/c496df0d9beea9deaeabcea8492605f9a0a2313b/formalization.yaml">Stacks metadata</a> at the pinned commit (StacksFrontier: not yet human-reviewed).</li>
+  <li>P. Deligne, <i>La conjecture de Weil I</i>, Publ. Math. IHÉS 43 (1974); S. Ramanujan, <i>On certain arithmetical functions</i> (1916).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Axiom Math.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AX12. In 1916, Srinivasa Ramanujan multiplied out an infinite product: q ∏ (1 − qⁿ)²⁴. The coefficients are his τ function: 1, −24, 252, −1,472, 4,830. Ramanujan guessed a precise limit: at every prime p, the size of τ(p) is at most 2p^(11/2). We computed τ at all 303 primes below 2,000, and divided each by its bound. Every ratio stays between minus one and one; the closest, at p equals 103, reaches about −0.96. Stacked up, they pile into a semicircle: the Sato–Tate pattern, proved in 2011, and not part of this Lean. A year later, Louis Mordell proved two of Ramanujan’s other guesses: τ is multiplicative, and its values at prime powers follow a recurrence. That recurrence gives two numbers, α and β, whose sum is τ(p), and whose product is p¹¹. The bound says exactly that α and β are complex conjugates, on a circle of radius p^(11/2). Elliptic curves have the same shape. For y² = x³ − x + 1, modulo a prime p, Hasse’s theorem says p plus one, minus the number of points, is at most 2√p in size: two Frobenius numbers sit on a circle of radius √p. Between 1939 and 1948, Hans Petersson, with Hecke, extended the guess to cusp forms that are eigenforms of the Hecke operators, of weight k, level N, and any character: at primes not dividing N, the p-th coefficient is at most 2p^((k−1)/2). Weight two followed in the 1950s, from Eichler, Shimura and Igusa, with Weil’s theorem for curves. In 1969, Pierre Deligne showed how Ramanujan’s case would follow from the Weil conjectures, using an 11-dimensional variety built from elliptic curves. In 1974 he completed the proof of the Weil conjectures, and with them the bound, for every weight from two up. Weight one followed from Deligne and Serre, by another argument. For Maass forms, the conjecture is still open.</p>
+<h3><span class="t num">2:28</span>The claim</h3>
+<p>Now the claim. On November 11, 2026, a repository appeared on Axiom Math’s GitHub, committed by Jesse Thorner from an Axiom address. Its README calls it a Lean formalization of Deligne’s theorem, for weight two and up. On November 29, a 10-page technical report was added, and Axiom announced on X what it calls a new route to the generalized Ramanujan–Petersson conjecture, using the Weil conjectures, next to a second result, covered in AX11. By our count, Axiom’s own Lean is 698 files and about 106,000 lines, plus about 122,000 lines of TauCeti, an open library written by AI under human roadmaps. With comments removed, our text search finds no axiom declarations, and sorry only in the challenge file’s two statements. What exactly is stated? The challenge file imports only Mathlib. Take a cusp form f of weight k, at least two, on Γ₀(N), with first coefficient one, and an eigenform of T_p for every prime p not dividing N, written as a rule on coefficients: a(pn) + p^(k−1) a(n/p) = c·a(n). Then |a(p)|, at each such prime, is at most 2p^((k−1)/2). A second theorem allows any character, χ, on Γ₁(N); its structure is called holomorphic newform, but no newform condition is imposed. Another file restates the LeanEval problem for τ, posed by Seewoo Lee, with the identical statement, by our text comparison. By reading, both theorems match the README and the textbook statement; we did not check Mathlib’s definitions underneath, or run the comparator. Not claimed: weight one, primes dividing the level, Maass forms, Sato–Tate, or any new theorem. The bound has been accepted for over 50 years; the claim is a Lean proof, and, by Axiom’s account, a different route.</p>
+<h3><span class="t num">4:33</span>How the proof goes</h3>
+<p>How does the proof go, by the report’s account? Deligne’s route uses the cohomology of an 11-dimensional variety, made smooth and compact. The report says AxiomProver produced and formalized a proof that follows a slightly different route, in four steps. First, trace formulas of Popa and Zagier, of Popa, and of Kaplan and Petrow, turn the power sums, αⁿ + βⁿ, into sums over elliptic curves over finite fields. Second, each curve contributes the trace of Frobenius on its tenth symmetric power: eleven terms, from u¹⁰ down to v¹⁰, all of the same size. Third, a trace formula on an open curve, and Deligne’s Weil II theorem for curves, bound the degree-one eigenvalues by p^(11/2), on the open curve, without the 11-dimensional compactification, which Deligne’s Weil II had already made unnecessary. Fourth, a power-sum argument going back to Pál Turán: if alpha, beta, or any other term were larger than p^(11/2), the power sums would grow too fast. So α and β are at most p^(11/2), and since their product is p¹¹, both sit on the circle. The report credits Ihara’s 1967 comparison as earlier work of this kind. Axiom’s chief executive calls it a new proof, deviating from Deligne’s arguments; whether it is new is for experts to judge. What does it sit on? Lean v4.35.0, Mathlib, and Axiom’s Stacks library from AX06, pinned to the same commit as AX09 and AX10. By our count, it imports 122 StacksFrontier modules directly, the part that Axiom’s metadata says has not yet had human review. The Weil II bound for curves comes from there. And 69 files share their paths with Axiom’s Weil library from AX07, all adapted, none identical. What has been checked? The repository has a continuous integration workflow. Its first run, on November 11, failed after almost six hours, when the machine ran out of disk space. A second run, started with the report, hit GitHub’s 6-hour time limit and was cancelled, after compiling 319 of Axiom’s 698 files, none failing. A comparator file names both theorems and allows only Lean’s three standard axioms, but no comparator run is published, and no outside build is reported. We did not build or run the Lean proof. Who did the work? The README does not mention AI. The report says AxiomProver produced and formalized the proof. It names Brian Conrad, for private correspondence with Ken Ono, Axiom’s founding mathematician, but names no reviewers. No human review of the Lean is stated, and we found no expert reaction.</p>
+<h3><span class="t num">7:31</span>Where it stands</h3>
+<p>Where this claim stands, on the evening of November 29, Pacific time. The theorem: Deligne, 1974, accepted for decades. The Lean: public since November 11, not built by us. Machine checks: neither CI run finished; the first ran out of disk space, the second hit the 6-hour limit; and no public comparator run. Human check: none stated, and no expert reaction found. The announcement: Axiom’s post on X, November 29. This is a Specials episode, after AX06, the Stacks Project, and AX07, the Weil conjectures. If it holds, the bound Ramanujan guessed in 1916, in Petersson’s form for every weight from two up, is checked by Lean’s kernel, from a statement written with Mathlib’s definitions, along a route that Axiom calls new, and that experts have yet to review.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AX12%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

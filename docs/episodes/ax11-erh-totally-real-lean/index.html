@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Extended Riemann Hypothesis for totally real fields? Axiom’s conditional proof | AI Proved What?</title>
+<meta name="description" content="Axiom Math claims the Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields and CM fields, in a 73-page preprint and Lean code, conditional on three theorems, one of them an arXiv preprint. Hours old: no peer review, no independent check. Not built or run by us. Anthropic makes Claude, which helps make this series.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/ax11-erh-totally-real-lean/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="The Extended Riemann Hypothesis for totally real fields?">
+<meta property="og:description" content="Axiom Math claims the Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields and CM fields, in a 73-page preprint and Lean code, conditional on three theorems, one of them an arXiv preprint. Hours old: no peer review, no independent check. Not built or run by us. Anthropic makes Claude, which helps make this series.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/ax11-erh-totally-real-lean/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/ax11-erh-totally-real-lean/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AX11: the Extended Riemann Hypothesis for totally real fields? The critical strip with the first zeros of the Dedekind zeta function of the cubic field of discriminant 148 on the line Re s = 1/2 (ours, illustration only).">
+<meta name="twitter:image:alt" content="AX11: the Extended Riemann Hypothesis for totally real fields? The critical strip with the first zeros of the Dedekind zeta function of the cubic field of discriminant 148 on the line Re s = 1/2 (ours, illustration only).">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AX11 (Specials; extends the method of <a href="../an06-riemann-hypothesis-lean/">AN06</a>/<a href="../an07-riemann-hypothesis-lean-checked/">AN07</a>; uses <a href="../ax02-dedekind-zeta-zero-free-region/">AX02</a>; see also <a href="../an02-simple-zeros-riemann-zeta/">AN02</a>), November 2026</p>
+<h1>The Extended Riemann Hypothesis for totally real fields?</h1>
+<p class="subtitle">Axiom Math claims that the zeros of the Dedekind zeta function of every totally real field, and of every CM field, lie on the critical line, in a 73-page preprint and Lean code, conditional on three theorems from the literature, one of them an arXiv preprint. The proof extends the method of Levent Alpöge and Claude. It was posted hours before this video: no peer review, no independent check, no expert reaction yet.</p>
+
+<div class="player" data-youtube="bQZRSVMdyow" data-title="AX11: the Extended Riemann Hypothesis for totally real fields?">
+  <a href="https://youtu.be/bQZRSVMdyow">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AX11: the Extended Riemann Hypothesis for totally real fields? The critical strip with the first zeros of the Dedekind zeta function of the cubic field of discriminant 148 on the line Re s = 1/2 (ours, illustration only).">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">9:17. English captions available. The video loads from YouTube when you press play.</p>
+
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. This claim extends a proof made by Levent Alpöge working with Claude, and its Lean code builds on a readable edition released by Luke Sernau and colleagues at Anthropic (<a href="https://github.com/lsernau/grh-lean">lsernau/grh-lean</a>; the repository’s NOTICE file is that edition’s, unchanged): we hold it to the same standards as any lab’s, using only public sources. AI Proved What? is independent, not affiliated with Anthropic beyond using its product Claude, and not affiliated with Axiom Math.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/bQZRSVMdyow?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/bQZRSVMdyow?t=137" data-t="137"><span class="t">2:17</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/bQZRSVMdyow?t=283" data-t="283"><span class="t">4:43</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/bQZRSVMdyow?t=453" data-t="453"><span class="t">7:33</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>This is AX11. Before we start: Anthropic makes Claude, which helps make this series, and the claim in this episode builds on a proof made with Claude, and on a Lean edition released by Anthropic. We hold it to the same standards as any other. The Riemann hypothesis says that every nontrivial zero of the zeta function lies on one line, where the real part is 1/2. Every number field, a number system built from the rationals and a root of a polynomial with whole-number coefficients, has its own zeta function, named after Dedekind. The Extended Riemann Hypothesis says that their zeros lie on that line too. Take the field of the square root of 5. Its zeta function is the ordinary zeta function times a Dirichlet L-function, so its zeros are the zeros of those two, at heights 6.65, 9.83, and so on, all on the line, as far as anyone has computed. Fields whose symmetries commute, called abelian fields, reduce to Dirichlet L-functions like this.</p>
+<p>Now take a root of x³ − x² − 3x + 1. All three roots are real, so this field is called totally real. Its discriminant is 148, which is not a square, so the symmetries of its three roots do not commute; so its zeta function is ordinary zeta times an L-function that does not split into Dirichlet pieces. Our script finds its first zeros on the line, at heights 3.02, 4.88, and 5.95. A few zeros on the line prove nothing about the rest. They only show what the claim is about.</p>
+<p>Where things stood. In AN06 and AN07, Levent Alpöge, working with Claude, claimed a Lean proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, and outside kernels checked it. His note said he expected the Extended Riemann Hypothesis too, with more time. Luke Sernau and colleagues at Anthropic then released a readable edition of it. And in AX02, Dean Cureton and Jesse Thorner, with Axiom’s prover, claimed that no Dedekind zeta function vanishes beyond real part 31/32.</p>
+<p>On November 29, Axiom Math posted its claim. First came a Lean repository, at 18:43 UTC. Then came a 73-page preprint, titled a report and credited to Axiom Math, with no individual authors named, and submitted by Ashvin Swaminathan, on the Hexagon preprint server and on GitHub. Its main theorem: for every totally real field k, and every Dirichlet character chi, the L-function of chi composed with the norm has no zeros with real part above 1/2. With chi trivial, that is the Dedekind zeta function of k, with its pole removed: the Extended Riemann Hypothesis for totally real fields. Two more theorems extend it, to finite-order Hecke characters of k with the same sign at every real place, and to the zeta functions of CM fields. Per the Hexagon record, the proofs and the Lean were generated by a swarm of agents at Axiom, and partially reviewed by its in-house mathematicians.</p>
+<p>The proof is conditional. Three theorems from the literature enter the Lean code as axioms, and are not reproved. One: the averaged Colmez formula, proved by Yuan and Zhang in the Annals of Mathematics in 2018, and independently by Andreatta, Goren, Howard and Madapusi Pera. Two: the Brumer–Stark theorem of Dasgupta and Kakde, in the Annals in 2023. Three: Brumer–Stark over the integers, by Dasgupta, Kakde, Silliman and Wang. The README calls all three published. The third, as far as we could find, is an arXiv preprint: one version, from October 2023, and no journal version. The paper’s own bibliography lists it as a preprint.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What it doesn’t claim</h2>
+<p>What is not claimed. Not the Extended Riemann Hypothesis for every number field: fields with complex places that are not CM, such as the field of the cube root of 2, are out of reach, and so are characters with mixed signs. The paper says the method stops there, and that 31/32 remains the best known there. Not an unconditional proof: the three theorems are taken as given. And nothing new for fields like the square root of 5: that case already followed from GRH for Dirichlet L-functions. And the Lean states only that there are no zeros right of 1/2; reflecting them onto the line is left to the paper.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proof goes</h2>
+<p>How does it work? By the paper’s account, the method is Alpöge and Claude’s, and its starting point is old: a nonzero whole number is at least one. Chebyshev used it: 20 choose 10 is at most 4^10, and the primes 11, 13, 17 and 19 all divide it, so their product cannot exceed 4^10. The paper’s next example is the Hurwitz numbers, from an elliptic curve built on the Gaussian integers. Our script recomputes the paper’s table: every odd prime on top in it is three more than a multiple of four, a prime that stays prime among the Gaussian integers. Inequalities like these are off by a constant factor. To reach the critical line, the proof builds one huge determinant of theta-function coefficients, bounds it from above and from below, and arranges that the main terms cancel exactly. What is left is a one-sided bound on a sum over primes, and a theorem of Landau turns that into no zeros to the right of 1/2.</p>
+<p>What is new, the paper says, is everything that depends on the base field being larger than the rational numbers. The imaginary quadratic field becomes a CM extension of k, chosen so that it sorts the primes of k. The elliptic curve becomes a family of abelian varieties. The exact formula for the curve’s period, which made the main terms cancel, is replaced by a height formula deduced from the averaged Colmez theorem. Stickelberger’s theorem, which bounded certain Selmer groups, needs fields that are abelian over the rationals, so the two Brumer–Stark theorems take its place. And Cureton and Thorner’s half-plane replaces the classical zero-free region. The method stops, the paper says, because its theta functions need a positive definite form compatible with the field, and such forms exist only for totally real and CM fields.</p>
+<p>The Lean repository has 2,613 files and about 1.33 million lines, by our count, as the paper says. Our text search finds axiom declarations in only one file, external.lean: the three theorems, each next to its source. No sorry outside comments, and no native_decide. We compared the seven theorems in main.lean with the paper’s statements, by reading: the hypotheses match, and each conclusion is the paper’s statement that there are no zeros right of 1/2. We read the three axioms, and the definitions they name, against the paper’s statements of the cited theorems, not against the original papers. What we could not check is the layer underneath, such as the definition of the Faltings height, and whether each axiom says exactly what its source says. The paper itself says no proof assistant can check that. We did not build or run the Lean proof.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd>Lean repository <a href="https://github.com/AxiomMath/erh-totally-real">AxiomMath/erh-totally-real</a> (one commit, c578e9b, November 29, 2026, 18:43 UTC); the 73-page preprint on <a href="https://hexagonmath.org/abs/2611.01389v1">Hexagon (2611.01389v1)</a>, 21:16 UTC, and on <a href="https://github.com/AxiomMath/erh-preprint">GitHub</a>, 22:03 UTC, credited to Axiom Math with no individual authors; a 6-page companion note (22:41 UTC) that uses the theorem, with a published class-group certificate, to claim that the Elkies–Klagsbrun–Li curve has rank exactly 32. Not on arXiv.</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean: public, not built by us</dt>
+    <dd>2,613 Lean files, 1,332,471 lines (our count; the paper: “about 1.33 million”); Lean v4.36.0, Mathlib fc4f59e, and Axiom’s <a href="../ax02-dedekind-zeta-zero-free-region/">AX02</a> library DedekindZetaZeroFree at 15f9d0d (its latest commit). Our text search: axiom declarations only in <code>external.lean</code> (the three theorems below); “sorry” only inside comments; no <code>native_decide</code>. The axiom report (three standard axioms plus the three named ones) is Axiom’s own. By our reading, the seven theorems of <code>main.lean</code> state what the paper’s Theorems 1.1, 1.3, 1.4 and Corollary 1.2 say about nonvanishing for Re s &gt; 1/2; <code>entireRayHeckeL</code> is the entire L-function, or 0 if none exists, so a proof that it is nonzero cannot rest on that default. Not checked by us: the definitions underneath (for example the Faltings height) and whether each axiom says exactly what its source says. A documentation file still says no axiom asserts the Colmez formula (<a href="https://github.com/AxiomMath/erh-totally-real/issues/1">issue #1</a>).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Unconditional</dt>
+    <dd>No. Assumed as axioms: (A) the averaged Colmez formula, <a href="https://annals.math.princeton.edu/2018/187-2/p04">Yuan–Zhang, Ann. of Math. 187 (2018)</a>, Thm 1.1 (also <a href="https://annals.math.princeton.edu/2018/187-2/p03">Andreatta–Goren–Howard–Madapusi Pera</a>); (B) <a href="https://annals.math.princeton.edu/2023/197-1/p05">Dasgupta–Kakde, Ann. of Math. 197 (2023)</a>, Thm 1.3; (C) <a href="https://arxiv.org/abs/2310.16399v1">Dasgupta–Kakde–Silliman–Wang, arXiv:2310.16399v1</a>, Thm 1.1. The README calls all three “published”; as far as we could find, (C) is an arXiv preprint (one version, October 2023, no journal version), and the paper’s own bibliography lists it as a preprint.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Independent check; expert reaction</dt>
+    <dd>None found as of November 29, about 23:20 UTC (a <a href="https://news.ycombinator.com/item?id=50691472">Hacker News thread</a> with one comment; issue #1 above). Hexagon provenance: “The proofs and Lean formalization were generated by a swarm of agents at Axiom and partially reviewed by our in-house mathematicians.”</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Axiom announcement</dt>
+    <dd>No post on axiommath.ai; press reports quote an announcement on X that we could not read directly.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked November 29, 2026, about 23:20 UTC. Not built or run by us. Separately, <a href="https://hexagonmath.org/abs/2611.01307v1">Manvir Jaswal’s preprint</a> (Hexagon 2611.01307v1, published November 29, 09:15 UTC) claims the Riemann hypothesis for the non-abelian totally real cubic field of discriminant 148 — the field of our example — by running Alpöge’s argument over a CM field; per its provenance it was produced by an AI research system running on Anthropic’s Claude Fable 5.2 and OpenAI’s GPT-6.2 Astra, the author takes full responsibility, and “Our argument for this field is not formalized”. We chose that field before finding the paper.</p>
+<p>This is a Specials episode. It follows AX02, the 31/32 half-plane, and AN06 and AN07, the Lean proof made with Claude that this one extends. If it holds, the zeros of the zeta function of every totally real and every CM field lie on the critical line, provided that three deep theorems hold, one of them not yet in a journal, with a proof generated by AI agents and only partly reviewed by people. AI Proved What? is independent, and not affiliated with Axiom Math. Once more: Anthropic makes Claude, which helps make this series. See <a href="../ax02-dedekind-zeta-zero-free-region/">AX02</a>, <a href="../an06-riemann-hypothesis-lean/">AN06</a>, <a href="../an07-riemann-hypothesis-lean-checked/">AN07</a> and <a href="../an02-simple-zeros-riemann-zeta/">AN02</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: Q(√5): ζ_K(s) = ζ(s)·L(s, χ5); first zeros of L(s, χ5) at heights 6.6485, 9.8314, 11.9588, 16.0338, and of ζ at 14.1347, 21.0220, 25.0109 (mpmath).</li>
+  <li>Ours: the cubic x³ − x² − 3x + 1 has three real roots (-1.481, 0.311, 2.170), discriminant 148 (not a square, so the field is not Galois); ζ_k(s) = ζ(s)·L(s, ρ) with ρ two-dimensional, conductor 148. Zeros of L(s, ρ) up to height 20: 3.0240, 4.8786, 5.9549, 6.9085, 8.3308, 9.6885, 10.6008, 11.4892, 12.5882, 13.2060, 14.5095, 15.7079, 16.3654, 17.1194, 18.1124, 18.8071, 19.8557 — from a theta integral validated on L(s, χ5)L(s, χ8) against mpmath (zeros agree to 6e-10) and checked against the functional equation. Zeros found on the line prove nothing about zeros off it.</li>
+  <li>Ours: C(20,10) = 184,756 = 2²·11·13·17·19 ≤ 4^10 = 1,048,576, so 11·13·17·19 = 46,189 ≤ 4^10. The paper’s table of Hurwitz numbers H_4 … H_28, recomputed from the differential equation of the lemniscatic ℘-function: every entry agrees; odd primes in numerators are 3 mod 4; odd primes in denominators are 1 mod 4 with p − 1 dividing k.</li>
+  <li>Ours: the Lean text scan above (2,613 files, 1,332,471 lines; 3 axiom declarations, all in external.lean).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>Axiom Math, “Report: The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields”, <a href="https://hexagonmath.org/abs/2611.01389v1">Hexagon 2611.01389v1</a> and <a href="https://github.com/AxiomMath/erh-preprint">AxiomMath/erh-preprint</a> (LaTeX and PDF; with the rank-32 note), November 29, 2026.</li>
+  <li>Lean: <a href="https://github.com/AxiomMath/erh-totally-real">AxiomMath/erh-totally-real</a> (Apache 2.0; commit c578e9b).</li>
+  <li>The assumed theorems: <a href="https://annals.math.princeton.edu/2018/187-2/p04">Yuan–Zhang</a>; <a href="https://annals.math.princeton.edu/2018/187-2/p03">Andreatta–Goren–Howard–Madapusi Pera</a>; <a href="https://annals.math.princeton.edu/2023/197-1/p05">Dasgupta–Kakde</a>; <a href="https://arxiv.org/abs/2310.16399v1">Dasgupta–Kakde–Silliman–Wang</a>.</li>
+  <li>Levent Alpöge, <a href="https://alpo.ge/remark.pdf">note</a> (November 20, 2026); the readable edition <a href="https://github.com/lsernau/grh-lean">lsernau/grh-lean</a>.</li>
+  <li>Manvir Jaswal, <a href="https://hexagonmath.org/abs/2611.01307v1">Hexagon 2611.01307v1</a>.</li>
+</ul>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AX11. Before we start: Anthropic makes Claude, which helps make this series, and the claim in this episode builds on a proof made with Claude, and on a Lean edition released by Anthropic. We hold it to the same standards as any other. The Riemann hypothesis says that every nontrivial zero of the zeta function lies on one line, where the real part is 1/2. Every number field, a number system built from the rationals and a root of a polynomial with whole-number coefficients, has its own zeta function, named after Dedekind. The Extended Riemann Hypothesis says that their zeros lie on that line too. Take the field of the square root of 5. Its zeta function is the ordinary zeta function times a Dirichlet L-function, so its zeros are the zeros of those two, at heights 6.65, 9.83, and so on, all on the line, as far as anyone has computed. Fields whose symmetries commute, called abelian fields, reduce to Dirichlet L-functions like this. Now take a root of x³ − x² − 3x + 1. All three roots are real, so this field is called totally real. Its discriminant is 148, which is not a square, so the symmetries of its three roots do not commute; so its zeta function is ordinary zeta times an L-function that does not split into Dirichlet pieces. Our script finds its first zeros on the line, at heights 3.02, 4.88, and 5.95. A few zeros on the line prove nothing about the rest. They only show what the claim is about. Where things stood. In AN06 and AN07, Levent Alpöge, working with Claude, claimed a Lean proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, and outside kernels checked it. His note said he expected the Extended Riemann Hypothesis too, with more time. Luke Sernau and colleagues at Anthropic then released a readable edition of it. And in AX02, Dean Cureton and Jesse Thorner, with Axiom’s prover, claimed that no Dedekind zeta function vanishes beyond real part 31/32.</p>
+<h3><span class="t num">2:17</span>The claim</h3>
+<p>On November 29, Axiom Math posted its claim. First came a Lean repository, at 18:43 UTC. Then came a 73-page preprint, titled a report and credited to Axiom Math, with no individual authors named, and submitted by Ashvin Swaminathan, on the Hexagon preprint server and on GitHub. Its main theorem: for every totally real field k, and every Dirichlet character chi, the L-function of chi composed with the norm has no zeros with real part above 1/2. With chi trivial, that is the Dedekind zeta function of k, with its pole removed: the Extended Riemann Hypothesis for totally real fields. Two more theorems extend it, to finite-order Hecke characters of k with the same sign at every real place, and to the zeta functions of CM fields. Per the Hexagon record, the proofs and the Lean were generated by a swarm of agents at Axiom, and partially reviewed by its in-house mathematicians. The proof is conditional. Three theorems from the literature enter the Lean code as axioms, and are not reproved. One: the averaged Colmez formula, proved by Yuan and Zhang in the Annals of Mathematics in 2018, and independently by Andreatta, Goren, Howard and Madapusi Pera. Two: the Brumer–Stark theorem of Dasgupta and Kakde, in the Annals in 2023. Three: Brumer–Stark over the integers, by Dasgupta, Kakde, Silliman and Wang. The README calls all three published. The third, as far as we could find, is an arXiv preprint: one version, from October 2023, and no journal version. The paper’s own bibliography lists it as a preprint. What is not claimed. Not the Extended Riemann Hypothesis for every number field: fields with complex places that are not CM, such as the field of the cube root of 2, are out of reach, and so are characters with mixed signs. The paper says the method stops there, and that 31/32 remains the best known there. Not an unconditional proof: the three theorems are taken as given. And nothing new for fields like the square root of 5: that case already followed from GRH for Dirichlet L-functions. And the Lean states only that there are no zeros right of 1/2; reflecting them onto the line is left to the paper.</p>
+<h3><span class="t num">4:43</span>How the proof goes</h3>
+<p>How does it work? By the paper’s account, the method is Alpöge and Claude’s, and its starting point is old: a nonzero whole number is at least one. Chebyshev used it: 20 choose 10 is at most 4^10, and the primes 11, 13, 17 and 19 all divide it, so their product cannot exceed 4^10. The paper’s next example is the Hurwitz numbers, from an elliptic curve built on the Gaussian integers. Our script recomputes the paper’s table: every odd prime on top in it is three more than a multiple of four, a prime that stays prime among the Gaussian integers. Inequalities like these are off by a constant factor. To reach the critical line, the proof builds one huge determinant of theta-function coefficients, bounds it from above and from below, and arranges that the main terms cancel exactly. What is left is a one-sided bound on a sum over primes, and a theorem of Landau turns that into no zeros to the right of 1/2. What is new, the paper says, is everything that depends on the base field being larger than the rational numbers. The imaginary quadratic field becomes a CM extension of k, chosen so that it sorts the primes of k. The elliptic curve becomes a family of abelian varieties. The exact formula for the curve’s period, which made the main terms cancel, is replaced by a height formula deduced from the averaged Colmez theorem. Stickelberger’s theorem, which bounded certain Selmer groups, needs fields that are abelian over the rationals, so the two Brumer–Stark theorems take its place. And Cureton and Thorner’s half-plane replaces the classical zero-free region. The method stops, the paper says, because its theta functions need a positive definite form compatible with the field, and such forms exist only for totally real and CM fields. The Lean repository has 2,613 files and about 1.33 million lines, by our count, as the paper says. Our text search finds axiom declarations in only one file, external.lean: the three theorems, each next to its source. No sorry outside comments, and no native_decide. We compared the seven theorems in main.lean with the paper’s statements, by reading: the hypotheses match, and each conclusion is the paper’s statement that there are no zeros right of 1/2. We read the three axioms, and the definitions they name, against the paper’s statements of the cited theorems, not against the original papers. What we could not check is the layer underneath, such as the definition of the Faltings height, and whether each axiom says exactly what its source says. The paper itself says no proof assistant can check that. We did not build or run the Lean proof.</p>
+<h3><span class="t num">7:33</span>Where it stands</h3>
+<p>Where it stands, on the evening of November 29, UTC, hours after posting. Public: the Lean repository, the preprint, and a short companion note that uses the theorem to claim that one elliptic curve has rank exactly 32. Peer review: none. Lean: public, not built by us, and the axiom report is Axiom’s own. Conditional on three theorems: two published in the Annals, one an arXiv preprint. Independent check of the proof: none so far. Expert reaction on the mathematics: none found. Axiom’s announcement on X, quoted in press reports, we could not read directly. And a separate preprint, posted earlier that day by Manvir Jaswal, claims the Riemann hypothesis for our cubic field of discriminant 148, produced by an AI research system he built, running on Claude and on OpenAI’s GPT-6.2 Astra. It is not formalized, and it also rests on the Dasgupta, Kakde, Silliman and Wang preprint. This is a Specials episode. It follows AX02, the 31/32 half-plane, and AN06 and AN07, the Lean proof made with Claude that this one extends. If it holds, the zeros of the zeta function of every totally real and every CM field lie on the critical line, provided that three deep theorems hold, one of them not yet in a journal, with a proof generated by AI agents and only partly reviewed by people. AI Proved What? is independent, and not affiliated with Axiom Math. Once more: Anthropic makes Claude, which helps make this series.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AX11%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
