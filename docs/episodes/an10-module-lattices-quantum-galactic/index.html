@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A quantum attack on module lattices? Anthropic’s galactic algorithms, and why ML-KEM is not broken | AI Proved What?</title>
+<meta name="description" content="Anthropic’s 283-page paper, with results credited to an internal Claude model, claims quasi-polynomial quantum algorithms for integral and module lattices, including random search Module-LWE: asymptotic, galactic, and not practical for ML-KEM or ML-DSA. Lean by AI models; not peer reviewed; not built or run by us. Anthropic makes Claude, which helps make this series.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/an10-module-lattices-quantum-galactic/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="A quantum attack on module lattices?">
+<meta property="og:description" content="Anthropic’s 283-page paper, with results credited to an internal Claude model, claims quasi-polynomial quantum algorithms for integral and module lattices, including random search Module-LWE: asymptotic, galactic, and not practical for ML-KEM or ML-DSA. Lean by AI models; not peer reviewed; not built or run by us. Anthropic makes Claude, which helps make this series.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/an10-module-lattices-quantum-galactic/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/an10-module-lattices-quantum-galactic/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AN10: a quantum attack on module lattices? Our example: a two-dimensional lattice with a long, skewed basis and its shortest vector, and the number 2 to the 10400, the paper’s own size for one step against ML-KEM-512.">
+<meta name="twitter:image:alt" content="AN10: a quantum attack on module lattices? Our example: a two-dimensional lattice with a long, skewed basis and its shortest vector, and the number 2 to the 10400, the paper’s own size for one step against ML-KEM-512.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AN10 (Specials; a paper credited to Anthropic, results by an internal Claude model, Lean by AI models; companion <a href="../an11-lattice-reductions-foundations/">AN11</a>), November 2026</p>
+<h1>A quantum attack on module lattices?</h1>
+<p class="subtitle">Anthropic’s 283-page paper claims quasi-polynomial quantum algorithms for integral and module lattices, among them random search Module-LWE, the problem behind ML-KEM and ML-DSA, as the ring degree grows. The paper itself calls the algorithms galactic: not practical for the standards. Not peer reviewed; the Lean passed Anthropic’s own CI hours after release.</p>
+
+<div class="player" data-youtube="2fKJ2tFmanc" data-title="AN10: a quantum attack on module lattices?">
+  <a href="https://youtu.be/2fKJ2tFmanc">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AN10: a quantum attack on module lattices? Our example: a two-dimensional lattice with a long, skewed basis and its shortest vector, and the number 2 to the 10400, the paper’s own size for one step against ML-KEM-512.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">10:58. English captions available. The video loads from YouTube when you press play.</p>
+
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. These results are Anthropic’s, credited to an internal Claude model, and the Lean was written by AI models: we hold them to the same standards as any lab’s, using only public sources. AI Proved What? is independent, not affiliated with Anthropic beyond using its product Claude, and not affiliated with the Cryptography Incident Review Group or its members.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/2fKJ2tFmanc?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/2fKJ2tFmanc?t=184" data-t="184"><span class="t">3:04</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/2fKJ2tFmanc?t=344" data-t="344"><span class="t">5:44</span><span>How it works</span></a></li>
+  <li><a href="https://youtu.be/2fKJ2tFmanc?t=536" data-t="536"><span class="t">8:56</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>This is AN10. Before we start: Anthropic makes Claude, which helps make this series. This claim is Anthropic’s, its results are credited to an internal Claude model, and its Lean proof was written by AI models, so we hold it to the same standards as any lab’s, using only public sources. We are not affiliated with Anthropic, beyond using Claude, or with the cryptographers who reviewed it. On November 30, 2026, Anthropic added four papers on lattices, and their Lean formalization, to its formal-math repository on GitHub. Each byline reads simply: Anthropic. This episode is about the first paper, 283 pages of quantum algorithms. Its title begins with the word galactic, and its abstract says they are not practical for ML-KEM and ML-DSA, the new lattice-based standards for public-key cryptography. AN11 covers the other three papers. So what is claimed, why does it matter, and why is it not a break?</p>
+<p>A lattice is a grid of points: all whole-number combinations of a few basis vectors. Here is one, with a long, skewed basis. Our brute-force search finds its shortest vector: minus three times the first plus two times the second, of length √2. In hundreds of dimensions, the best known algorithms take time exponential in the dimension, and lattice cryptography bets on that. Learning with errors, LWE, makes it a puzzle: you see random rows a, and for each, a·s plus a small error, modulo q, for a secret s. Without the errors, linear algebra finds s at once; with them, it is believed hard. In our toy, q is 23 and six rows carry errors of at most one; of all 529 secrets, exactly one fits. In Module-LWE, every entry is a polynomial with n coefficients, multiplied modulo xⁿ + 1, so xⁿ wraps around to minus one. The rank counts the polynomials in the secret. ML-KEM and ML-DSA, standardized by NIST in August 2024, fix n at 256, with ranks from two to seven.</p>
+<p>What was known? For ideal lattices, the rank-one case, the paper cites quantum algorithms that find generators of principal ideals in polynomial time, and, for some cyclotomic fields under number-theoretic hypotheses, short vectors within factors e^√n, up to log factors in the exponent. Rank two and higher, it says, are widely believed to be harder. Quantum claims here have a history: in April 2024, Yilei Chen posted a polynomial-time quantum algorithm for LWE with certain parameters; eight days later, a bug was found in it, and Chen wrote that the claim does not hold. Quasi-polynomial means a running time like 2^(log² n): faster-growing than any polynomial, such as n³, but growing far more slowly than an exponential, such as 2ⁿ.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>The claim. All the algorithms are quantum, with running times quasi-polynomial in the dimension and polynomial in the input length. For integral lattices, where inner products are whole numbers, it samples discrete Gaussians on the dual lattice at widths down to order √m, for rank m, and finds an orthonormal basis of any rotation of ℤ^m. For ideals of cyclotomic fields, it finds short vectors within polynomial factors. For module lattices of polylogarithmic rank, over polynomials modulo xⁿ + 1, with n a power of two, it approximates shortest and closest vectors within a factor linear in the dimension. There, it solves random instances of search Module-LWE with short secret and error, for suitable moduli of polynomial size, and finds the dense submodule that holds a short enough NTRU key.</p>
+<p>In the paper’s terms (Overview, p. 3; Theorem 9.1, p. 42): for module lattices of rank k ≤ log^O(1) n over ℤ[x]/(xⁿ + 1), n a power of two, the algorithms solve random instances of search Module-LWE of rank d with d samples and independent secret and error coefficients in [−σ, σ], modulo primes q with Cdσ²n ≤ q ≤ 2ⁿ, for all sufficiently large n; Theorem 9.1 bounds the steps by 2^(C(k² log n + k⁴)²) β^C. A bound is quasi-polynomial in m if it is at most 2^(log^O(1) m) (p. 4).</p>
+<p>The Lean file Cases.lean states eight results of the paper in a few lines each. The one on Module-LWE says, in our words: one quantum program and one constant c work for every rank, all large enough powers of two n, every noise bound, and every modulus from 11·rank·noise²·n up to 2ⁿ. For all but a tiny fraction of matrices, and every secret and error with bounded coefficients, it recovers the secret, with probability at least two thirds, within 2^(c·rank⁸·log² n) steps. For fixed rank, that is quasi-polynomial in n. Not stated there: how large n must be, and the value of c.</p>
+<p>Our paraphrase follows <code>ModuleLWETheorem</code> in <a href="https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P01/Cases.lean">Cases.lean</a>, compared by Comparator as <code>QL.Minimal.moduleLWE_exists</code>. The file’s companion statements for scheme-like families of ML-KEM and ML-DSA (Section 12.5 of the paper) require n ≥ 2^29 or 2^30; per <a href="https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md">departures.md</a>, these thresholds are ones “that the paper leaves unnamed”.</p>
+</section>
+
+<section aria-labelledby="new">
+<h2 id="new">Why it matters, why it is not a break, and what is not claimed</h2>
+<p>Why it matters: module lattices of small rank are the structure behind the new standards, and this claims a quantum attack on them far below exponential time, as n grows. Why it is not a break: see the paper itself. For ML-KEM-512, some of its sampling steps work in lattices of rank above 2^10400. Even for rotations of ℤ^m, at rank 1,024, one run of its decoder prepares about 2^840 copies of a quantum state. The Lean statements on scheme-like families start at n of 2^29 or 2^30, over half a billion; the standards use 256, and add security by raising the rank, while this algorithm’s advantage grows with n. Not claimed: any classical speedup; anything for LWE or SIS without module structure; the decision versions; other rings; larger error-to-modulus ratios; the Module-SIS side of ML-DSA; or Falcon’s keys.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How it works</h2>
+<p>How it works, at the level of the paper’s introduction. Part one: integral lattices. A rotation of ℤ^m is given only by its Gram matrix, the inner products of some basis, and the task is to find an orthonormal basis. In our example the Gram matrix is five, three, three, two, and the vectors of length one, up to sign, form the square basis. Each vector of length one gives a reflection of a very restricted kind. The paper builds a quantum class state, a superposition over bases of the lattice, which hides a group of such symmetries; it recovers the group from quasi-polynomially many copies, by linear algebra over the field with two elements, in the style of Simon’s algorithm and Kuperberg’s sieve. Then, by Kannan’s embedding, the offset to a lattice point within one half of a target becomes a vector of length one in a slightly larger lattice. That gives a decoder. Put into the quantum step of Regev’s reduction, it yields discrete Gaussian samples, hence shorter dual vectors, shrinking by √2 each round.</p>
+<p>Part two turns Module-LWE into a question about density. For random A, with high probability, the lattice of pairs y and Ay modulo q has no unusually dense submodule, and then the secret and error show up as the densest piece of a lattice one rank higher. The densest piece, then the densest piece of what remains, and so on, form the canonical filtration of Stuhler and Grayson. In the paper’s small example, with orthogonal vectors of lengths one quarter, one, one and two, plot each sublattice’s rank against minus the log of its determinant: the upper boundary bends at the first vector, then at the first three. Theorem A computes this filtration for module lattices, with the Gaussian sampler, and returns a certificate. Part three proves it, with forms on Weyl modules of rank above n^(52k²), for module rank k: that is where the galactic sizes come from. We did not follow Part three’s proofs, about 80 pages, and cannot vouch for them.</p>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">The Lean formalization, and what we compared</h2>
+<p>Then the Lean: 4,328 Lean files, about 895,000 lines, by our count. Algorithms are programs of a quantum word RAM, and time is its number of steps. Per the README, cited results are formalized too. For paper one, the comparator lists 185 statements, including the eight in Cases.lean, with only Lean’s three standard axioms. Whether the statements say what the papers say, the README adds, is for the reader to judge; AI readers have compared them. We compared the Cases statements and Theorems 1.1 and 9.1 with the paper, by reading: they match in shape, with some thresholds made explicit. We did not check the definitions underneath. Automatic checks skip this folder; in a manual run started at 23:12 UTC, the full build and all three comparator checks passed by 01:49 UTC, with Lean’s kernel and the independent checker nanoda. We read the logs; we did not build or run anything.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd>On GitHub: <a href="https://github.com/anthropics/formal-math/tree/main/lattices">anthropics/formal-math, folder lattices</a>, added by <a href="https://github.com/anthropics/formal-math/pull/66">pull request #66</a> (merged November 30, 2026, 22:47 UTC; commit 44431b0, authored 00:51 UTC that day; merge commit 487d559). Four papers with the byline “Anthropic, November 2026” and no individual authors; this episode covers <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf">paper 1</a> (283 pages). The README: “The results were discovered by an internal research Claude model.”</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>On arXiv or IACR ePrint</dt>
+    <dd>Not found (last searched about 22:45 PST, November 30, 2026). The repository README says the folder is “not submitted to Palomar for now.”</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean, by AI models</dt>
+    <dd>Public; “The formalization was written by AI models.” 4,328 files, 894,633 lines (our count), Lean v4.34.1; algorithms are programs of a quantum word RAM. Comparator for paper 1 lists 185 statements, among them the eight of <a href="https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P01/Cases.lean">Cases.lean</a>; permitted axioms propext, Classical.choice and Quot.sound; sorry only in Challenge/. Differences from the paper: <a href="https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md">docs/departures.md</a>. Anthropic’s CI skips this folder on pull requests and pushes (its pins file sets MANUAL_ONLY=1: “The check takes three to four hours”); in the <a href="https://github.com/anthropics/formal-math/actions/runs/46534464019">manual run</a> started at 23:12 UTC, Comparator on the machine configuration passed, on papers 2–4 passed, on paper 1 passed, and the full build (9,045 jobs) passed, by 01:48 UTC on December 1; the logs report that nanoda and Lean’s kernel accept each solution (logs read by us). As of December 1, 2026, 06:42 UTC it is still the latest run, with no newer commits to the folder. Not built or run by us.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Expert response</dt>
+    <dd>The <a href="https://cirg.org/statements/1/">initial assessment</a> of the Cryptography Incident Review Group (November 30, 2026; credited to the group, whose <a href="https://cirg.org/">site</a> lists 21 cryptographers serving in a personal capacity). Anthropic shared the results with several members on November 16. For ML-KEM and ML-DSA the attack needs “vastly more computation than the best previously known attacks”, and “the scale of the new attack is galactic”; even 2^1000 quantum operations would be far below its cost for ML-KEM-512 and ML-DSA-44; the significance is asymptotic, and it is “reasonable to expect that the attack will be improved in the near future”. Recommendations: “We recommend continuing the transition to post-quantum cryptography.”, the highest security level an application can support, hybrids, agility, more diverse NIST standards. An initial assessment, not a check of the proofs.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Anthropic’s announcement</dt>
+    <dd>A <a href="https://x.com/AnthropicAI/status/2127538548119339339">post on X</a> (November 30, 23:01 UTC): “The results do not have practical, real-world consequences for today’s security systems”; the results lower its long-term confidence in structured lattices, while the other three papers “raise our overall confidence in unstructured lattices”; found with unreleased Claude models and shared in draft with outside cryptographers and the US government. No post on anthropic.com found (about 22:45 PST, November 30, 2026).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Other reactions</dt>
+    <dd>Press coverage (WIRED, NPR, Reuters, the Guardian) and Hacker News threads on the assessment and the paper. Since the release: Cloudflare’s blog, <a href="https://blog.cloudflare.com/pq-is-still-safe/">“Post-quantum cryptography is still safe”</a> (December 1), calls the attack galactic and says it poses no current practical threat; <a href="https://a16zfrontier.substack.com/p/what-anthropics-quantum-algorithms">Justin Thaler</a> (a16z; a CIRG member) calls it “a major asymptotic advance” but says the best estimates of quantum security for ML-KEM and ML-DSA have not changed; Chris Peikert posted a <a href="https://x.com/ChrisPeikert/status/2127543051232907656">thread on X</a>; Scott Aaronson <a href="https://scottaaronson.blog/?p=10405">updated</a> his pre-release blog post, noting that the cost grows exponentially in a polynomial of the rank. No bug claim, NIST statement, IACR ePrint response or public Lean Zulip discussion found (about 22:45 PST, November 30, 2026).</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked November 30, 2026, about 22:45 PST (December 1, 06:45 UTC). Not built or run by us.</p>
+<p>This is a Specials episode. AN11 covers the other three papers, which, the assessment says, strengthen the foundations of unstructured lattices. AN09 and AN03 come from the same repository; episode 378 covered OpenAI’s claimed refutation of the Exponential Time Hypothesis, which, the assessment notes, underlies recent classical attacks on structured lattices, separate from this one. If it holds, module lattices have a quantum weakness that grows with the ring degree, far beyond what was known, at a galactic scale that leaves ML-KEM and ML-DSA, as standardized, untouched. Once more: Anthropic makes Claude, which helps make this series. See <a href="../an11-lattice-reductions-foundations/">AN11</a>, <a href="../an09-3sum-apsp-subquadratic/">AN09</a>, <a href="../an03-eth-false-3sat/">AN03</a> and <a href="../378-exponential-time-hypothesis-false/">378</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: the lattice with basis (5, 3), (7, 5) (determinant 4); by brute force its shortest nonzero vector is (−1, 1) = −3·(5, 3) + 2·(7, 5), of length √2, while the basis vectors have lengths 5.831 and 8.602.</li>
+  <li>Ours: a toy LWE instance modulo 23 with secret (3, 18), six rows and errors in {−1, 0, 1}; of all 529 possible secrets, exactly 1 fits.</li>
+  <li>Ours: in ℤ[x]/(x⁴ + 1), x³·(1 + x) = x³ + x⁴ = −1 + x³.</li>
+  <li>The standards (FIPS 203 and 204, August 2024): n = 256; ML-KEM-512/768/1024 have rank 2, 3, 4 and q = 3329 = 13·256 + 1; ML-DSA-44/65/87 have matrices 4×4, 6×5, 8×7 and q = 8380417 = 32736·256 + 1.</li>
+  <li>The paper’s own sizes: for ML-KEM-512 some sampling instances have rank over ℤ greater than 256^(52·5²) = 2^10400 (pp. 49, 78; Remark 23.9); for rotations of ℤ^1024 one run of the decoder’s circuit prepares about 2^840 copies of the class state, and the copies fall below the heuristic classical 2^(0.146 m) only for m above about 8,800 (p. 40).</li>
+  <li>Lean thresholds: the scheme-like families start at n ≥ 2^29 = 536,870,912 (ML-KEM keys) or 2^30 = 1,073,741,824 (ML-KEM messages, ML-DSA keys): 2^21 = 2,097,152 times the standards’ 256.</li>
+  <li>Ours, schematic: log₂ of n³, 2^((log₂ n)²) and 2ⁿ, constants set to 1.</li>
+  <li>The paper’s Example 10.2 (p. 53): orthogonal vectors of lengths 1/4, 1, 1, 2; the upper boundary of the points (rank, −ln det) bends at ⟨e₁⟩ and ⟨e₁, e₂, e₃⟩, the canonical filtration, with quotients of normalized determinant 1/4, 1 and 2.</li>
+  <li>Ours, text only: 4,328 Lean files, 894,633 lines in lattices/; sorry only in the three Challenge files; no axiom declarations or native_decide.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>Anthropic, <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf">Galactic quasi-polynomial quantum algorithms for integral and module lattices</a>, November 2026, 283 pages (paper 1 of four in the folder).</li>
+  <li>The Lean 4 formalization: <a href="https://github.com/anthropics/formal-math/tree/main/lattices">github.com/anthropics/formal-math/tree/main/lattices</a> (Apache License 2.0; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md">README</a>; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P01/Cases.lean">Cases.lean</a>; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md">departures.md</a>; <a href="https://github.com/anthropics/formal-math/pull/66">pull request #66</a>; <a href="https://github.com/anthropics/formal-math/actions/runs/46534464019">manual CI run</a>).</li>
+  <li>Cryptography Incident Review Group, <a href="https://cirg.org/statements/1/">Initial Assessment of Anthropic’s Findings on Lattice Cryptography</a>, November 30, 2026.</li>
+  <li>Anthropic’s <a href="https://x.com/AnthropicAI/status/2127538548119339339">post on X</a>, November 30, 2026.</li>
+  <li>Reactions: Cloudflare, <a href="https://blog.cloudflare.com/pq-is-still-safe/">Post-quantum cryptography is still safe</a>, December 1, 2026; J. Thaler, <a href="https://a16zfrontier.substack.com/p/what-anthropics-quantum-algorithms">What Anthropic’s quantum algorithms mean for lattice-based proof systems and Jolt</a>, December 1, 2026.</li>
+  <li>Background: <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203 (ML-KEM)</a> and <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204 (ML-DSA)</a>, August 2024; Y. Chen, <a href="https://eprint.iacr.org/2024/555">ePrint 2024/555</a> (with its April 18, 2024 update); as cited by the paper (p. 51): J.-F. Biasse and F. Song (SODA 2016); R. Cramer, L. Ducas, C. Peikert and O. Regev (Eurocrypt 2016); R. Cramer, L. Ducas and B. Wesolowski (Eurocrypt 2017).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Anthropic beyond using its product Claude, or with the Cryptography Incident Review Group or its members.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AN10. Before we start: Anthropic makes Claude, which helps make this series. This claim is Anthropic’s, its results are credited to an internal Claude model, and its Lean proof was written by AI models, so we hold it to the same standards as any lab’s, using only public sources. We are not affiliated with Anthropic, beyond using Claude, or with the cryptographers who reviewed it. On November 30, 2026, Anthropic added four papers on lattices, and their Lean formalization, to its formal-math repository on GitHub. Each byline reads simply: Anthropic. This episode is about the first paper, 283 pages of quantum algorithms. Its title begins with the word galactic, and its abstract says they are not practical for ML-KEM and ML-DSA, the new lattice-based standards for public-key cryptography. AN11 covers the other three papers. So what is claimed, why does it matter, and why is it not a break? A lattice is a grid of points: all whole-number combinations of a few basis vectors. Here is one, with a long, skewed basis. Our brute-force search finds its shortest vector: minus three times the first plus two times the second, of length √2. In hundreds of dimensions, the best known algorithms take time exponential in the dimension, and lattice cryptography bets on that. Learning with errors, LWE, makes it a puzzle: you see random rows a, and for each, a·s plus a small error, modulo q, for a secret s. Without the errors, linear algebra finds s at once; with them, it is believed hard. In our toy, q is 23 and six rows carry errors of at most one; of all 529 secrets, exactly one fits. In Module-LWE, every entry is a polynomial with n coefficients, multiplied modulo xⁿ + 1, so xⁿ wraps around to minus one. The rank counts the polynomials in the secret. ML-KEM and ML-DSA, standardized by NIST in August 2024, fix n at 256, with ranks from two to seven. What was known? For ideal lattices, the rank-one case, the paper cites quantum algorithms that find generators of principal ideals in polynomial time, and, for some cyclotomic fields under number-theoretic hypotheses, short vectors within factors e^√n, up to log factors in the exponent. Rank two and higher, it says, are widely believed to be harder. Quantum claims here have a history: in April 2024, Yilei Chen posted a polynomial-time quantum algorithm for LWE with certain parameters; eight days later, a bug was found in it, and Chen wrote that the claim does not hold. Quasi-polynomial means a running time like 2^(log² n): faster-growing than any polynomial, such as n³, but growing far more slowly than an exponential, such as 2ⁿ.</p>
+<h3><span class="t num">3:04</span>The claim</h3>
+<p>The claim. All the algorithms are quantum, with running times quasi-polynomial in the dimension and polynomial in the input length. For integral lattices, where inner products are whole numbers, it samples discrete Gaussians on the dual lattice at widths down to order √m, for rank m, and finds an orthonormal basis of any rotation of ℤ^m. For ideals of cyclotomic fields, it finds short vectors within polynomial factors. For module lattices of polylogarithmic rank, over polynomials modulo xⁿ + 1, with n a power of two, it approximates shortest and closest vectors within a factor linear in the dimension. There, it solves random instances of search Module-LWE with short secret and error, for suitable moduli of polynomial size, and finds the dense submodule that holds a short enough NTRU key. The Lean file Cases.lean states eight results of the paper in a few lines each. The one on Module-LWE says, in our words: one quantum program and one constant c work for every rank, all large enough powers of two n, every noise bound, and every modulus from 11·rank·noise²·n up to 2ⁿ. For all but a tiny fraction of matrices, and every secret and error with bounded coefficients, it recovers the secret, with probability at least two thirds, within 2^(c·rank⁸·log² n) steps. For fixed rank, that is quasi-polynomial in n. Not stated there: how large n must be, and the value of c. Why it matters: module lattices of small rank are the structure behind the new standards, and this claims a quantum attack on them far below exponential time, as n grows. Why it is not a break: see the paper itself. For ML-KEM-512, some of its sampling steps work in lattices of rank above 2^10400. Even for rotations of ℤ^m, at rank 1,024, one run of its decoder prepares about 2^840 copies of a quantum state. The Lean statements on scheme-like families start at n of 2^29 or 2^30, over half a billion; the standards use 256, and add security by raising the rank, while this algorithm’s advantage grows with n. Not claimed: any classical speedup; anything for LWE or SIS without module structure; the decision versions; other rings; larger error-to-modulus ratios; the Module-SIS side of ML-DSA; or Falcon’s keys.</p>
+<h3><span class="t num">5:44</span>How it works</h3>
+<p>How it works, at the level of the paper’s introduction. Part one: integral lattices. A rotation of ℤ^m is given only by its Gram matrix, the inner products of some basis, and the task is to find an orthonormal basis. In our example the Gram matrix is five, three, three, two, and the vectors of length one, up to sign, form the square basis. Each vector of length one gives a reflection of a very restricted kind. The paper builds a quantum class state, a superposition over bases of the lattice, which hides a group of such symmetries; it recovers the group from quasi-polynomially many copies, by linear algebra over the field with two elements, in the style of Simon’s algorithm and Kuperberg’s sieve. Then, by Kannan’s embedding, the offset to a lattice point within one half of a target becomes a vector of length one in a slightly larger lattice. That gives a decoder. Put into the quantum step of Regev’s reduction, it yields discrete Gaussian samples, hence shorter dual vectors, shrinking by √2 each round. Part two turns Module-LWE into a question about density. For random A, with high probability, the lattice of pairs y and Ay modulo q has no unusually dense submodule, and then the secret and error show up as the densest piece of a lattice one rank higher. The densest piece, then the densest piece of what remains, and so on, form the canonical filtration of Stuhler and Grayson. In the paper’s small example, with orthogonal vectors of lengths one quarter, one, one and two, plot each sublattice’s rank against minus the log of its determinant: the upper boundary bends at the first vector, then at the first three. Theorem A computes this filtration for module lattices, with the Gaussian sampler, and returns a certificate. Part three proves it, with forms on Weyl modules of rank above n^(52k²), for module rank k: that is where the galactic sizes come from. We did not follow Part three’s proofs, about 80 pages, and cannot vouch for them. Then the Lean: 4,328 Lean files, about 895,000 lines, by our count. Algorithms are programs of a quantum word RAM, and time is its number of steps. Per the README, cited results are formalized too. For paper one, the comparator lists 185 statements, including the eight in Cases.lean, with only Lean’s three standard axioms. Whether the statements say what the papers say, the README adds, is for the reader to judge; AI readers have compared them. We compared the Cases statements and Theorems 1.1 and 9.1 with the paper, by reading: they match in shape, with some thresholds made explicit. We did not check the definitions underneath. Automatic checks skip this folder; in a manual run started at 23:12 UTC, the full build and all three comparator checks passed by 01:49 UTC, with Lean’s kernel and the independent checker nanoda. We read the logs; we did not build or run anything.</p>
+<h3><span class="t num">8:56</span>Where it stands</h3>
+<p>Where it stands, on the evening of November 30. The papers are PDFs in Anthropic’s repository, with no individual authors, on neither arXiv nor the IACR ePrint archive, and not peer reviewed. The same day, the Cryptography Incident Review Group, whose site lists 21 cryptographers serving in a personal capacity, posted an initial assessment. Anthropic had shared the results with several of them on November 16. For ML-KEM and ML-DSA, they write, the attack needs vastly more computation than the best previously known attacks; even 2^1000 quantum operations would be far below its cost for the smallest parameter sets. Its significance, they say, is asymptotic, and improvements are to be expected. They recommend continuing the move to post-quantum cryptography, at the highest security level each application allows. It is an initial assessment, not a check of the proofs. Anthropic’s own post on X says the results have no practical consequences for today’s security systems, but lower its long-term confidence in structured lattices. We found no statement from NIST. This is a Specials episode. AN11 covers the other three papers, which, the assessment says, strengthen the foundations of unstructured lattices. AN09 and AN03 come from the same repository; episode 378 covered OpenAI’s claimed refutation of the Exponential Time Hypothesis, which, the assessment notes, underlies recent classical attacks on structured lattices, separate from this one. If it holds, module lattices have a quantum weakness that grows with the ring degree, far beyond what was known, at a galactic scale that leaves ML-KEM and ML-DSA, as standardized, untouched. Once more: Anthropic makes Claude, which helps make this series.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AN10%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

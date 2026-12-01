@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why lattice crypto is trusted, strengthened? Three Claude-found reductions, in Lean | AI Proved What?</title>
+<meta name="description" content="Anthropic’s papers 2–4 on lattices claim new worst-case to average-case reductions: search SVP and CVP to SIS, quantumly to LWE; a converse of the dual attack; classical encryption from GapSVP within nearly n. Credited to a Claude model, Lean by AI models, not peer reviewed. Not built or run by us. Anthropic makes Claude, which helps make this series.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/an11-lattice-reductions-foundations/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Why lattice crypto is trusted, strengthened?">
+<meta property="og:description" content="Anthropic’s papers 2–4 on lattices claim new worst-case to average-case reductions: search SVP and CVP to SIS, quantumly to LWE; a converse of the dual attack; classical encryption from GapSVP within nearly n. Credited to a Claude model, Lean by AI models, not peer reviewed. Not built or run by us. Anthropic makes Claude, which helps make this series.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/an11-lattice-reductions-foundations/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/an11-lattice-reductions-foundations/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AN11: why lattice crypto is trusted, strengthened? Our example: a two-dimensional lattice of dots with its shortest vector, (1, 3), and a blur of noise around a few points.">
+<meta name="twitter:image:alt" content="AN11: why lattice crypto is trusted, strengthened? Our example: a two-dimensional lattice of dots with its shortest vector, (1, 3), and a blur of noise around a few points.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AN11 (Specials; three papers by Anthropic, results credited to a Claude model, Lean by AI models; paper 1 is <a href="../an10-module-lattices-quantum-galactic/">AN10</a>), November 2026</p>
+<h1>Why lattice crypto is trusted, strengthened?</h1>
+<p class="subtitle">Anthropic’s papers 2, 3 and 4 on lattices claim new worst-case to average-case reductions: search SVP and CVP behind SIS, and quantumly behind LWE; a converse of the dual attack; and classical encryption from GapSVP within nearly n instead of n². Credited to an internal Claude model, formalized in Lean by AI models, and not yet peer reviewed.</p>
+
+<div class="player" data-youtube="i3xEhq7JXUQ" data-title="AN11: why lattice crypto is trusted, strengthened?">
+  <a href="https://youtu.be/i3xEhq7JXUQ">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AN11: why lattice crypto is trusted, strengthened? Our example: a two-dimensional lattice of dots with its shortest vector, (1, 3), and a blur of noise around a few points.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">9:55. English captions available. The video loads from YouTube when you press play.</p>
+
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. These results are Anthropic’s, credited to an internal Claude model, and the Lean was written by AI models: we hold them to the same standards as any lab’s, using only public sources. AI Proved What? is independent, not affiliated with Anthropic beyond using its product Claude, and not affiliated with the Cryptography Incident Review Group or its members.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/i3xEhq7JXUQ?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/i3xEhq7JXUQ?t=173" data-t="173"><span class="t">2:53</span><span>The claims</span></a></li>
+  <li><a href="https://youtu.be/i3xEhq7JXUQ?t=359" data-t="359"><span class="t">5:59</span><span>What it means</span></a></li>
+  <li><a href="https://youtu.be/i3xEhq7JXUQ?t=475" data-t="475"><span class="t">7:55</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>This is AN11. Before we start: Anthropic makes Claude, which helps make this series. These results are credited to an internal Claude model, and the Lean proofs are Anthropic’s, so we hold them to the same standards as any lab’s, using only public sources. On November 30, 2026, Anthropic published four papers on lattices, with a Lean formalization. The README says the results were discovered by an internal research Claude model, and the formalization was written by AI models. Episode AN10 covers paper one, the quantum algorithm. This episode covers papers two, three and four. They prove reductions: if you could break certain lattice problems on average, you could solve hard lattice problems in the worst case. Theorems like these are a key reason lattice cryptography is believed to be secure.</p>
+<p>A lattice is a grid of points: all whole-number combinations of a few basis vectors, here (4, 1) and (1, 3). (9, 5) and (13, 6) give the same points, but they are long and nearly parallel. The shortest vector problem, SVP, asks for the shortest nonzero point; by our search, (1, 3). The closest vector problem, CVP, asks for the point nearest a target. Allow slack, an approximation factor γ: within γ means at most γ times the best length. Within two, ten points qualify here. SIVP asks for n independent short vectors. GapSVP asks yes or no: is the shortest vector at most d, or longer than γ times d? In cryptography, the dimension n is in the hundreds and γ is a polynomial in n; for general lattices, the best known algorithms still take exponential time.</p>
+<p>Cryptography needs problems that are hard on random instances. SIS: given a random matrix modulo q, find a short nonzero combination of its columns that sums to zero. In our toy, forty of 6,560 sign patterns work. LWE, learning with errors: random rows a, each published with a times a secret s, plus a small error. Find s, or just tell such samples from uniform. In our toy, only the true secret fits all five. Why trust random instances? In 1996, Ajtai proved that solving SIS on average solves worst-case lattice problems within polynomial factors. In 2005, Regev did this for LWE, by a quantum reduction; in 2009, Peikert, classically. So encryption rested on GapSVP within about n^1.5 quantumly, and n² classically. But these reductions deliver SIVP or GapSVP, not search SVP. With one very short vector, (8, 3) and (8, −3) solve SIVP, yet nothing they span is shorter than six; the shortest has length one.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claims, in plain words</h2>
+<p>The claims. Paper two, 114 pages. Theorem A: search SVP, and CVP one rank down, within about β√n, reduce classically to SIS with a polynomial norm bound β. Theorem C: search SVP within about n/α reduces quantumly to LWE with noise rate α, under the conditions of Regev’s theorem. The paper says this answers a question of Lyubashevsky and Micciancio, whether cryptography can rest on worst-case search SVP or CVP: for primitives based on SIS, and, quantumly, for encryption. Before, this was known only for special lattices. Its running times are polynomials, mostly of large degree, which, it says, give no meaningful bounds for concrete parameters.</p>
+<p>Paper three, 95 pages, builds on paper two. It starts from the dual attack: blur a lattice with Gaussian noise of width τ; a short dual vector tells the blur from uniform. In our one-dimensional example, the advantage is one half times e^(−πτ²): 38% at width 0.3, 2% at width one. The converse: from any efficient circuit that tells the blur from uniform, a quantum algorithm finds a dual vector of length about √n/τ. With paper two, the security of Regev’s encryption scheme against quantum attackers then rests on the worst-case quantum hardness of search CVP within about n^1.5. Also: SIVP within about n^(5/4)/√α reduces quantumly to LWE, and at small noise rates the two are quantumly equivalent, at the factor where the basic dual attack is estimated to succeed. And a barrier: certain black-box reductions between SVP and SIVP cannot lower the power of γ they lose, unless quantum algorithms solve SVP within polynomial factors in time n^O(log n).</p>
+<p>Paper four, 49 pages, is classical. Peikert’s reduction loses about n/α, and encryption needs α near 1/n: hence n². Paper four reduces GapSVP in rank n to decision LWE in dimension kn, with an exponential modulus, and factor about kn × α^(−1/k): the noise rate enters only through its k-th root. One sample is built from k blocks, each a narrower Gaussian than the last. Corollary 1.4: Regev’s scheme with modulus 2^n, in dimension kn, is secure against classical polynomial-time attackers, unless GapSVP is solvable within n^(1+1/k), times logs, or, with slowly growing k, n times a power of log n. For k of three or more, that is below the quantum n^1.5. The paper calls this part of an open problem stated by Bennett. The cost: public keys of about k²n⁴ bits.</p>
+<p>The three papers, as printed: <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/02-search-svp-to-sis-and-lwe.pdf">Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP</a> (114 pages; Theorems A, B, C and Corollary 18.2, Table 2, p. 7); <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/03-converse-of-the-dual-attack.pdf">A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates</a> (95 pages; Theorems A, B, C, Table 2, p. 6; Theorem 20.1; Corollary 12.1 and Remark 12.3); <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/04-pke-from-gapsvp-classical.pdf">Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus</a> (49 pages; Theorems 1.2, 1.3, Corollary 1.4, Table 1.1). Paper 3 also states what it does not obtain (p. 7): “We do not obtain classical reductions from approximate search SVP to LWE”; Module-LWE analogues and solvers with quantum advice are not treated. Paper 4 notes that a factor Õ(n) for encryption was already achieved under hardness against algorithms of time 2^(εn) (p. 3).</p>
+</section>
+
+<section aria-labelledby="means">
+<h2 id="means">What it means</h2>
+<p>How far do the factors move? Here are the exponents of n alone. Classical before: two. Quantum: one point five. Paper four with k equal to three: four thirds; growing k: one plus a vanishing term. At n equal to 512, n² is about 262,000; n^(4/3), 4,096. But logs matter. Keeping only the logs paper four writes out, with constants set to one, its k equals three bound stays above a bare n^1.5 until n is about 2^52, a 16-digit number; the quantum bound hides logs too. These are asymptotic statements. The shared method, per the papers: draw Gaussian samples, ask the oracle, and watch how its success changes as the width shrinks or noise is added.</p>
+<p>What does this mean for security? On November 30, the Cryptography Incident Review Group, whose 21 members serve in a personal capacity, published an initial assessment, mostly about paper one. It says Anthropic’s other findings strengthen the theoretical foundation for cryptography based on unstructured lattices; with no new attacks on them, it calls this meaningful evidence for their post-quantum security. That is a first reading, not a check of the proofs. If the papers are right, breaking these systems on average would solve a worst-case lattice problem within the stated factor, on every lattice; that problem can now be search SVP or CVP, and classically the factor for encryption is smaller. But nothing is proved hard: security still rests on the unproved assumption that the worst-case problems are hard. The factors are asymptotic, so they say nothing about concrete key sizes. And they concern unstructured lattices, apart from one Module-SIS result; ML-KEM and ML-DSA use module lattices, the target of paper one.</p>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">The Lean formalization, and what we compared</h2>
+<p>We read, as text, the main statements in <a href="https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P02.lean">PaperDefs/P02.lean</a> (Theorem_A, Abstract_SIS, Theorem_C, Abstract_LWE), <a href="https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P03.lean">P03.lean</a> (Theorem_A, Abstract_converse, Abstract_Regev, Theorem_B, Theorem_20_1, Abstract_exponents) and <a href="https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P04.lean">P04.lean</a> (Theorem_1_2, Theorem_1_3, Corollary_1_4a and b, Corollary_8_3) against the papers’ tables and abstracts. As far as we read, the hypotheses and factors match, with explicit constants and logarithms in place of Õ (for example, Corollary 1.4(a) as C·n^(1+1/k)(ln n)^(1+2/k), and Regev’s scheme from CVP in rank n − 1 within C·n^(3/2)(ln n)^4). The definitions underneath (the machine, lattices, Gaussian distributions, SIVP and the rest) we did not check; the README says that whether the statements say what the papers say “is for the reader to judge; AI readers have compared them with the text.” We did not read the proofs.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd>Four PDFs and a Lean 4 formalization in <a href="https://github.com/anthropics/formal-math/tree/main/lattices">anthropics/formal-math, folder lattices</a>, added by <a href="https://github.com/anthropics/formal-math/pull/66">pull request #66</a> (merged November 30, 2026, 22:47 UTC; commit 44431b0, authored 00:51 UTC that day; merge commit 487d559). Each paper’s byline is “Anthropic, November 2026”. The <a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md">README</a>: “The results were discovered by an internal research Claude model.” “The formalization was written by AI models.”</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>On arXiv or IACR ePrint</dt>
+    <dd>Not found (last searched about 22:45 PST, November 30, 2026). The repository README says the folder is “not submitted to Palomar for now.”</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean, by AI models (Anthropic)</dt>
+    <dd>One formalization for all four papers: 4,328 Lean files, 894,633 lines (our text count), Lean v4.34.1. The README counts main and further statements: paper 2, 24 and 35; paper 3, 19 and 35; paper 4, 8 and 16 (paper 1: 81 and 104). Algorithms are programs of a quantum word RAM defined in the repository, and time counts its steps; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md">docs/departures.md</a> lists where the statements differ from the printed text (for example, explicit factors in place of Õ). Only the Challenge files contain sorry; the README names the axioms propext, Classical.choice and Quot.sound. The pull-request and merge CI runs skip this folder (it is checked only in manual runs). In the manual <a href="https://github.com/anthropics/formal-math/actions/runs/46534464019">run 46534464019</a> (started 23:12 UTC), Comparator for papers 2–4 passed at 00:54 UTC on December 1: 137 statements matched their challenge forms, with “nanoda kernel accepts the solution” and “Lean default kernel accepts the solution”; the machine configuration also passed; the paper-1 comparator passed at 01:44 UTC and the full build at 01:48 UTC. We read the logs; we did not build or run anything. As of December 1, 06:42 UTC it is still the latest run, with no newer commits to the folder.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Expert response: CIRG</dt>
+    <dd>The <a href="https://cirg.org/statements/1/">initial assessment</a> of the Cryptography Incident Review Group (November 30, 2026; credited to the group, whose <a href="https://cirg.org/">site</a> lists 21 cryptographers serving in a personal capacity), mostly about paper 1. Anthropic shared the results with several members on November 16. On the rest, other findings in its report “strengthen the theoretical foundation for cryptography based on unstructured lattices”, which it views as “meaningful evidence in support of the post-quantum security” of mainstream unstructured-lattice systems. It is an initial assessment, not a check of the proofs.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Anthropic’s announcement</dt>
+    <dd>A <a href="https://x.com/AnthropicAI/status/2127538548119339339">post on X</a> (November 30, 23:01 UTC): “The results do not have practical, real-world consequences for today’s security systems”; the results lower its long-term confidence in structured lattices, while the other three papers “raise our overall confidence in unstructured lattices”; found with unreleased Claude models and shared in draft with outside cryptographers and the US government. No post on anthropic.com found (about 22:45 PST, November 30, 2026).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Detailed commentary on papers 2–4</dt>
+    <dd>None found; brief mentions only. Cloudflare’s blog, <a href="https://blog.cloudflare.com/pq-is-still-safe/">“Post-quantum cryptography is still safe”</a> (December 1), lists “better foundations for the LWE and SIS problems”; <a href="https://a16zfrontier.substack.com/p/what-anthropics-quantum-algorithms">Justin Thaler</a> (a16z; a CIRG member) writes that the papers give stronger hardness reductions for SIS and LWE. News coverage and Hacker News discussion focus on paper 1. No bug claim, NIST statement, IACR ePrint response or public Lean Zulip discussion found (about 22:45 PST, November 30, 2026).</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked November 30, 2026, about 22:45 PST (December 1, 06:45 UTC). Not built or run by us.</p>
+<p>This is a Specials episode. AN10 covers paper one; AN09 and AN03 covered earlier results from the same repository. If it holds, the worst-case foundations of lattice cryptography reach further: search SVP and CVP stand behind SIS, and quantumly behind LWE, and classical encryption rests on GapSVP within nearly n, instead of n², at a large cost in key size. Found by a Claude model, checked in Lean by Anthropic, and still awaiting expert review. Once more: Anthropic makes Claude, which helps make this series. See <a href="../an10-module-lattices-quantum-galactic/">AN10</a>, <a href="../an09-3sum-apsp-subquadratic/">AN09</a> and <a href="../an03-eth-false-3sat/">AN03</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: the lattice with basis (4, 1), (1, 3) (determinant 11) is also generated by (9, 5), (13, 6); its shortest nonzero vector is (1, 3), length √10, by brute force; 10 nonzero points lie within twice that length.</li>
+  <li>Ours, after paper 2 (p. 3): in the lattice of points (8a, b), the vectors (8, 3) and (8, −3) solve SIVP within 1.2 (the second minimum is 8), but the shortest vector they span is (0, 6), while the shortest vector of the lattice has length 1.</li>
+  <li>Ours: a 2 × 8 SIS matrix modulo 13; 40 of the 6,560 nonzero vectors in {−1, 0, 1}^8 give Ax ≡ 0, for example x = (0, -1, -1, 1, 0, 0, 0, 0).</li>
+  <li>Ours: LWE with secret (23, 61) modulo 97, five samples, errors −1, −2, −1, −2, 0; of all 9,409 secrets only the true one fits every sample within ±2; for uniform b, none does.</li>
+  <li>Ours: Gaussian noise of width τ modulo the integers; the dual vector d = 1 gives the advantage ½e^(−πτ²) (the formula of paper 3, p. 3): 38% at τ = 0.3, 16% at 0.6, 2% at 1.0.</li>
+  <li>Ours, exponents only (constants and logs dropped): n² (Peikert, classical), n^1.5 (Regev, quantum), n^(4/3) and n^1.25 (paper 4, k = 3, 4); at n = 512: 262,144, 11,585, 4,096, 2,435. Keeping the logs that Corollary 1.4(a) writes out, with C = 1 and k = 3, n^(4/3)(ln n)^(5/3) stays above a bare n^1.5 until n ≈ 2^51.6, a 16-digit number (at n = 512 it is 86,591).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>Anthropic, papers 2–4 (November 2026): <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/02-search-svp-to-sis-and-lwe.pdf">paper 2</a>, <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/03-converse-of-the-dual-attack.pdf">paper 3</a>, <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/04-pke-from-gapsvp-classical.pdf">paper 4</a>; paper 1, <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf">Galactic quasi-polynomial quantum algorithms for integral and module lattices</a> (see <a href="../an10-module-lattices-quantum-galactic/">AN10</a>).</li>
+  <li>The Lean 4 formalization: <a href="https://github.com/anthropics/formal-math/tree/main/lattices">github.com/anthropics/formal-math/tree/main/lattices</a> (Apache License 2.0; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md">README</a>; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md">departures</a>; <a href="https://github.com/anthropics/formal-math/pull/66">pull request #66</a>; <a href="https://github.com/anthropics/formal-math/actions/runs/46534464019">CI run 46534464019</a>).</li>
+  <li>Cryptography Incident Review Group, <a href="https://cirg.org/statements/1/">Initial Assessment of Anthropic’s Findings on Lattice Cryptography</a>, November 30, 2026.</li>
+  <li>Anthropic’s <a href="https://x.com/AnthropicAI/status/2127538548119339339">post on X</a>, November 30, 2026.</li>
+  <li>Reactions: Cloudflare, <a href="https://blog.cloudflare.com/pq-is-still-safe/">Post-quantum cryptography is still safe</a>, December 1, 2026; J. Thaler, <a href="https://a16zfrontier.substack.com/p/what-anthropics-quantum-algorithms">What Anthropic’s quantum algorithms mean for lattice-based proof systems and Jolt</a>, December 1, 2026.</li>
+  <li>Background the papers cite: M. Ajtai, Generating hard instances of lattice problems (STOC 1996); O. Regev, On lattices, learning with errors, random linear codes, and cryptography (J. ACM 2009; STOC 2005); C. Peikert, Public-key cryptosystems from the worst-case shortest vector problem (STOC 2009); V. Lyubashevsky and D. Micciancio (CRYPTO 2009); D. Micciancio and O. Regev (SIAM J. Comput. 2007); H. Bennett, The complexity of the shortest vector problem (SIGACT News 2023).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Anthropic beyond using its product Claude, or with the Cryptography Incident Review Group or its members.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AN11. Before we start: Anthropic makes Claude, which helps make this series. These results are credited to an internal Claude model, and the Lean proofs are Anthropic’s, so we hold them to the same standards as any lab’s, using only public sources. On November 30, 2026, Anthropic published four papers on lattices, with a Lean formalization. The README says the results were discovered by an internal research Claude model, and the formalization was written by AI models. Episode AN10 covers paper one, the quantum algorithm. This episode covers papers two, three and four. They prove reductions: if you could break certain lattice problems on average, you could solve hard lattice problems in the worst case. Theorems like these are a key reason lattice cryptography is believed to be secure. A lattice is a grid of points: all whole-number combinations of a few basis vectors, here (4, 1) and (1, 3). (9, 5) and (13, 6) give the same points, but they are long and nearly parallel. The shortest vector problem, SVP, asks for the shortest nonzero point; by our search, (1, 3). The closest vector problem, CVP, asks for the point nearest a target. Allow slack, an approximation factor γ: within γ means at most γ times the best length. Within two, ten points qualify here. SIVP asks for n independent short vectors. GapSVP asks yes or no: is the shortest vector at most d, or longer than γ times d? In cryptography, the dimension n is in the hundreds and γ is a polynomial in n; for general lattices, the best known algorithms still take exponential time. Cryptography needs problems that are hard on random instances. SIS: given a random matrix modulo q, find a short nonzero combination of its columns that sums to zero. In our toy, forty of 6,560 sign patterns work. LWE, learning with errors: random rows a, each published with a times a secret s, plus a small error. Find s, or just tell such samples from uniform. In our toy, only the true secret fits all five. Why trust random instances? In 1996, Ajtai proved that solving SIS on average solves worst-case lattice problems within polynomial factors. In 2005, Regev did this for LWE, by a quantum reduction; in 2009, Peikert, classically. So encryption rested on GapSVP within about n^1.5 quantumly, and n² classically. But these reductions deliver SIVP or GapSVP, not search SVP. With one very short vector, (8, 3) and (8, −3) solve SIVP, yet nothing they span is shorter than six; the shortest has length one.</p>
+<h3><span class="t num">2:53</span>The claims</h3>
+<p>The claims. Paper two, 114 pages. Theorem A: search SVP, and CVP one rank down, within about β√n, reduce classically to SIS with a polynomial norm bound β. Theorem C: search SVP within about n/α reduces quantumly to LWE with noise rate α, under the conditions of Regev’s theorem. The paper says this answers a question of Lyubashevsky and Micciancio, whether cryptography can rest on worst-case search SVP or CVP: for primitives based on SIS, and, quantumly, for encryption. Before, this was known only for special lattices. Its running times are polynomials, mostly of large degree, which, it says, give no meaningful bounds for concrete parameters. Paper three, 95 pages, builds on paper two. It starts from the dual attack: blur a lattice with Gaussian noise of width τ; a short dual vector tells the blur from uniform. In our one-dimensional example, the advantage is one half times e^(−πτ²): 38% at width 0.3, 2% at width one. The converse: from any efficient circuit that tells the blur from uniform, a quantum algorithm finds a dual vector of length about √n/τ. With paper two, the security of Regev’s encryption scheme against quantum attackers then rests on the worst-case quantum hardness of search CVP within about n^1.5. Also: SIVP within about n^(5/4)/√α reduces quantumly to LWE, and at small noise rates the two are quantumly equivalent, at the factor where the basic dual attack is estimated to succeed. And a barrier: certain black-box reductions between SVP and SIVP cannot lower the power of γ they lose, unless quantum algorithms solve SVP within polynomial factors in time n^O(log n). Paper four, 49 pages, is classical. Peikert’s reduction loses about n/α, and encryption needs α near 1/n: hence n². Paper four reduces GapSVP in rank n to decision LWE in dimension kn, with an exponential modulus, and factor about kn × α^(−1/k): the noise rate enters only through its k-th root. One sample is built from k blocks, each a narrower Gaussian than the last. Corollary 1.4: Regev’s scheme with modulus 2^n, in dimension kn, is secure against classical polynomial-time attackers, unless GapSVP is solvable within n^(1+1/k), times logs, or, with slowly growing k, n times a power of log n. For k of three or more, that is below the quantum n^1.5. The paper calls this part of an open problem stated by Bennett. The cost: public keys of about k²n⁴ bits.</p>
+<h3><span class="t num">5:59</span>What it means</h3>
+<p>How far do the factors move? Here are the exponents of n alone. Classical before: two. Quantum: one point five. Paper four with k equal to three: four thirds; growing k: one plus a vanishing term. At n equal to 512, n² is about 262,000; n^(4/3), 4,096. But logs matter. Keeping only the logs paper four writes out, with constants set to one, its k equals three bound stays above a bare n^1.5 until n is about 2^52, a 16-digit number; the quantum bound hides logs too. These are asymptotic statements. The shared method, per the papers: draw Gaussian samples, ask the oracle, and watch how its success changes as the width shrinks or noise is added. What does this mean for security? On November 30, the Cryptography Incident Review Group, whose 21 members serve in a personal capacity, published an initial assessment, mostly about paper one. It says Anthropic’s other findings strengthen the theoretical foundation for cryptography based on unstructured lattices; with no new attacks on them, it calls this meaningful evidence for their post-quantum security. That is a first reading, not a check of the proofs. If the papers are right, breaking these systems on average would solve a worst-case lattice problem within the stated factor, on every lattice; that problem can now be search SVP or CVP, and classically the factor for encryption is smaller. But nothing is proved hard: security still rests on the unproved assumption that the worst-case problems are hard. The factors are asymptotic, so they say nothing about concrete key sizes. And they concern unstructured lattices, apart from one Module-SIS result; ML-KEM and ML-DSA use module lattices, the target of paper one.</p>
+<h3><span class="t num">7:55</span>Where it stands</h3>
+<p>Where it stands, on the evening of November 30, Pacific time. The papers are in Anthropic’s formal-math repository, pull request #66. We did not find them on arXiv or the IACR ePrint archive; they are not peer reviewed. The Lean covers all four papers: 4,328 files, about 895,000 lines, by our count, with sorry only in the challenge files. The README counts main statements: twenty-four for paper two, nineteen for paper three, eight for paper four, plus thirty-five, thirty-five and sixteen further ones. A departures file lists where the Lean differs from the text. Anthropic’s manual check: the comparator for papers two to four passed just before 1 a.m. UTC, December 1. All 137 statements matched their challenge forms, from the three standard axioms, with Lean’s kernel and the independent kernel nanoda accepting. The full build passed at 1:48 UTC. We read the logs; we did not build or run anything. The main statements match the papers as far as we read; the definitions underneath are for readers to judge. We found news coverage focused on paper one, and no expert commentary yet on papers two to four. This is a Specials episode. AN10 covers paper one; AN09 and AN03 covered earlier results from the same repository. If it holds, the worst-case foundations of lattice cryptography reach further: search SVP and CVP stand behind SIS, and quantumly behind LWE, and classical encryption rests on GapSVP within nearly n, instead of n², at a large cost in key size. Found by a Claude model, checked in Lean by Anthropic, and still awaiting expert review. Once more: Anthropic makes Claude, which helps make this series.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AN11%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
