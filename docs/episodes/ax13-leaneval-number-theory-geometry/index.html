@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eleven more in Lean? Axiom’s LeanEval solutions: the Weyl bound, polynomial twin primes, reconstruction | AI Proved What?</title>
+<meta name="description" content="Axiom Math’s Lean proofs of six LeanEval problems on Mathlib and its Stacks library: the Weil conjectures, Ramanujan’s τ bound, Faltings’s theorem, the Weyl bound for Dirichlet L-functions, Chowla and twin primes over F_q[T], and topological reconstruction of varieties. Known theorems; the statements are LeanEval’s; LeanEval’s evaluations did not finish; not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/ax13-leaneval-number-theory-geometry/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Eleven more in Lean?">
+<meta property="og:description" content="Axiom Math’s Lean proofs of six LeanEval problems on Mathlib and its Stacks library: the Weil conjectures, Ramanujan’s τ bound, Faltings’s theorem, the Weyl bound for Dirichlet L-functions, Chowla and twin primes over F_q[T], and topological reconstruction of varieties. Known theorems; the statements are LeanEval’s; LeanEval’s evaluations did not finish; not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/ax13-leaneval-number-theory-geometry/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/ax13-leaneval-number-theory-geometry/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AX13: Eleven more in Lean? Our values of |L(1/2, chi)| for the characters modulo primes up to 101, under the Weyl bound statement and the exponent line 0, 1/6, 3/16, 1/4.">
+<meta name="twitter:image:alt" content="AX13: Eleven more in Lean? Our values of |L(1/2, chi)| for the characters modulo primes up to 101, under the Weyl bound statement and the exponent line 0, 1/6, 3/16, 1/4.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AX13 (Specials; with <a href="/ax14/">AX14</a>; follows <a href="../ax07-weil-conjectures-lean/">AX07</a>, <a href="../ax09-faltings-theorem-lean/">AX09</a>, <a href="../ax12-ramanujan-petersson-lean/">AX12</a>; uses <a href="../ax06-stacks-project-lean/">AX06</a>), December 2026</p>
+<h1>Eleven more in Lean?</h1>
+<p class="subtitle">Axiom Math has published Lean proofs of eleven LeanEval problems. This page covers the six built on Mathlib and Axiom’s Stacks library: three already in our episodes and three new ones, the Weyl bound for Dirichlet L-functions, Chowla and twin primes over polynomials, and the topological reconstruction of varieties. Known theorems, not new ones. The statements are LeanEval’s; LeanEval’s evaluations did not finish; we did not build or run the Lean.</p>
+
+<div class="player" data-youtube="d9s8iD1cmdY" data-title="AX13: Axiom’s LeanEval solutions (Mathlib and Stacks)">
+  <a href="https://youtu.be/d9s8iD1cmdY">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AX13: Eleven more in Lean? Our values of |L(1/2, chi)| for the characters modulo primes up to 101, under the Weyl bound statement and the exponent line 0, 1/6, 3/16, 1/4.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">9:48. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/d9s8iD1cmdY?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/d9s8iD1cmdY?t=123" data-t="123"><span class="t">2:03</span><span>Three new theorems</span></a></li>
+  <li><a href="https://youtu.be/d9s8iD1cmdY?t=339" data-t="339"><span class="t">5:39</span><span>How it was made and checked</span></a></li>
+  <li><a href="https://youtu.be/d9s8iD1cmdY?t=531" data-t="531"><span class="t">8:51</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>This is AX13. On December 1, 2026, Axiom Math posted on X: we heard you, here they are, eleven more. Eleven theorems, each proved in Lean, as answers to problems on LeanEval, a public benchmark of hard formal statements. This episode covers six of them, built on Mathlib and Axiom’s Stacks library; AX14 covers the other five, from group theory. All eleven are known, published theorems. The claim is not new mathematics. It is that each proof checks in Lean, against a statement Axiom did not write. How does LeanEval check? Its problem authors write each problem once, as a trusted Lean statement ending in sorry. A solver supplies a proof in a separate file. A tool called the comparator then confirms that the solver’s theorem has exactly the trusted statement, uses only Lean’s three standard axioms, and passes two independent checkers, Lean’s kernel and NanoDa. Only then is the problem recorded as solved.</p>
+<p>Here are the six. Three already have episodes. The Weil conjectures, AX07: count the points of a variety over a finite field, and the counts follow a formula built from numbers of known size. For y² = x³ + x + 1, we counted points modulo the good primes below 200; the error never exceeds 2√p. Ramanujan’s bound for τ, AX12. And Faltings’s theorem, AX09: a curve of genus 2 or more has only finitely many rational points. Axiom’s earlier repositories already stated these LeanEval problems. What is new is the packaging: each proof now follows LeanEval’s submission file pattern and pins, with a comparator file, adapted from the earlier code. 68 files come from the Weil library, all 429 from the Mordell library, and 340 share their paths with the AX12 repository. The other three problems are new to this channel.</p>
+</section>
+
+<section aria-labelledby="new">
+<h2 id="new">Three new theorems</h2>
+<p>First, the Weyl bound for Dirichlet L-functions. A Dirichlet character, χ, modulo q, is a multiplicative pattern of roots of unity, and zeros, that repeats with period q. Its L-function adds up χ(n)/nˢ. The hard place is the critical line, real part one half: how large can L get there, as q grows? A general argument gives roughly q^(1/4). In 1963, Burgess reached 3/16. In 2020, in the Annals of Mathematics, Ian Petrow and Matthew Young reached 1/6, the exponent Hermann Weyl’s method gives for the zeta function, for every cube-free q. Their Corollary 1.3: for every epsilon there is a constant C, so that |L(1/2 + it, χ)| ≤ C q^(1/6+ε) (1 + |t|)^(1/6+ε). We computed L(1/2, χ) for all 1,109 non-trivial characters modulo the primes up to 101; the largest is about 4.1. That only illustrates slow growth: no computation can test a bound with an unknown constant. The conjectured truth, Lindelöf’s, is exponent zero.</p>
+<p>Second, Chowla and twin primes, over polynomials. Replace the integers by polynomials with coefficients in a finite field of q elements. Primes become monic irreducible polynomials, and the size of f is q to its degree. Twin primes become pairs, f and f + h, both irreducible. In 2022, in the Annals, Will Sawin and Mark Shusterman proved the twin prime count for polynomials: if p is odd and q exceeds 685,090 p², the pairs of size X number the expected constant times X, over the square of the degree, with a power saving. In the same paper they proved Chowla’s conjecture: the Möbius function does not correlate with its own shifts, once q exceeds p²k²e². For p = 3, the twin prime condition means q at least 3¹⁵, about 14.3 million. Our toy, over the field with three elements, is far outside it. Still, twin pairs f and f + 1 of degree 11 number 585, against about 580 predicted. Over the integers, both conjectures remain open.</p>
+<p>Third, topological reconstruction, by Kollár, Lieblich, Olsson and Sawin. The Zariski topology of a variety knows only which sets are closed: the solution sets of polynomial equations. For curves it says almost nothing. Apart from the whole curve, the closed sets are just the finite ones, so very different curves can be homeomorphic. The theorem says that, in higher dimension and characteristic zero, the bare topology determines the variety: for normal projective varieties of dimension at least four, or three over fields finitely generated over the rationals, or two over uncountable fields, every homeomorphism comes from an isomorphism of schemes. LeanEval’s statement, posed by Junyan Xu, is Theorem 1.4.3 of the four authors’ book draft from 2021. Axiom’s README cites that number but links their 2020 arXiv paper, which has no such theorem. The Lean follows the book’s two halves: a homeomorphism that preserves linear equivalence of divisors comes from an isomorphism, and under these conditions every homeomorphism preserves it.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What it doesn’t claim</h2>
+<p>No new theorem: all six are published results, formalized. No claim about the integers: twin primes and Chowla’s conjecture over ℤ remain open, and the polynomial theorems need large fields (for p = 3, q at least 3¹⁵). The Weyl bound gives an exponent with an unspecified constant; it is not Lindelöf. Reconstruction says nothing about curves, where it fails, or about positive characteristic. LeanEval has not recorded these solutions, and the repository states no human review.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>The theorems themselves</dt>
+    <dd>All known and published: I. Petrow and M. P. Young, <a href="https://doi.org/10.4007/annals.2020.192.2.3">Ann. of Math. 192 (2020)</a>, Corollary 1.3; W. Sawin and M. Shusterman, <a href="https://doi.org/10.4007/annals.2022.196.2.1">Ann. of Math. 196 (2022)</a>, Theorems 1.1 and 1.3; Kollár, Lieblich, Olsson and Sawin, <a href="https://williamsawin.com/ReconstructionBook.pdf">book draft</a> (PDF dated 2021), Theorem 1.4.3; plus Deligne (1974) for Weil and τ and Faltings (1983), covered in <a href="../ax07-weil-conjectures-lean/">AX07</a>, <a href="../ax12-ramanujan-petersson-lean/">AX12</a> and <a href="../ax09-faltings-theorem-lean/">AX09</a>.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>The Lean, public</dt>
+    <dd><a href="https://github.com/AxiomMath/LeanEval-solutions">Repository</a> created November 24, 2026 (Pacific; 03:25 UTC on November 25); public December 1 in one commit (<a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c">0d9be0a</a>, “publish”, Vasily Ilin, the listed maintainer). Not built or run by us.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Machine checks</dt>
+    <dd>No CI workflow and no Actions runs; <a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/stacks/comparator">comparator configurations</a> (three standard axioms) but no published comparator run. Axiom’s LeanEval submissions (<a href="https://github.com/leanprover/lean-eval-submissions/issues?q=is%3Aissue+author%3AVilin97">issues by Vilin97</a>: November 20, Pacific, #2230–#2233, four problems; November 24, #2242–#2247, all six; model “Axiom Prover (Axiom Math)”, private repository) produced no result. In the public logs of the second round each evaluation stopped when a process was killed with exit code 137: Lean while building for τ and reconstruction; Lean’s final kernel check for the Weyl bound and Chowla, after NanoDa had printed that it accepts the solution; NanoDa for Weil and Faltings (Faltings also on a 32-CPU, 64 GB retry). The other retries were cancelled. Exit code 137 is the usual sign of running out of memory; the logs do not say so, and the code evaluated was the private submission, which may differ from the public repository.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Human check, expert reaction</dt>
+    <dd>The README says nothing about AI or review; <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/formalization.yaml">formalization.yaml</a> lists method “autonomous”, framework “AxiomProver”, review “self-assessed” (reviewers: Axiom Math). The Stacks library’s StacksFrontier tier “has not yet had human review” (<a href="https://github.com/AxiomMath/Stacks/blob/c496df0d9beea9deaeabcea8492605f9a0a2313b/formalization.yaml">Axiom’s metadata</a>). No expert reaction found (web search, Hacker News, Mathstodon, the Xena blog, LeanEval’s issues) as of about 17:25 PST, December 2, 2026; the Lean Zulip public archive was not current.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Axiom’s announcement</dt>
+    <dd>Axiom’s post on X, December 1, 2026 (seen via screenshot): “We heard you. Here they are. Eleven more.”, with the list of eleven and a link to the repository, quoting Carina Hong (Axiom’s CEO), about six days earlier: “We have many LeanEval submissions.” and “They are large”. No post on axiommath.ai when we checked.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Statements</dt>
+    <dd>The six <a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/stacks/Challenge">challenge files</a> are identical to LeanEval’s own workspaces (our text comparison, lean-eval 8b20b17). By our reading the three new statements match the papers: Petrow–Young Corollary 1.3 (the Lean also covers q = 1); Sawin–Shusterman Theorems 1.1 and 1.3 (one power saving chosen for every shift h, consistent with “depending on q”); the KLOS book’s Theorem 1.4.3. Definitions underneath not checked.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked about 17:25 PST, December 2, 2026. Where this claim stands, on the afternoon of December 1, Pacific time. The theorems: two in the Annals, one in a book draft by its four authors. The Lean: public since December 1, not built by us. Machine checks: no CI, no published comparator run, and LeanEval’s evaluations did not finish. Human check: self-assessed by Axiom, and no expert reaction found. The announcement: Axiom’s post on X, December 1.</p>
+<p>This is a Specials episode, after AX06, AX07, AX09 and AX12; AX14 covers the five group theory problems. If they hold, a subconvexity bound, twin primes over polynomials, and the reconstruction of varieties from their topology all check in Lean, against statements written by others, which is the point of a benchmark. Whether LeanEval can run them is still open. See <a href="/ax14/">AX14</a> for the five group theory problems, and <a href="../ax07-weil-conjectures-lean/">AX07</a>, <a href="../ax09-faltings-theorem-lean/">AX09</a>, <a href="../ax12-ramanujan-petersson-lean/">AX12</a> and <a href="../ax06-stacks-project-lean/">AX06</a> for the earlier formalizations this one reuses.</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">How it was made and checked</h2>
+<ol class="steps">
+  <li><strong>Who wrote it, and how big.</strong> The README does not say. The repository’s metadata file gives three short answers: method, autonomous; framework, AxiomProver; review, self-assessed, by Axiom Math. The repository was created on November 24, Pacific time, and made public on December 1, in one commit by Vasily Ilin, its listed maintainer. The proofs are large. The README counts non-blank, non-comment lines in each solution folder, vendored code included: about 338,000 for the Weyl bound, in about 3,900 files; 304,000 for reconstruction; 74,000 for Chowla. Our counts agree. Each also reuses about 1 to 2 million lines of Axiom’s Stacks library, imported almost only from its StacksFrontier tier, which Axiom’s metadata says has not yet had human review. With comments removed, our text search finds no sorry, no axiom declarations and no native_decide.</li>
+  <li><strong>LeanEval.</strong> Not yet. On November 20, Vasily Ilin submitted four of these, and on the 24th all six, under the name Axiom Prover, from a private repository. In the public logs of the second round, every evaluation stopped when a process was killed, with exit code 137, the usual sign of running out of memory. Lean itself was killed for four problems: twice while building, and twice in its final kernel check, after NanoDa had already accepted the Weyl bound and Chowla. NanoDa was killed for Weil and Faltings, for Faltings even on a 64-gigabyte machine. The other retries were cancelled, and nothing was recorded. Six days before the announcement, Carina Hong, Axiom’s chief executive, posted that the submissions are large, and that LeanEval faces technical challenges accepting them. On LeanEval’s legacy leaderboard, last generated November 29, Axiom Prover is first, with 264 of 313 problems; so, by our reading, eleven more means beyond those. Of these six, only the Weil problem was solved there, on November 10, by another team, credited to Claude Opus models with human orchestration. The repository has no continuous integration and no published comparator run. We did not build or run the Lean proof.</li>
+  <li><strong>The statements.</strong> Each of the six challenge files is identical, line for line, to LeanEval’s own workspace, by our text comparison. So the question becomes whether LeanEval’s statements say what the papers say. We read the three new ones against the papers. The Weyl bound matches Petrow and Young’s Corollary 1.3, and also covers q = 1, the zeta function. Chowla and twin primes match Sawin and Shusterman’s Theorems 1.1 and 1.3; the paper’s power saving depends only on q, and the Lean likewise asks for one saving that works for every shift h. Reconstruction matches the book’s theorem. We did not check the definitions underneath, such as Mathlib’s L-functions. The reconstruction proof assembles the book’s Theorem 1.5.1 and 8.9.13 (<a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/stacks/LeanEval/KollarLieblichOlssonSawin/KLOSDraft/Main.lean">KLOSDraft/Main.lean</a>).</li>
+</ol>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: y² = x³ + x + 1 modulo the 44 good primes below 200 (not 2 or 31): |a_p| ≤ 2√p every time; closest at p = 163 (0.979 of the bound). At p = 5: 9 points, a₅ = -3; over the field with 25 elements, 27 points = 25 + 1 − (α² + β²), the form of the Lean statement.</li>
+  <li>Ours: |L(1/2, χ)| for all 1,109 non-trivial characters modulo the 25 primes from 3 to 101 (mpmath); the largest is 4.13, at q = 101. An illustration of slow growth, not a test of the bound.</li>
+  <li>Ours, over the toy field F_3 (Theorem 1.1 needs q ≥ 3¹⁵ = 14,348,907 when p = 3): monic irreducible pairs f, f + 1 of degree n = 5 to 11: 6, 6, 15, 36, 105, 216, 585, against 𝔖₃(1)·3ⁿ/n² ≈ 4, 8, 18, 41, 96, 234, 580 (𝔖₃(1) ≈ 0.3961); Σ μ(f)μ(f + 1) over monic f of degree 11 is 645 out of 177,147 terms. The least admissible powers in Theorem 1.1 (3¹⁵, 5¹¹, 7⁹, 11⁸) and Theorem 1.3 with k = 2 (3⁶, 5⁵, 7⁴, 31³) are the paper’s own examples.</li>
+  <li>Ours: the stacks/ solution folders hold 8,810 Lean files and 926,988 new lines by the README’s definition (non-blank, non-comment, vendored code included, ChallengeDeps.lean excluded), reproducing its column: Weyl bound 337,981 (3,902 files), reconstruction 303,566 (2,886 files), τ 110,595, Faltings 89,296, Chowla 74,198, Weil 11,352. Direct StacksFrontier imports: 1,084 for reconstruction, 336 for Faltings, 276 for Chowla, 156 for the Weyl bound; StacksCore at most 2. With comments removed: no sorry, admit, axiom declarations or native_decide.</li>
+  <li>Ours: of the earlier repositories, the Weil folder adapts 68 files of AxiomMath/Weil (AX07), the Faltings folder all 429 of AxiomMath/Mordell (AX09), and the τ folder shares 340 file paths with AxiomMath/RamanujanPetersson (AX12) plus a vendored TauCeti; none byte-identical.</li>
+  <li>LeanEval’s legacy leaderboard data (lean-lang.org/eval/legacy/, generated 2026-11-29): 313 problems, 269 solved by someone; Axiom Prover first with 264 (August 29 to October 15, 2026). Of these six only weil_conjectures is solved there (littlebin530, November 10, credited “Claude Opus 5.5 and earlier Claude Opus models (human-orchestrated)”). The main leaderboard page now defaults to the frozen LeanEval v1 set (128 problems), ranked differently.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li><a href="https://github.com/AxiomMath/LeanEval-solutions">AxiomMath/LeanEval-solutions</a> (Apache 2.0; not built or run by us): <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/README.md">README</a>, <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/formalization.yaml">formalization.yaml</a>, <a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/stacks">stacks/</a> with its <a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/stacks/Challenge">challenge files</a> and <a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/stacks/comparator">comparator configurations</a>.</li>
+  <li><a href="https://github.com/leanprover/lean-eval">LeanEval</a> (leanprover/lean-eval) and its <a href="https://lean-lang.org/eval/">leaderboard</a>; Axiom’s submissions <a href="https://github.com/leanprover/lean-eval-submissions/issues/2242">#2242</a>–<a href="https://github.com/leanprover/lean-eval-submissions/issues/2247">#2247</a> and their <a href="https://github.com/leanprover/lean-eval-submissions/actions/runs/45531695194">logs</a>.</li>
+  <li>I. Petrow and M. P. Young, <i>The Weyl bound for Dirichlet L-functions of cube-free conductor</i>, <a href="https://doi.org/10.4007/annals.2020.192.2.3">Ann. of Math. 192 (2020)</a> (<a href="https://arxiv.org/abs/1811.02452">arXiv</a>).</li>
+  <li>W. Sawin and M. Shusterman, <i>On the Chowla and twin primes conjectures over F_q[T]</i>, <a href="https://doi.org/10.4007/annals.2022.196.2.1">Ann. of Math. 196 (2022)</a> (<a href="https://arxiv.org/abs/1808.04001">arXiv</a>).</li>
+  <li>J. Kollár, M. Lieblich, M. Olsson and W. Sawin, <i>The Zariski topology, linear systems, and algebraic varieties</i> (<a href="https://williamsawin.com/ReconstructionBook.pdf">book draft</a>) and <i>Topological reconstruction theorems for varieties</i> (<a href="https://arxiv.org/abs/2003.04847">arXiv 2003.04847</a>).</li>
+  <li>Axiom’s <a href="https://github.com/AxiomMath/Stacks/blob/c496df0d9beea9deaeabcea8492605f9a0a2313b/formalization.yaml">Stacks metadata</a> at the pinned commit (StacksFrontier: not yet human-reviewed).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Axiom Math or with the Lean FRO and LeanEval.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AX13. On December 1, 2026, Axiom Math posted on X: we heard you, here they are, eleven more. Eleven theorems, each proved in Lean, as answers to problems on LeanEval, a public benchmark of hard formal statements. This episode covers six of them, built on Mathlib and Axiom’s Stacks library; AX14 covers the other five, from group theory. All eleven are known, published theorems. The claim is not new mathematics. It is that each proof checks in Lean, against a statement Axiom did not write. How does LeanEval check? Its problem authors write each problem once, as a trusted Lean statement ending in sorry. A solver supplies a proof in a separate file. A tool called the comparator then confirms that the solver’s theorem has exactly the trusted statement, uses only Lean’s three standard axioms, and passes two independent checkers, Lean’s kernel and NanoDa. Only then is the problem recorded as solved. Here are the six. Three already have episodes. The Weil conjectures, AX07: count the points of a variety over a finite field, and the counts follow a formula built from numbers of known size. For y² = x³ + x + 1, we counted points modulo the good primes below 200; the error never exceeds 2√p. Ramanujan’s bound for τ, AX12. And Faltings’s theorem, AX09: a curve of genus 2 or more has only finitely many rational points. Axiom’s earlier repositories already stated these LeanEval problems. What is new is the packaging: each proof now follows LeanEval’s submission file pattern and pins, with a comparator file, adapted from the earlier code. 68 files come from the Weil library, all 429 from the Mordell library, and 340 share their paths with the AX12 repository. The other three problems are new to this channel.</p>
+<h3><span class="t num">2:03</span>Three new theorems</h3>
+<p>First, the Weyl bound for Dirichlet L-functions. A Dirichlet character, χ, modulo q, is a multiplicative pattern of roots of unity, and zeros, that repeats with period q. Its L-function adds up χ(n)/nˢ. The hard place is the critical line, real part one half: how large can L get there, as q grows? A general argument gives roughly q^(1/4). In 1963, Burgess reached 3/16. In 2020, in the Annals of Mathematics, Ian Petrow and Matthew Young reached 1/6, the exponent Hermann Weyl’s method gives for the zeta function, for every cube-free q. Their Corollary 1.3: for every epsilon there is a constant C, so that |L(1/2 + it, χ)| ≤ C q^(1/6+ε) (1 + |t|)^(1/6+ε). We computed L(1/2, χ) for all 1,109 non-trivial characters modulo the primes up to 101; the largest is about 4.1. That only illustrates slow growth: no computation can test a bound with an unknown constant. The conjectured truth, Lindelöf’s, is exponent zero. Second, Chowla and twin primes, over polynomials. Replace the integers by polynomials with coefficients in a finite field of q elements. Primes become monic irreducible polynomials, and the size of f is q to its degree. Twin primes become pairs, f and f + h, both irreducible. In 2022, in the Annals, Will Sawin and Mark Shusterman proved the twin prime count for polynomials: if p is odd and q exceeds 685,090 p², the pairs of size X number the expected constant times X, over the square of the degree, with a power saving. In the same paper they proved Chowla’s conjecture: the Möbius function does not correlate with its own shifts, once q exceeds p²k²e². For p = 3, the twin prime condition means q at least 3¹⁵, about 14.3 million. Our toy, over the field with three elements, is far outside it. Still, twin pairs f and f + 1 of degree 11 number 585, against about 580 predicted. Over the integers, both conjectures remain open. Third, topological reconstruction, by Kollár, Lieblich, Olsson and Sawin. The Zariski topology of a variety knows only which sets are closed: the solution sets of polynomial equations. For curves it says almost nothing. Apart from the whole curve, the closed sets are just the finite ones, so very different curves can be homeomorphic. The theorem says that, in higher dimension and characteristic zero, the bare topology determines the variety: for normal projective varieties of dimension at least four, or three over fields finitely generated over the rationals, or two over uncountable fields, every homeomorphism comes from an isomorphism of schemes. LeanEval’s statement, posed by Junyan Xu, is Theorem 1.4.3 of the four authors’ book draft from 2021. Axiom’s README cites that number but links their 2020 arXiv paper, which has no such theorem. The Lean follows the book’s two halves: a homeomorphism that preserves linear equivalence of divisors comes from an isomorphism, and under these conditions every homeomorphism preserves it.</p>
+<h3><span class="t num">5:39</span>How it was made and checked</h3>
+<p>Who wrote these proofs? The README does not say. The repository’s metadata file gives three short answers: method, autonomous; framework, AxiomProver; review, self-assessed, by Axiom Math. The repository was created on November 24, Pacific time, and made public on December 1, in one commit by Vasily Ilin, its listed maintainer. The proofs are large. The README counts non-blank, non-comment lines in each solution folder, vendored code included: about 338,000 for the Weyl bound, in about 3,900 files; 304,000 for reconstruction; 74,000 for Chowla. Our counts agree. Each also reuses about 1 to 2 million lines of Axiom’s Stacks library, imported almost only from its StacksFrontier tier, which Axiom’s metadata says has not yet had human review. With comments removed, our text search finds no sorry, no axiom declarations and no native_decide. Did LeanEval accept them? Not yet. On November 20, Vasily Ilin submitted four of these, and on the 24th all six, under the name Axiom Prover, from a private repository. In the public logs of the second round, every evaluation stopped when a process was killed, with exit code 137, the usual sign of running out of memory. Lean itself was killed for four problems: twice while building, and twice in its final kernel check, after NanoDa had already accepted the Weyl bound and Chowla. NanoDa was killed for Weil and Faltings, for Faltings even on a 64-gigabyte machine. The other retries were cancelled, and nothing was recorded. Six days before the announcement, Carina Hong, Axiom’s chief executive, posted that the submissions are large, and that LeanEval faces technical challenges accepting them. On LeanEval’s legacy leaderboard, last generated November 29, Axiom Prover is first, with 264 of 313 problems; so, by our reading, eleven more means beyond those. Of these six, only the Weil problem was solved there, on November 10, by another team, credited to Claude Opus models with human orchestration. The repository has no continuous integration and no published comparator run. We did not build or run the Lean proof. Are the statements right? Each of the six challenge files is identical, line for line, to LeanEval’s own workspace, by our text comparison. So the question becomes whether LeanEval’s statements say what the papers say. We read the three new ones against the papers. The Weyl bound matches Petrow and Young’s Corollary 1.3, and also covers q = 1, the zeta function. Chowla and twin primes match Sawin and Shusterman’s Theorems 1.1 and 1.3; the paper’s power saving depends only on q, and the Lean likewise asks for one saving that works for every shift h. Reconstruction matches the book’s theorem. We did not check the definitions underneath, such as Mathlib’s L-functions.</p>
+<h3><span class="t num">8:51</span>Where it stands</h3>
+<p>Where this claim stands, on the afternoon of December 1, Pacific time. The theorems: two in the Annals, one in a book draft by its four authors. The Lean: public since December 1, not built by us. Machine checks: no CI, no published comparator run, and LeanEval’s evaluations did not finish. Human check: self-assessed by Axiom, and no expert reaction found. The announcement: Axiom’s post on X, December 1. This is a Specials episode, after AX06, AX07, AX09 and AX12; AX14 covers the five group theory problems. If they hold, a subconvexity bound, twin primes over polynomials, and the reconstruction of varieties from their topology all check in Lean, against statements written by others, which is the point of a benchmark. Whether LeanEval can run them is still open.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AX13%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ore, Schreier and three more in Lean? Axiom’s five LeanEval solutions on its classification corpus | AI Proved What?</title>
+<meta name="description" content="Axiom’s Lean proofs of five LeanEval problems that rest on the classification of finite simple groups: the Ore conjecture, Schreier’s conjecture, 5-transitive groups, Nikolov–Segal and the profinite rigidity of PSL(2, Z[ω]). Known theorems; each in two forms, with the corpus’s classification proof or with the classification as a hypothesis. Statements match LeanEval’s by our text comparison; no CI, no published comparator run, not yet recorded by LeanEval; not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/ax14-leaneval-finite-groups/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Five group theorems in Lean?">
+<meta property="og:description" content="Axiom’s Lean proofs of five LeanEval problems that rest on the classification of finite simple groups: the Ore conjecture, Schreier’s conjecture, 5-transitive groups, Nikolov–Segal and the profinite rigidity of PSL(2, Z[ω]). Known theorems; each in two forms, with the corpus’s classification proof or with the classification as a hypothesis. Statements match LeanEval’s by our text comparison; no CI, no published comparator run, not yet recorded by LeanEval; not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/ax14-leaneval-finite-groups/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/ax14-leaneval-finite-groups/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AX14: five group theorems in Lean? The five-cycle (1 2 3 4 5) written as a commutator of two elements of A5, beside Solution.lean and SolutionConditional.lean with the classification plugged in or assumed.">
+<meta name="twitter:image:alt" content="AX14: five group theorems in Lean? The five-cycle (1 2 3 4 5) written as a commutator of two elements of A5, beside Solution.lean and SolutionConditional.lean with the classification plugged in or assumed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AX14 (Specials; with <a href="../ax13-leaneval-number-theory-geometry/">AX13</a>; built on <a href="../ax01-classification-finite-simple-groups-lean/">AX01</a>), December 2026</p>
+<h1>Five group theorems in Lean?</h1>
+<p class="subtitle">Axiom has published Lean proofs of five LeanEval problems that rest on the classification of finite simple groups, each in two forms: with its own Lean proof of the classification, or with the classification as a hypothesis. They are known theorems, not new ones. By our text comparison the statements are LeanEval’s; LeanEval has not yet recorded them, and we did not build or run the proofs.</p>
+
+<div class="player" data-youtube="h1cRA--KjEY" data-title="AX14: Axiom’s five LeanEval solutions on the classification">
+  <a href="https://youtu.be/h1cRA--KjEY">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AX14: five group theorems in Lean? The five-cycle (1 2 3 4 5) written as a commutator of two elements of A5, beside Solution.lean and SolutionConditional.lean with the classification plugged in or assumed.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">9:44. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/h1cRA--KjEY?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/h1cRA--KjEY?t=94" data-t="94"><span class="t">1:34</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/h1cRA--KjEY?t=239" data-t="239"><span class="t">3:59</span><span>The five theorems</span></a></li>
+  <li><a href="https://youtu.be/h1cRA--KjEY?t=473" data-t="473"><span class="t">7:53</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>This is AX14. On December 1, 2026, the company Axiom posted on X: We heard you. Here they are. Eleven more. Below came a list of eleven theorems, and a link to a new repository, LeanEval-solutions. This episode covers the five about finite groups; AX13 covers the other six. LeanEval is a public benchmark on the Lean website: a few hundred theorem statements, written in Lean by mathematicians, with the proofs left as sorry. A problem counts as solved only when a checker, the comparator, confirms that a submission proves exactly the problem’s statement, accepted by Lean’s kernel and a second checker, using only Lean’s three standard axioms. LeanEval already credits AxiomProver with many problems, from August to October; none of these eleven.</p>
+<p>All five rest on one enormous theorem. Simple groups are the building blocks of all finite groups: their only quotients are the trivial group and themselves, so they cannot be split into smaller groups. The classification of finite simple groups says every one is on a known list: cyclic groups of prime order, alternating groups, groups of Lie type, built from matrices over finite fields, and 26 sporadic groups, the largest being the Monster. Its proof was completed around 2004, across thousands of journal pages. In October, Axiom announced a Lean proof of it, covered in AX01. Many theorems are proved by going through this list, family by family; each of the five problems here has a published proof that leans on it.</p>
+<p>Now the claim. The repository was created on November 24, and made public on December 1, in a single commit called publish, by Vasily Ilin, its listed maintainer; the authors are given as Axiom Math. The README says each proof states the LeanEval problem verbatim, using only the three standard axioms. One part, stacks, holds six problems; the other, CFSG, holds five, built on Axiom’s classification corpus. For each, the README counts new lines, written for that problem, and reused lines, taken from the corpus. New lines range from 45, for Schreier’s conjecture, to about 1.5 million, for Ore’s conjecture. Our own recount agrees.</p>
+<p>Each result comes in two files. Solution.lean proves the LeanEval statement outright: where the classification is needed, it plugs in the corpus’s own theorem, CFSGComparator.classification. SolutionConditional.lean proves the same statement with one extra hypothesis, hCFSG: the classification itself, in TauCeti’s wording, every finite simple group is isomorphic to a group on the list. Why both? The README says the conditional version builds without the proof of the classification, which is huge: a public LeanEval issue reports build files of about 200 gigabytes. So, once built, the conditional file checks everything new, assuming the classification. The unconditional file is the real answer, only as complete as the corpus underneath, whose own metadata lists its review as self-assessed.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What it doesn’t claim</h2>
+<p>Are these the right statements? For all five, the theorem in Solution.lean is, as text, word for word LeanEval’s, and the conditional file differs only by the extra hypothesis; the definitions they use are copied exactly. Read against the papers, they match, with two small differences: LeanEval’s Schreier statement also covers abelian simple groups, an easy case; and its rigidity statement asks only for an isomorphism of profinite completions as groups, which Nikolov and Segal’s theorem makes continuous. We did not check the definitions underneath, or run the comparator. Not claimed: new mathematics, since all five are known results; a LeanEval record; or a proof that avoids the classification corpus.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>The theorems themselves</dt>
+    <dd>Published and accepted: the Ore conjecture (Liebeck, O’Brien, Shalev and Tiep, <a href="https://doi.org/10.4171/JEMS/220">J. Eur. Math. Soc. 12 (2010)</a>, Theorem 1); <a href="https://doi.org/10.4007/annals.2007.165.171">Nikolov and Segal, Ann. of Math. 165 (2007)</a>, Theorem 1.1; <a href="https://doi.org/10.4007/annals.2020.192.3.1">Bridson, McReynolds, Reid and Spitler, Ann. of Math. 192 (2020)</a>, Theorem 7.1. Schreier’s conjecture (1926) and the 5-transitive groups are consequences of the classification of finite simple groups.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>The Lean, public</dt>
+    <dd><a href="https://github.com/AxiomMath/LeanEval-solutions">Repository</a> created November 24, 2026 (Pacific), made public December 1 in one commit (<a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c">0d9be0a</a>, “publish”, by Vasily Ilin, the listed maintainer; authors “Axiom Math”). The five results are in <a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg">cfsg/</a>, on <a href="https://github.com/AxiomMath/CFSG/tree/965a0775e82217494217503621b843e1b0e1e337">AxiomMath/CFSG at 965a077</a>. Not built or run by us.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Machine checks</dt>
+    <dd>No continuous integration (no workflow file; 0 Actions runs when checked). <a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg/comparator">Comparator configurations</a> for both forms (axioms propext, Quot.sound, Classical.choice), but no published comparator run.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>LeanEval record</dt>
+    <dd>None yet: <a href="https://lean-lang.org/eval/">LeanEval’s</a> site data (generated November 29, 2026) shows no solution for any of the five; we found no public submission for them. Axiom’s submissions of the six stacks problems on November 20 and 24 (Pacific) ended without a result (<a href="https://github.com/leanprover/lean-eval-submissions/issues?q=is%3Aissue+author%3AVilin97">submission issues</a>). Earlier, LeanEval’s <a href="https://github.com/leanprover/lean-eval-submissions/blob/main/results/vilin97.json">results store</a> credits AxiomProver with 264 solved problems (272 problem ids, counting 8 test problems; August 29 to October 15, 2026), none of these eleven.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Human check, expert reaction</dt>
+    <dd>The README does not say how the proofs were made. The repository’s <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/formalization.yaml">formalization.yaml</a> lists the method as “autonomous”, the framework as “AxiomProver”, and the review as “self-assessed” by Axiom Math; the CFSG corpus’s own <a href="https://github.com/AxiomMath/CFSG/blob/965a0775e82217494217503621b843e1b0e1e337/formalization.yaml">metadata</a> also says “self-assessed”. No expert reaction found (web search, Hacker News, Axiom’s site, the Xena blog; the public Zulip archive is not current; Bluesky and Mathstodon search unavailable to us) as of about 17:25 PST, December 2, 2026.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Axiom’s announcement</dt>
+    <dd>A post on X on December 1, 2026 (seen by us in a screenshot): “We heard you. Here they are. Eleven more.”, listing the eleven problems and linking the repository, and quoting Carina Hong, Axiom’s CEO, six days earlier: “They are large, and there are technical challenges for LeanEval to accept them.” No post on axiommath.ai about the repository; Axiom’s <a href="https://axiommath.ai/research/beyond-the-classification-what-the-cfsg-corpus-unlocks/">November 16 blog post</a> said the corpus had been used to solve several previously unsolved LeanEval problems, to be reported separately.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Statements match LeanEval’s</dt>
+    <dd>By our text comparison: for all five, the theorem in Solution.lean is LeanEval’s statement word for word (as in LeanEval’s source and its generated challenge), the conditional file adds only the hypothesis hCFSG, and the definitions used are copied exactly. Read against the papers they match, with the two differences described above. We did not check Mathlib’s or TauCeti’s definitions underneath.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked about 17:25 PST, December 2, 2026. Where these claims stand, on the afternoon of December 1, Pacific time. The theorems: published and accepted. The Lean: public since December 1, not built by us. Machine checks: no CI, no public comparator run, and no LeanEval record. Human check: self-assessed, and no expert reaction found. The announcement: Axiom’s post on X, December 1, seen by us in a screenshot.</p>
+<p>This is a Specials episode, alongside AX13, and after AX01, Axiom’s classification. If it holds, five theorems that depend on the classification of finite simple groups are checked by Lean’s kernel, in LeanEval’s own statements, resting on Axiom’s Lean classification; and the benchmark has yet to record them. The other six problems are in <a href="../ax13-leaneval-number-theory-geometry/">AX13</a>; Axiom’s classification itself is <a href="../ax01-classification-finite-simple-groups-lean/">AX01</a>.</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">The five theorems, and the checks</h2>
+<ol class="steps">
+  <li><strong>Ore’s conjecture.</strong> A commutator is xyx⁻¹y⁻¹. In 1951, Øystein Ore conjectured that in every finite non-abelian simple group, every element is a commutator, and proved it for the alternating groups. We checked the smallest case ourselves: in A5, the 60 rotations of an icosahedron, all 60 elements are commutators; for example, the five-cycle (1 2 3 4 5). The full proof was completed in 2010 by Liebeck, O’Brien, Shalev and Tiep, using character theory and computer calculations. The Lean follows the classification list: alternating groups, each family of Lie type, and the sporadic groups. By our count, 94 percent of the nearly 78,000 files in the Ore folder are for the sporadic groups, largely explicit certificates checked by Lean’s kernel. <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg/LeanEval/Ore/Solution.lean">Solution</a>, <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg/LeanEval/Ore/SolutionConditional.lean">conditional</a>, <a href="https://github.com/leanprover/lean-eval/blob/main/LeanEval/GroupTheory/OreConjecture.lean">LeanEval statement</a>.</li>
+  <li><strong>Schreier’s conjecture.</strong> from 1926: for every finite simple group, the outer automorphism group, its symmetries modulo the inner ones, is solvable. For A5, our brute-force count finds 120 automorphisms, 60 of them inner, so the outer group has order two. No proof is known except by checking the classification list. Here the new part is 45 lines: Axiom’s corpus already proves it for the non-abelian groups on its list, and these lines add the abelian case and the link to the classification. <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg/LeanEval/Schreier/Main.lean">The 45 lines</a>, <a href="https://github.com/leanprover/lean-eval/blob/main/LeanEval/GroupTheory/SchreierConjecture.lean">LeanEval statement</a>.</li>
+  <li><strong>5-transitive groups.</strong> A group acting on n points is 5-transitive if any five distinct points, in order, can be moved to any other five distinct points, in order. The symmetric group always is; the alternating group is, from 7 points up; we checked 5, 6 and 7 points by computer. Beyond these, only two exist: the Mathieu groups M12 and M24. M12’s order, 95,040, is exactly 12 × 11 × 10 × 9 × 8. That the list is complete follows from the classification. LeanEval asks for the possible orders, slightly less than naming the groups. New lines: about 33,000. <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg/LeanEval/FiveTransitive/Solution.lean">Solution</a>, <a href="https://github.com/leanprover/lean-eval/blob/main/LeanEval/GroupTheory/MultiplyTransitive.lean">LeanEval statement</a>.</li>
+  <li><strong>Nikolov and Segal.</strong> A profinite group is a limit of finite quotients, like a tree that branches level by level; its open subgroups are the ones visible at some finite level, pulled back from a subgroup of a finite quotient. In 2007, in the Annals of Mathematics, Nikolay Nikolov and Dan Segal proved that in a topologically finitely generated profinite group, every subgroup of finite index is open: the topology is determined by the algebra. Their proof uses properties of the finite simple groups that rely on the classification, established in a second paper. New lines: about 145,000. (<a href="https://doi.org/10.4007/annals.2007.165.239">Part II</a>.) <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg/LeanEval/NikolovSegal/Solution.lean">Solution</a>, <a href="https://github.com/leanprover/lean-eval/blob/main/LeanEval/GroupTheory/NikolovSegal.lean">LeanEval statement</a>.</li>
+  <li><strong>Absolute profinite rigidity.</strong> Can an infinite group be recognized by its finite quotients alone? In 2020, also in the Annals, Bridson, McReynolds, Reid and Spitler showed that some far from abelian ones can. Their Theorem 7.1: PSL(2) over the Eisenstein integers, 2 × 2 matrices with entries a + bω and determinant one, up to sign, ω a cube root of unity other than one, is determined by its profinite completion, among all finitely generated, residually finite groups. Its finite quotients include PSL(2) over the fields with 3, 4 and 7 elements, of orders 12, 60 and 168, by our computation. The paper’s proof uses hyperbolic geometry, and computer calculations in Magma. In the Lean, a comment says the classification is used only once: through Nikolov and Segal. New lines: about 530,000. <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg/LeanEval/AbsoluteProfiniteRigidity/Main.lean">The comment</a>, <a href="https://github.com/leanprover/lean-eval/blob/main/LeanEval/GroupTheory/AbsoluteProfiniteRigidity.lean">LeanEval statement</a>.</li>
+  <li><strong>What has been checked, and who did the work.</strong> The repository has no continuous integration: no workflow, and no runs, when we checked on the afternoon of December 1. Comparator settings are included for both versions, but no comparator run is published. We did not build or run the Lean proof. On LeanEval’s site, all five problems still show no solution, in data last updated November 29. Axiom’s post quotes Carina Hong, its chief executive, six days earlier, on its LeanEval submissions: they are large, and there are technical challenges for LeanEval to accept them. LeanEval’s public tracker shows Axiom’s late-November submissions of the six stacks problems ending without a result; we found none for these five. Who did the work? The README does not say. The repository’s metadata file lists the method as autonomous, the framework as AxiomProver, and the review as self-assessed. We found no expert reaction. (<a href="https://github.com/leanprover/lean-eval/issues/725">LeanEval issue #725</a> reports the restored build of the classification at about 201 GB; <a href="https://github.com/leanprover/lean-eval/pull/720">PR #720</a> enabled CFSG imports for solutions.)</li>
+</ol>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: in A5 (60 elements; classes of size 1, 15, 20 and 24) every element is a commutator; for example (1 2 3 4 5) = [(3 4 5), (1 4)(2 3)], with [x, y] = xyx⁻¹y⁻¹ and products read right to left. Also checked: every element of A6 and every class of A7 is a commutator, and Frobenius’s character sum is nonzero on every class of A5.</li>
+  <li>Ours: Aut(A5) has 120 elements (counted by brute force over generating pairs), Inn(A5) has 60, so Out(A5) has order 2.</li>
+  <li>Ours: 5-transitivity checked by counting the images of one ordered 5-tuple: S5 (120 of 120), A5 (60 of 120, no), S6 (720 of 720), A6 (360 of 720, no), A7 (2,520 of 2,520). 95,040 = 12 × 11 × 10 × 9 × 8 (M12 is sharply 5-transitive) and 244,823,040 = 24 × 23 × 22 × 21 × 20 × 48.</li>
+  <li>Ours: PSL(2, Z[ω]) maps onto PSL(2) over Z[ω]/P for each prime P: the fields with 3, 4 and 7 elements give orders 12, 60 and 168 (and 13, 25 give 1,092 and 7,800).</li>
+  <li>Ours: cfsg/ holds 80,747 Lean files, 3,040,963 lines; the Ore folder 77,674 files, 94.2% of them for the sporadic groups. Our recount of the README’s new lines (non-blank, non-comment lines of each problem folder, without ChallengeDeps.lean): Ore 1,503,672; Schreier 45; 5-transitive 32,890; Nikolov–Segal 144,700; profinite rigidity 530,517 (README: 1.5M, 45, 32,890, 145K, 531K). With comments removed: sorry only in the 10 challenge files; no admit, native_decide or axiom declarations.</li>
+  <li>From the repository: Lean v4.35.0, Mathlib 0740637, TauCeti 1f9b441, AxiomMath/CFSG 965a077 (the pins of LeanEval’s previous-stable configuration, where CFSG imports were enabled on November 20).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li><a href="https://github.com/AxiomMath/LeanEval-solutions">AxiomMath/LeanEval-solutions</a> (Apache 2.0; not built or run by us): <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/README.md">README</a> (with the New lines and Reused lines definitions), <a href="https://github.com/AxiomMath/LeanEval-solutions/blob/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/formalization.yaml">formalization.yaml</a>, <a href="https://github.com/AxiomMath/LeanEval-solutions/tree/0d9be0a3aaad5d3c5479e7ea883224f9e040e07c/cfsg/comparator">comparator configurations</a>.</li>
+  <li><a href="https://github.com/AxiomMath/CFSG/tree/965a0775e82217494217503621b843e1b0e1e337">AxiomMath/CFSG at 965a077</a>, Axiom’s classification corpus (<a href="../ax01-classification-finite-simple-groups-lean/">AX01</a>).</li>
+  <li><a href="https://lean-lang.org/eval/">LeanEval</a> (<a href="https://github.com/leanprover/lean-eval">leanprover/lean-eval</a>) and the <a href="https://github.com/leanprover/comparator">comparator</a>.</li>
+  <li>M. W. Liebeck, E. A. O’Brien, A. Shalev, P. H. Tiep, <a href="https://doi.org/10.4171/JEMS/220"><i>The Ore conjecture</i></a>, JEMS 12 (2010); N. Nikolov, D. Segal, <a href="https://doi.org/10.4007/annals.2007.165.171"><i>On finitely generated profinite groups, I</i></a>, Ann. of Math. 165 (2007); M. R. Bridson, D. B. McReynolds, A. W. Reid, R. Spitler, <a href="https://doi.org/10.4007/annals.2020.192.3.1"><i>Absolute profinite rigidity and hyperbolic geometry</i></a>, Ann. of Math. 192 (2020); O. Schreier, Über die Erweiterung von Gruppen II (1926); P. J. Cameron, <i>Permutation Groups</i> (1999).</li>
+  <li>Axiom, <a href="https://axiommath.ai/research/beyond-the-classification-what-the-cfsg-corpus-unlocks/">Beyond the Classification: What the CFSG Corpus Unlocks</a> (November 16, 2026).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Axiom or with the Lean FRO and LeanEval.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AX14. On December 1, 2026, the company Axiom posted on X: We heard you. Here they are. Eleven more. Below came a list of eleven theorems, and a link to a new repository, LeanEval-solutions. This episode covers the five about finite groups; AX13 covers the other six. LeanEval is a public benchmark on the Lean website: a few hundred theorem statements, written in Lean by mathematicians, with the proofs left as sorry. A problem counts as solved only when a checker, the comparator, confirms that a submission proves exactly the problem’s statement, accepted by Lean’s kernel and a second checker, using only Lean’s three standard axioms. LeanEval already credits AxiomProver with many problems, from August to October; none of these eleven. All five rest on one enormous theorem. Simple groups are the building blocks of all finite groups: their only quotients are the trivial group and themselves, so they cannot be split into smaller groups. The classification of finite simple groups says every one is on a known list: cyclic groups of prime order, alternating groups, groups of Lie type, built from matrices over finite fields, and 26 sporadic groups, the largest being the Monster. Its proof was completed around 2004, across thousands of journal pages. In October, Axiom announced a Lean proof of it, covered in AX01. Many theorems are proved by going through this list, family by family; each of the five problems here has a published proof that leans on it.</p>
+<h3><span class="t num">1:34</span>The claim</h3>
+<p>Now the claim. The repository was created on November 24, and made public on December 1, in a single commit called publish, by Vasily Ilin, its listed maintainer; the authors are given as Axiom Math. The README says each proof states the LeanEval problem verbatim, using only the three standard axioms. One part, stacks, holds six problems; the other, CFSG, holds five, built on Axiom’s classification corpus. For each, the README counts new lines, written for that problem, and reused lines, taken from the corpus. New lines range from 45, for Schreier’s conjecture, to about 1.5 million, for Ore’s conjecture. Our own recount agrees. Each result comes in two files. Solution.lean proves the LeanEval statement outright: where the classification is needed, it plugs in the corpus’s own theorem, CFSGComparator.classification. SolutionConditional.lean proves the same statement with one extra hypothesis, hCFSG: the classification itself, in TauCeti’s wording, every finite simple group is isomorphic to a group on the list. Why both? The README says the conditional version builds without the proof of the classification, which is huge: a public LeanEval issue reports build files of about 200 gigabytes. So, once built, the conditional file checks everything new, assuming the classification. The unconditional file is the real answer, only as complete as the corpus underneath, whose own metadata lists its review as self-assessed. Are these the right statements? For all five, the theorem in Solution.lean is, as text, word for word LeanEval’s, and the conditional file differs only by the extra hypothesis; the definitions they use are copied exactly. Read against the papers, they match, with two small differences: LeanEval’s Schreier statement also covers abelian simple groups, an easy case; and its rigidity statement asks only for an isomorphism of profinite completions as groups, which Nikolov and Segal’s theorem makes continuous. We did not check the definitions underneath, or run the comparator. Not claimed: new mathematics, since all five are known results; a LeanEval record; or a proof that avoids the classification corpus.</p>
+<h3><span class="t num">3:59</span>The five theorems</h3>
+<p>First, Ore’s conjecture. A commutator is xyx⁻¹y⁻¹. In 1951, Øystein Ore conjectured that in every finite non-abelian simple group, every element is a commutator, and proved it for the alternating groups. We checked the smallest case ourselves: in A5, the 60 rotations of an icosahedron, all 60 elements are commutators; for example, the five-cycle (1 2 3 4 5). The full proof was completed in 2010 by Liebeck, O’Brien, Shalev and Tiep, using character theory and computer calculations. The Lean follows the classification list: alternating groups, each family of Lie type, and the sporadic groups. By our count, 94 percent of the nearly 78,000 files in the Ore folder are for the sporadic groups, largely explicit certificates checked by Lean’s kernel. Second, Schreier’s conjecture, from 1926: for every finite simple group, the outer automorphism group, its symmetries modulo the inner ones, is solvable. For A5, our brute-force count finds 120 automorphisms, 60 of them inner, so the outer group has order two. No proof is known except by checking the classification list. Here the new part is 45 lines: Axiom’s corpus already proves it for the non-abelian groups on its list, and these lines add the abelian case and the link to the classification. Third, 5-transitive groups. A group acting on n points is 5-transitive if any five distinct points, in order, can be moved to any other five distinct points, in order. The symmetric group always is; the alternating group is, from 7 points up; we checked 5, 6 and 7 points by computer. Beyond these, only two exist: the Mathieu groups M12 and M24. M12’s order, 95,040, is exactly 12 × 11 × 10 × 9 × 8. That the list is complete follows from the classification. LeanEval asks for the possible orders, slightly less than naming the groups. New lines: about 33,000. Fourth, Nikolov and Segal. A profinite group is a limit of finite quotients, like a tree that branches level by level; its open subgroups are the ones visible at some finite level, pulled back from a subgroup of a finite quotient. In 2007, in the Annals of Mathematics, Nikolay Nikolov and Dan Segal proved that in a topologically finitely generated profinite group, every subgroup of finite index is open: the topology is determined by the algebra. Their proof uses properties of the finite simple groups that rely on the classification, established in a second paper. New lines: about 145,000. Fifth, absolute profinite rigidity. Can an infinite group be recognized by its finite quotients alone? In 2020, also in the Annals, Bridson, McReynolds, Reid and Spitler showed that some far from abelian ones can. Their Theorem 7.1: PSL(2) over the Eisenstein integers, 2 × 2 matrices with entries a + bω and determinant one, up to sign, ω a cube root of unity other than one, is determined by its profinite completion, among all finitely generated, residually finite groups. Its finite quotients include PSL(2) over the fields with 3, 4 and 7 elements, of orders 12, 60 and 168, by our computation. The paper’s proof uses hyperbolic geometry, and computer calculations in Magma. In the Lean, a comment says the classification is used only once: through Nikolov and Segal. New lines: about 530,000.</p>
+<h3><span class="t num">7:53</span>Where it stands</h3>
+<p>What has been checked? The repository has no continuous integration: no workflow, and no runs, when we checked on the afternoon of December 1. Comparator settings are included for both versions, but no comparator run is published. We did not build or run the Lean proof. On LeanEval’s site, all five problems still show no solution, in data last updated November 29. Axiom’s post quotes Carina Hong, its chief executive, six days earlier, on its LeanEval submissions: they are large, and there are technical challenges for LeanEval to accept them. LeanEval’s public tracker shows Axiom’s late-November submissions of the six stacks problems ending without a result; we found none for these five. Who did the work? The README does not say. The repository’s metadata file lists the method as autonomous, the framework as AxiomProver, and the review as self-assessed. We found no expert reaction. Where these claims stand, on the afternoon of December 1, Pacific time. The theorems: published and accepted. The Lean: public since December 1, not built by us. Machine checks: no CI, no public comparator run, and no LeanEval record. Human check: self-assessed, and no expert reaction found. The announcement: Axiom’s post on X, December 1, seen by us in a screenshot. This is a Specials episode, alongside AX13, and after AX01, Axiom’s classification. If it holds, five theorems that depend on the classification of finite simple groups are checked by Lean’s kernel, in LeanEval’s own statements, resting on Axiom’s Lean classification; and the benchmark has yet to record them.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AX14%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
