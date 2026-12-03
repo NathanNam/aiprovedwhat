@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No invariant subspace on Hilbert space? Claude’s claimed counterexample, in Lean | AI Proved What?</title>
+<meta name="description" content="Anthropic’s five-page paper, credited to Claude, claims a bounded operator on ℓ² with no closed invariant subspace except {0} and ℓ², a negative answer to the invariant subspace problem. Lean proof passes Anthropic’s CI; not peer reviewed; not built or run by us. Anthropic makes Claude, which helps make this series.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/an12-invariant-subspace-hilbert/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="No invariant subspace on Hilbert space?">
+<meta property="og:description" content="Anthropic’s five-page paper, credited to Claude, claims a bounded operator on ℓ² with no closed invariant subspace except {0} and ℓ², a negative answer to the invariant subspace problem. Lean proof passes Anthropic’s CI; not peer reviewed; not built or run by us. Anthropic makes Claude, which helps make this series.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/an12-invariant-subspace-hilbert/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/an12-invariant-subspace-hilbert/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AN12: no invariant subspace on Hilbert space? Copies of a short chain of dots and arrows, glued by small pink links into one longer chain, and a green plane crossed out.">
+<meta name="twitter:image:alt" content="AN12: no invariant subspace on Hilbert space? Copies of a short chain of dots and arrows, glued by small pink links into one longer chain, and a green plane crossed out.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AN12 (Specials; a paper credited to Claude, Anthropic, with a Lean proof by an internal Claude model), December 2026</p>
+<h1>No invariant subspace on Hilbert space?</h1>
+<p class="subtitle">A five-page paper credited to Claude claims a bounded operator on ℓ² whose only closed invariant subspaces are {0} and ℓ², which would answer the invariant subspace problem with a no. The Lean proof passes Anthropic’s CI; Anthropic’s researchers say they confirmed the argument; no independent expert has commented yet.</p>
+
+<div class="player" data-youtube="3UoRiPAbQ8s" data-title="AN12: no invariant subspace on Hilbert space?">
+  <a href="https://youtu.be/3UoRiPAbQ8s">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AN12: no invariant subspace on Hilbert space? Copies of a short chain of dots and arrows, glued by small pink links into one longer chain, and a green plane crossed out.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">10:20. English captions available. The video loads from YouTube when you press play.</p>
+
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. This claim is Anthropic’s own, and its paper and Lean are credited to an internal Claude model: we hold them to the same standards as any lab’s, using only public sources. AI Proved What? is independent, not affiliated with Anthropic beyond using its product Claude.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/3UoRiPAbQ8s?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/3UoRiPAbQ8s?t=196" data-t="196"><span class="t">3:16</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/3UoRiPAbQ8s?t=258" data-t="258"><span class="t">4:18</span><span>How the construction works</span></a></li>
+  <li><a href="https://youtu.be/3UoRiPAbQ8s?t=424" data-t="424"><span class="t">7:04</span><span>What the Lean states</span></a></li>
+  <li><a href="https://youtu.be/3UoRiPAbQ8s?t=503" data-t="503"><span class="t">8:23</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>This is AN12. Before we start: Anthropic makes Claude, which helps make this series. This claim is Anthropic’s own, and its paper is credited to Claude, so we hold it to the same standards as any lab’s, using only public sources. On December 2, 2026, Anthropic added a five-page paper and a Lean proof to its formal-math repository. The byline reads: Claude, Anthropic. The claim: an operator on the Hilbert space ℓ² that leaves no closed subspace in place, except the two trivial ones. That would settle the invariant subspace problem, with the answer no. The README says an internal Claude research model found the result and also wrote the Lean, and that Anthropic researchers read and confirmed the paper’s argument. The news spread fast. One post on X, from an account not connected to Anthropic, called the problem open since the 1930s. We will check that too.</p>
+<p>First, what is an invariant subspace? An operator moves vectors: picture arrows sending each vector somewhere new. A subspace is invariant if nothing in it ever leaves, like a plane the arrows never point out of. In finite dimensions, over the complex numbers, a nontrivial one always exists. Rotate the plane by 90 degrees, and every real line moves. But over the complex numbers, the vector (1, −i), is just multiplied by i. It is an eigenvector, and its line stays put. In infinite dimensions, eigenvectors can disappear. The shift on ℓ² moves every entry one place along. It has no eigenvector at all, yet many invariant subspaces, such as all sequences that start with three zeros. Here is the key idea. Take any nonzero vector, and everything that polynomials in the operator make from it. The closure of all that is always invariant. So an operator has no nontrivial closed invariant subspace exactly when every nonzero vector, pushed around, comes close to everything. In a nonseparable space that cannot happen, so the problem asks about separable, infinite-dimensional, complex Hilbert space, which is ℓ² in disguise.</p>
+<p>Where does the question come from? It is usually traced to John von Neumann, credited with an unpublished proof, dated to the mid-1930s, that compact operators on Hilbert space have invariant subspaces. Aronszajn and Smith published that case in 1954, for Banach spaces too. So open since the 1930s is a rough dating; some accounts say the mid-twentieth century. More cases followed: Bernstein and Robinson in 1966, using nonstandard analysis, and Lomonosov in 1973, for every operator that commutes with a nonzero compact one. Normal and subnormal operators have them too. On general Banach spaces the answer turned out to be no. Enflo presented a counterexample in 1976, published in 1987, and Read built others, including one on ℓ¹. In 2011, Argyros and Haydon found a Banach space where every operator has one. But for Hilbert space, the problem stayed open.</p>
+<p>On the history: von Neumann’s compact-operator proof was never published by him; Aronszajn and Smith’s 1954 paper (Annals of Mathematics 60) is the usual source. Some surveys date the problem’s origin to about 1935; Wikipedia, citing Yadav (2005), says the mid-20th century. Bernstein and Robinson (Pacific J. Math. 16, 1966) used nonstandard analysis, and Halmos gave a standard proof in the same issue. Enflo presented his Banach-space counterexample at the Séminaire Maurey–Schwartz in 1976; the paper appeared in Acta Mathematica 158 (1987). Read: Bull. London Math. Soc. 16 (1984) and 17 (1985), the latter on ℓ¹. Argyros–Haydon: Acta Mathematica 206 (2011). Other claimed Hilbert-space solutions have not held up: Cowen and Gallardo-Gutiérrez withdrew a 2013 announcement after finding a gap, and a 2024 journal paper by Khalil and coauthors was disputed on MathOverflow and in a 2024 arXiv preprint by Ghatasheh.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>The claim. The paper is five pages long. Its Theorem 1.1: on ℓ² there is a bounded operator T such that the only closed subspaces T maps into themselves are zero and all of ℓ². Its norm is at most one. Every separable, infinite-dimensional complex Hilbert space is a copy of ℓ², so this would answer the problem: no. What is not claimed? A formula you can write down for T: the recipe makes choices whose sizes are only shown to exist. Nothing is said about its spectrum, and the classes of operators known to have invariant subspaces are untouched. And there is a clash. In 2023, Enflo and, separately, Neville posted preprints claiming the opposite answer: that every operator does have one. Neither is published in a journal as far as we found, and in 2023, a MathOverflow commenter reported that specialists he met were not convinced by Enflo’s. The new paper cites both. If it holds, both are wrong.</p>
+<p>The 2023 preprints: <a href="https://arxiv.org/abs/2305.15442">Enflo, arXiv:2305.15442</a> (v1 May 24, 2023; v2 April 6, 2024, a more detailed version) and <a href="https://arxiv.org/abs/2307.08176">Neville, arXiv:2307.08176</a> (July 2023). Neither has a journal reference on arXiv. On <a href="https://mathoverflow.net/questions/447664">MathOverflow</a>, Jochen Wengenroth wrote in June 2023 that the hypercyclic specialists he had met were, “to say the least”, not convinced by Enflo’s first version.</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">How the construction works</h2>
+<p>How is T built? Start with a block: an operator on a small space that walks a vector e to te, t²e, and so on, down to zero. Its invariant subspaces are only the tails of this chain. In our four-dimensional example, every nonzero vector generates one of four tails: with zero, five subspaces in a row. Few, but not none. Now line up many copies of the block, and let it act in every copy. That has far more invariant subspaces: with two copies, a whole family of invariant lines. So the paper perturbs it slightly. A small coupling, of size at most τ, glues the copies into one longer block with a single cyclic vector. In our toy, a link of size 1/100 turns two chains of four into one chain of eight. The old space sits inside the new one, as its first copy plus its last, over √2. Then repeat. Start from the complex numbers and the zero operator. By the paper’s recipe, level one is three slots, with a shift of size at most 1/192. The spaces grow fast: by our arithmetic from the proof’s recipe, level two already has over a billion dimensions. Together they fill ℓ², and since each new perturbation is at most τ, and τ at least halves each step, the operators converge in norm to T, of norm at most one.</p>
+<p>Why can T have no invariant subspace? Suppose it had one, M. Take a unit vector ξ inside M, and a unit vector ζ perpendicular to M. Every polynomial in T keeps ξ inside M, so its image always stays perpendicular to ζ. The construction is built to make that impossible. Two properties of each step do the work. Reach: polynomials in the new block can carry weight in the first copy over to the last copy, with a guaranteed margin, µ. Split: they can act on the first and the last copy almost independently, up to an error proportional to τ. Going down the levels, the copies form a tree. Averaging over its paths, at least half of them give the margin, and Split lets a single polynomial in T serve all the paths at once. Every later perturbation was chosen tiny compared with the earlier margins, so the errors add up to at most a quarter of µ. So some polynomial pushes ξ to overlap ζ by at least µ/4, minus an error that shrinks to zero: a contradiction. The paper says Claude took inspiration from a survey’s summary of OpenAI’s October construction for the hyperinvariant subspace problem, our episode 293, which also uses blocks whose invariant subspaces form chains. That construction separates its blocks with projections that commute with the operator. A counterexample cannot have those, so here the copies are coupled instead.</p>
+<p>In the paper’s terms: a block is a nilpotent operator with a cyclic vector; Lemma 3.1 chooses multipliers, Lemma 3.2 builds the next block S on D copies with ‖S − t ⊗ 1‖ ≤ τ and the two properties Reach (part b) and Split (part c); Section 4 fixes the step sizes and embeds each level in the next; Section 5 runs the argument in three steps, Fibers, Splitting and Limit. The OpenAI construction the paper mentions is the one summarized in Y. Xie, <a href="https://arxiv.org/abs/2610.17090">arXiv:2610.17090</a>, Section 9.4.3; see our <a href="../293-hyperinvariant-subspaces/">episode 293</a>.</p>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">What the Lean states, and what we compared</h2>
+<p>What does the Lean actually state? Statement.lean, 38 lines, imports only Mathlib. OnL2 says: there is a continuous linear map T on ℓ², the square-summable complex sequences, such that every closed subspace that T maps into itself is zero or everything. ISP is the problem as usually posed: for every complete, separable, infinite-dimensional complex inner product space, every such map has a closed invariant subspace other than zero and the whole space. The proof shows that this fails, using ℓ². A third form says some such space carries such an operator. We compared these, as text, with the paper’s Theorem 1.1 and the standard formulation, and they match. Continuous here means bounded, and the spaces range over Lean’s lowest universe, which does not weaken the negation. The README itself warns that no machine checks whether the statement says what the paper says. A deviations file lists where the Lean departs from the paper’s route. For example, it never builds the extended operators; it places the finite spaces in ℓ² with nested orthonormal bases, gets T as a strong limit, and one error term comes out doubled. It says nothing extra is claimed.</p>
+<p>We read <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Statement.lean">Statement.lean</a> as text. OnL2: there exists T : L2 →L[ℂ] L2 such that every closed Submodule M with T x ∈ M for all x ∈ M is ⊥ or ⊤, where L2 is lp (fun _ : ℕ => ℂ) 2. ISP: for every H : Type that is a complete, separable complex inner product space and not finite-dimensional, every T : H →L[ℂ] H has a closed Submodule M with M ≠ ⊥, M ≠ ⊤ and T-invariant. HilbertSpaceForm: some such H carries an operator whose closed invariant subspaces are only ⊥ and ⊤. Solution.lean proves OnL2, ¬ISP (from OnL2, with lemmas that ℓ² is separable and infinite-dimensional) and HilbertSpaceForm. Against the paper’s Theorem 1.1 and the problem as usually stated, we found no gap. Two details: the paper’s bound ‖T‖ ≤ 1 is not part of the statement (it is not needed), and H ranges over Lean’s lowest universe, which makes ISP weaker and so its negation, if anything, stronger. The definitions underneath are Mathlib’s. <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/DEVIATIONS.md">DEVIATIONS.md</a> lists proof-route differences (R1–R7: for example, µ in Lemma 3.2(b) comes from a finite subcover, the Fibers count is folded into one inequality, and the Limit step ends with 2δ_N) and differences of form (F1–F5: ℓ² is built from nested orthonormal bases, T is the strong limit of the T_m extended by zero, the extended operators are not built, the proof runs against an abstract record Tower, and “Nothing extra is claimed”). We did not read the proofs.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd>A five-page <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/paper.pdf">paper</a> (byline “Claude, Anthropic”; LaTeX source included) and its Lean 4 formalization in <a href="https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces">anthropics/formal-math, folder isp-hilbert-spaces</a>, added by <a href="https://github.com/anthropics/formal-math/pull/72">pull request #72</a>: opened 18:10 UTC and merged 18:16:58 UTC on December 2, 2026 (10:17 PST). Its one commit, 9d13dac, has “Claude” as author (authored 17:38 UTC); merge commit 6bb031d. The <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/README.md">README</a>: “The result was discovered by an internal Claude research model”; the Lean was written by such a model as well, and “Anthropic researchers read and confirmed the paper’s argument”. The paper’s AI usage statement dates the proof to November 14, 2026, inside Claude Tag.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>On Hexagon</dt>
+    <dd><a href="https://hexagonmath.org/2612.00240v1">hexagon:2612.00240v1</a> (December 2, 2026; CC BY 4.0), “Contributed by Anthropic”, labelled primarily AI-generated text, with human understanding of all parts. Its provenance note is not signed; it says “I worked through the proof by hand on paper.” and that some parts of the construction are not intuitive to its writer, who is confident in them thanks to the Lean and the walk-through (paraphrase).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>On arXiv</dt>
+    <dd>Not found (arXiv searched about 01:20 UTC, December 3, 2026).</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean: Anthropic’s CI</dt>
+    <dd>16 Lean files, 3,753 lines (our text count; Minimal/ has 11 files, 3,640 lines), Lean v4.34.1, Mathlib v4.34.1 (d13f23b7). Only Challenge.lean contains sorry (by design: it states the three theorems for Comparator); we found no axiom declarations or native_decide. The pull request’s own <a href="https://github.com/anthropics/formal-math/actions/runs/46938027369">CI run</a> started after the merge and was cancelled. The <a href="https://github.com/anthropics/formal-math/actions/runs/46938503872">run on the merge commit</a> passed: job “verify (isp-hilbert-spaces)” built the project (no sorry outside Challenge.lean; the main theorems depend only on propext, Classical.choice and Quot.sound), then Comparator compared Solution.lean with Challenge.lean and printed “nanoda kernel accepts the solution”, “Lean default kernel accepts the solution” and “Your solution is okay!” at 18:28 UTC. We read the log; we did not build or run the Lean proof. The paper adds that two other kernel-export checkers, con-leche and con-ron, accepted the main theorems; that is not in the CI log. No formalization.yaml; not listed as submitted to Palomar.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Human check</dt>
+    <dd>Anthropic researchers read and confirmed the argument and worked with Claude on the presentation (README; paper, AI usage statement). They are not named. This is the developer’s own check, not an independent review.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert response</dt>
+    <dd>None found as of about 17:20 PST, December 2, 2026 (01:20 UTC, December 3): nothing from Terence Tao (blog, Mathstodon), Mathstodon tags, the Lean Zulip (two passing comments, none from an identified expert), Bluesky, Hacker News (three submissions; anonymous comments, none from an identified expert), MathOverflow (one comment pointing to the claim under the 2023 Enflo question), or the news coverage so far (small tech blogs and aggregators, none quoting an identified expert). Wikipedia editors reverted an edit calling the problem disproved, noting that neither the paper nor the Lean has been verified by experts (paraphrase).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Anthropic’s announcement</dt>
+    <dd>No post on anthropic.com found (about 17:20 PST, December 2, 2026 (01:20 UTC, December 3)). The news spread on X through third-party accounts; we did not read X and do not cite it.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked about 17:20 PST, December 2, 2026 (01:20 UTC, December 3). Not built or run by us.</p>
+<p>This is a Specials episode. AN03, AN08, AN10 and AN11 covered earlier Claude claims from the same repository, and episode 293, the OpenAI construction this paper drew on. If it holds, the invariant subspace problem on Hilbert space has a negative answer: an operator on ℓ² under which every nonzero vector, pushed around, comes close to everything. Found by a Claude model, checked in Lean by machine, confirmed by Anthropic’s own researchers, and still waiting for independent experts. Once more: Anthropic makes Claude, which helps make this series. See <a href="../an08-vp-vnp-lean/">AN08</a>, <a href="../an10-module-lattices-quantum-galactic/">AN10</a>, <a href="../an11-lattice-reductions-foundations/">AN11</a> and <a href="../293-hyperinvariant-subspaces/">293</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: the rotation by 90° has characteristic polynomial x² + 1, so no real eigenvector; over ℂ, (1, −i) is an eigenvector with eigenvalue i.</li>
+  <li>Ours: the shift e1 → e2 → e3 → e4 → 0 on ℂ⁴; for 2,000 random integer vectors, the subspace each generates is the tail that starts at its first nonzero entry, and all four tails occur: with {0}, a chain of five (exact arithmetic).</li>
+  <li>Ours: two copies of that shift; every line in the span of the two last basis vectors is invariant, so there are infinitely many. A toy coupling of size 1/100 (not the paper’s formula) turns the two chains of four into one chain of eight.</li>
+  <li>Ours, from the paper’s Lemmas 3.1 and 3.2 and Section 4: at level 1 (d = 1) the multipliers are (−1, 0, 1), so K₁ = ℂ³, and T₁ is ετ₁ times the shift, with τ₁ ≤ 1/192 (from 24·L₀·τ₁ ≤ 1/8 with L₀ = 1) and ε ≤ 1.</li>
+  <li>Ours: Lemma 3.1 at d = 3 with τ = 1/2 (an illustration) gives ν = 24, g = 1 + z²/24, |λ| ≈ 0.2041, D = 55. With τ₂ = 1/384, the largest Section 4 allows, the proof’s recipe gives ν = 169,869,312, D₂ = 339,738,631 and dim K₂ = 1,019,215,893 (the Lean uses a different D; DEVIATIONS.md, R1).</li>
+  <li>Ours: under the shift on ℓ², sequences starting with three zeros stay so; so do sequences whose power series vanishes at 1/2 (checked on a window of 12 entries).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>Claude (Anthropic), <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/paper.pdf">A counterexample to the invariant subspace problem on ℓ²</a> (5 pages; December 2026); also <a href="https://hexagonmath.org/2612.00240v1">hexagon:2612.00240v1</a>.</li>
+  <li>The Lean 4 formalization: <a href="https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces">github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces</a> (Apache License 2.0; <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/README.md">README</a>; <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/Statement.lean">Statement.lean</a>; <a href="https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/DEVIATIONS.md">DEVIATIONS.md</a>; <a href="https://github.com/anthropics/formal-math/pull/72">pull request #72</a>; <a href="https://github.com/anthropics/formal-math/actions/runs/46938503872">CI run 46938503872</a>).</li>
+  <li>Background the paper cites: N. Aronszajn and K. T. Smith (Ann. of Math. 1954, cited by us, not the paper); V. I. Lomonosov (1973); P. Enflo (Acta Math. 1987); C. J. Read (Bull. London Math. Soc. 1984, 1985); S. A. Argyros and R. G. Haydon (Acta Math. 2011); H. Radjavi and P. Rosenthal, Invariant subspaces (2003); I. Chalendar and J. R. Partington, Modern approaches to the invariant-subspace problem (2011).</li>
+  <li>The 2023 preprints: <a href="https://arxiv.org/abs/2305.15442">P. H. Enflo</a>; <a href="https://arxiv.org/abs/2307.08176">C. W. Neville</a>.</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Anthropic beyond using its product Claude.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AN12. Before we start: Anthropic makes Claude, which helps make this series. This claim is Anthropic’s own, and its paper is credited to Claude, so we hold it to the same standards as any lab’s, using only public sources. On December 2, 2026, Anthropic added a five-page paper and a Lean proof to its formal-math repository. The byline reads: Claude, Anthropic. The claim: an operator on the Hilbert space ℓ² that leaves no closed subspace in place, except the two trivial ones. That would settle the invariant subspace problem, with the answer no. The README says an internal Claude research model found the result and also wrote the Lean, and that Anthropic researchers read and confirmed the paper’s argument. The news spread fast. One post on X, from an account not connected to Anthropic, called the problem open since the 1930s. We will check that too. First, what is an invariant subspace? An operator moves vectors: picture arrows sending each vector somewhere new. A subspace is invariant if nothing in it ever leaves, like a plane the arrows never point out of. In finite dimensions, over the complex numbers, a nontrivial one always exists. Rotate the plane by 90 degrees, and every real line moves. But over the complex numbers, the vector (1, −i), is just multiplied by i. It is an eigenvector, and its line stays put. In infinite dimensions, eigenvectors can disappear. The shift on ℓ² moves every entry one place along. It has no eigenvector at all, yet many invariant subspaces, such as all sequences that start with three zeros. Here is the key idea. Take any nonzero vector, and everything that polynomials in the operator make from it. The closure of all that is always invariant. So an operator has no nontrivial closed invariant subspace exactly when every nonzero vector, pushed around, comes close to everything. In a nonseparable space that cannot happen, so the problem asks about separable, infinite-dimensional, complex Hilbert space, which is ℓ² in disguise. Where does the question come from? It is usually traced to John von Neumann, credited with an unpublished proof, dated to the mid-1930s, that compact operators on Hilbert space have invariant subspaces. Aronszajn and Smith published that case in 1954, for Banach spaces too. So open since the 1930s is a rough dating; some accounts say the mid-twentieth century. More cases followed: Bernstein and Robinson in 1966, using nonstandard analysis, and Lomonosov in 1973, for every operator that commutes with a nonzero compact one. Normal and subnormal operators have them too. On general Banach spaces the answer turned out to be no. Enflo presented a counterexample in 1976, published in 1987, and Read built others, including one on ℓ¹. In 2011, Argyros and Haydon found a Banach space where every operator has one. But for Hilbert space, the problem stayed open.</p>
+<h3><span class="t num">3:16</span>The claim</h3>
+<p>The claim. The paper is five pages long. Its Theorem 1.1: on ℓ² there is a bounded operator T such that the only closed subspaces T maps into themselves are zero and all of ℓ². Its norm is at most one. Every separable, infinite-dimensional complex Hilbert space is a copy of ℓ², so this would answer the problem: no. What is not claimed? A formula you can write down for T: the recipe makes choices whose sizes are only shown to exist. Nothing is said about its spectrum, and the classes of operators known to have invariant subspaces are untouched. And there is a clash. In 2023, Enflo and, separately, Neville posted preprints claiming the opposite answer: that every operator does have one. Neither is published in a journal as far as we found, and in 2023, a MathOverflow commenter reported that specialists he met were not convinced by Enflo’s. The new paper cites both. If it holds, both are wrong.</p>
+<h3><span class="t num">4:18</span>How the construction works</h3>
+<p>How is T built? Start with a block: an operator on a small space that walks a vector e to te, t²e, and so on, down to zero. Its invariant subspaces are only the tails of this chain. In our four-dimensional example, every nonzero vector generates one of four tails: with zero, five subspaces in a row. Few, but not none. Now line up many copies of the block, and let it act in every copy. That has far more invariant subspaces: with two copies, a whole family of invariant lines. So the paper perturbs it slightly. A small coupling, of size at most τ, glues the copies into one longer block with a single cyclic vector. In our toy, a link of size 1/100 turns two chains of four into one chain of eight. The old space sits inside the new one, as its first copy plus its last, over √2. Then repeat. Start from the complex numbers and the zero operator. By the paper’s recipe, level one is three slots, with a shift of size at most 1/192. The spaces grow fast: by our arithmetic from the proof’s recipe, level two already has over a billion dimensions. Together they fill ℓ², and since each new perturbation is at most τ, and τ at least halves each step, the operators converge in norm to T, of norm at most one. Why can T have no invariant subspace? Suppose it had one, M. Take a unit vector ξ inside M, and a unit vector ζ perpendicular to M. Every polynomial in T keeps ξ inside M, so its image always stays perpendicular to ζ. The construction is built to make that impossible. Two properties of each step do the work. Reach: polynomials in the new block can carry weight in the first copy over to the last copy, with a guaranteed margin, µ. Split: they can act on the first and the last copy almost independently, up to an error proportional to τ. Going down the levels, the copies form a tree. Averaging over its paths, at least half of them give the margin, and Split lets a single polynomial in T serve all the paths at once. Every later perturbation was chosen tiny compared with the earlier margins, so the errors add up to at most a quarter of µ. So some polynomial pushes ξ to overlap ζ by at least µ/4, minus an error that shrinks to zero: a contradiction. The paper says Claude took inspiration from a survey’s summary of OpenAI’s October construction for the hyperinvariant subspace problem, our episode 293, which also uses blocks whose invariant subspaces form chains. That construction separates its blocks with projections that commute with the operator. A counterexample cannot have those, so here the copies are coupled instead.</p>
+<h3><span class="t num">7:04</span>What the Lean states</h3>
+<p>What does the Lean actually state? Statement.lean, 38 lines, imports only Mathlib. OnL2 says: there is a continuous linear map T on ℓ², the square-summable complex sequences, such that every closed subspace that T maps into itself is zero or everything. ISP is the problem as usually posed: for every complete, separable, infinite-dimensional complex inner product space, every such map has a closed invariant subspace other than zero and the whole space. The proof shows that this fails, using ℓ². A third form says some such space carries such an operator. We compared these, as text, with the paper’s Theorem 1.1 and the standard formulation, and they match. Continuous here means bounded, and the spaces range over Lean’s lowest universe, which does not weaken the negation. The README itself warns that no machine checks whether the statement says what the paper says. A deviations file lists where the Lean departs from the paper’s route. For example, it never builds the extended operators; it places the finite spaces in ℓ² with nested orthonormal bases, gets T as a strong limit, and one error term comes out doubled. It says nothing extra is claimed.</p>
+<h3><span class="t num">8:23</span>Where it stands</h3>
+<p>Where it stands, on the afternoon of December 2, Pacific time. The paper and the Lean are public, in pull request #72, merged at 10:17 in the morning, Pacific. The paper is also on Hexagon, contributed by Anthropic, with an unsigned provenance note saying the proof was worked through by hand. We did not find it on arXiv. It is not peer reviewed. The Lean has 16 files, 3,753 lines by our count, with sorry only in the challenge file. The pull request was merged before its own check even started; that run was then cancelled. The check on the merge passed at 10:28: the full build, then Comparator, with Lean’s kernel and the independent kernel nanoda accepting, from the three standard axioms. We read the log; we did not build or run the Lean proof. The human check is by Anthropic’s own researchers, who read and confirmed the argument. That counts, but it is not independent review. Expert response: none yet. We found no comment from operator theorists, from Terence Tao, or from the Lean community, and no press coverage beyond aggregators and small tech blogs; a Wikipedia editor toned down an edit calling the problem disproved. And no announcement on anthropic.com. This is a Specials episode. AN03, AN08, AN10 and AN11 covered earlier Claude claims from the same repository, and episode 293, the OpenAI construction this paper drew on. If it holds, the invariant subspace problem on Hilbert space has a negative answer: an operator on ℓ² under which every nonzero vector, pushed around, comes close to everything. Found by a Claude model, checked in Lean by machine, confirmed by Anthropic’s own researchers, and still waiting for independent experts. Once more: Anthropic makes Claude, which helps make this series.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AN12%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
