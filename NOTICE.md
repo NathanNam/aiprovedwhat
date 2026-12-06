@@ -13,7 +13,9 @@ Axiom Math (https://github.com/AxiomMath), PSI
 (https://github.com/physical-superintelligence/oqp-batch-2026), Anthropic
 (https://github.com/anthropics/fermats-last-theorem,
 https://github.com/anthropics/formal-math) and Google
-(https://github.com/google-research/google-research/tree/master/cogentic_research_papers),
+(https://github.com/google-research/google-research/tree/master/cogentic_research_papers
+and https://github.com/google-deepmind/formal-papers with its formal-papers-<period>
+repositories),
 plus the preprints on Hexagon and
 arXiv linked from each page. They belong to their authors and are linked, not
 copied.
