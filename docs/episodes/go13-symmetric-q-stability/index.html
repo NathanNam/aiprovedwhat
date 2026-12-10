@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.78 billion lines of Lean? Google’s symmetric q-stability proof, checked in 30 pieces | AI Proved What?</title>
+<meta name="description" content="A signed Google paper claims Lei Yu’s symmetric q-stability conjecture for balanced Boolean functions, for every q from 1/2 to 9, with a 1.78-billion-line Lean proof checked in 30 separate runs; the single-term join was not run; a concurrent paper proves the q = 1/2 case; not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/go13-symmetric-q-stability/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="1.78 billion lines of Lean?">
+<meta property="og:description" content="A signed Google paper claims Lei Yu’s symmetric q-stability conjecture for balanced Boolean functions, for every q from 1/2 to 9, with a 1.78-billion-line Lean proof checked in 30 separate runs; the single-term join was not run; a concurrent paper proves the q = 1/2 case; not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/go13-symmetric-q-stability/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/go13-symmetric-q-stability/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="GO13: 1.78 billion lines of Lean? The exponent axis with the proved range from 1/2 to 9, and the 30 check runs: a backbone, 29 slabs, and a dashed single-term join that was not run.">
+<meta name="twitter:image:alt" content="GO13: 1.78 billion lines of Lean? The exponent axis with the proved range from 1/2 to 9, and the 30 check runs: a backbone, 29 slabs, and a dashed single-term join that was not run.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">Special GO13 (outside OpenAI’s math catalogue; a signed arXiv paper by Google researchers, not one of Google’s Cogentic papers; related <a href="../119-courtade-kumar-hellinger-conjectures/">119</a>, <a href="../go07-hadwiger-covering-3d/">GO07</a>), December 2026</p>
+<h1>1.78 billion lines of Lean?</h1>
+<p class="subtitle">Three Google researchers claim Lei Yu’s symmetric q-stability conjecture for balanced Boolean functions, for every exponent q from 1/2 to 9, with a Lean proof of about 1.78 billion lines, most of it machine-generated certificates. Per the paper, the results came from extensive use of Gemini 4 models. The Lean was checked by the authors in 30 separate runs joined by a script; the single-term join was not run. A concurrent paper proves the q = 1/2 case. Not peer reviewed; not built or run by us.</p>
+<p>AI Proved What? is independent and not affiliated with Google.</p>
+
+<div class="player" data-youtube="IvASBjawowg" data-title="GO13: Google’s q-stability proof">
+  <a href="https://youtu.be/IvASBjawowg">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play GO13: 1.78 billion lines of Lean? The exponent axis with the proved range from 1/2 to 9, and the 30 check runs: a backbone, 29 slabs, and a dashed single-term join that was not run.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">9:24. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/IvASBjawowg?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/IvASBjawowg?t=178" data-t="178"><span class="t">2:58</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/IvASBjawowg?t=295" data-t="295"><span class="t">4:55</span><span>How it was found and checked</span></a></li>
+  <li><a href="https://youtu.be/IvASBjawowg?t=496" data-t="496"><span class="t">8:16</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="claim">
+<h2 id="claim">The question, in plain words</h2>
+<p>This is GO13. On December 7, 2026, three researchers at Google, Adel Javanmard, Vahab Mirrokni and David Woodruff, posted a 94-page paper to arXiv. It claims to prove a conjecture about noisy yes-or-no rules, for every exponent q from 1/2 to 9. Two days later they released the Lean proof: more than 656,000 files, about 1.78 billion lines. Soon after, a post on X called it the craziest math proof ever, and said there was nothing left to prove. The paper says its results came from extensive use of Google’s Gemini 4 models. It is signed by its three authors, like GO07, and it is not one of Google’s Cogentic papers. So what is proved, how was it checked, and what is left?</p>
+<p>Start with some random bits, each plus or minus one. Make a noisy copy: each bit stays the same with probability (1 + ρ)/2, and flips otherwise. ρ is the correlation; at ρ = 1/2, a bit flips 1 time in 4. Now take a balanced rule g, which says yes on exactly half of all inputs. Given the original bits, how likely is g to say yes on the noisy copy? That probability, written T_ρ g, is a soft score between zero and one. A dictator, which just reads the first bit, always scores 1/4 or 3/4. Majority of three bits is sometimes surer, at about 84%, and sometimes less sure, at about 66%. Which rule keeps its scores closest to a confident zero or one? The measure: average the score to the power q, plus one minus the score to the power q. For q above 1, a larger average means more decisive; for q below 1, a smaller one does.</p>
+<p>Lei Yu conjectured, in a 2024 preprint since accepted by the Annals of Applied Probability, that among balanced rules the dictator and its mirror image, the anti-dictator, are the best, at q = 1/2 and for every q from 1 to 9, at every correlation. Why those ends? Below 1/2, majorities of many bits beat the dictator when the noise is small, as the paper recalls. And Mossel and O’Donnell observed in 2005 that at q = 10, majority of three already wins. As q goes to 1, the question becomes the balanced case of the Courtade–Kumar conjecture, which we met in episode 119. By this paper’s account, two ranges were still open: from 1/2 to 7/8, and from 5 to 9, five being Yu’s record from 2023. Here is our own small check, at ρ = 1/2. At q = 9, majority of three scores about 5% below the dictator. At q = 10, about 1% above it. Among all balanced rules on up to four bits, we found none that beats the dictator at q = 9, and some that do at ten. An illustration, not a proof.</p>
+</section>
+
+<section aria-labelledby="new">
+<h2 id="new">The claim</h2>
+<p>The claim. One arXiv paper, 94 pages, in information theory. Theorem 1.1: at q = 1/2, for any number of bits and every correlation from 0 to 1, the dictator gives the smallest average, and for correlations strictly between zero and one, only dictators and anti-dictators reach it. Theorem 1.3: the same at q = 9, where the dictator gives the largest. Both extend to rules whose values lie anywhere between zero and one. Then Corollary 3.6. An interpolation property from earlier work, by Barnes and Özgür and by Yu, turns the two ends into everything in between. So the conjecture holds for every q from 1/2 to 9, except one itself, where the limit gives balanced Courtade–Kumar. There is also a result for unbalanced rules, but only at high correlation, 9/10 and above.</p>
+<p>Precisely (arXiv v1): Theorem 1.1, for n ≥ 1, ρ ∈ [0, 1] and balanced g: {−1, 1}ⁿ → {0, 1}, E[√(T<sub>ρ</sub>g) + √(1 − T<sub>ρ</sub>g)] ≥ √((1 − ρ)/2) + √((1 + ρ)/2), with equality for 0 &lt; ρ &lt; 1 only for dictators and anti-dictators; Theorem 1.2 extends it to ρ ∈ [−1, 1] and [0, 1]-valued g; Theorem 1.3, for balanced [0, 1]-valued g and ρ ∈ [−1, 1], E[(T<sub>ρ</sub>g)⁹ + (1 − T<sub>ρ</sub>g)⁹] ≤ d⁹ + (1 − d)⁹ with d = (1 − |ρ|)/2, same equality cases; Corollary 3.6 for all q ∈ [1/2, 1) ∪ (1, 9] and the balanced Courtade–Kumar inequality.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What it doesn’t claim</h2>
+<p>What is not claimed. Nothing below 1/2, where dictators are known to lose. Nothing above 9: at ten dictators lose, and the exponents between 9 and 10 are not covered. The paper puts the point where majority of three first wins at 9.862 or below; our computation agrees, at about 9.86. For unbalanced rules, the one-half version is left open below 9/10, a conjecture in the paper itself. And there is no peer review yet. So nothing left to prove goes too far. Yu’s conjecture would be settled, but nearby questions stay open, and the proof awaits review. Nor is the paper alone. On December 8, Jun Chen, Shun Watanabe and Lei Yu, the conjecture’s author, posted their own proof of the one-half case, built on OpenAI’s Hellinger preprint from episode 119, with ChatGPT’s help. They call the Google paper concurrent work, and say they had completed their proofs before it appeared. So far, only the Google paper claims the q = 9 end.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd><a href="https://arxiv.org/abs/2612.11578">arXiv:2612.11578</a> (cs.IT; math.PR), v1 Monday, December 7, 2026, 17:54 UTC, 94 pages. The Lean: <a href="https://github.com/google-research/symmetric-q-stability-lean">google-research/symmetric-q-stability-lean</a> (created December 4; Apache 2.0; “not an officially supported Google product”), commits by David P. Woodruff from December 5 to <a href="https://github.com/google-research/symmetric-q-stability-lean/tree/d891d0d">d891d0d</a> (December 9); <a href="https://github.com/google-research/symmetric-q-stability-lean/releases/tag/v1.0.0">release v1.0.0</a>, published December 9, 20:44 UTC: the full source as 22 archive parts (42 GiB compressed), the cross-check bundles and checksums.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer review</dt>
+    <dd>None yet; no journal reference.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>The Lean</dt>
+    <dd>Per the README and the paper’s Appendix L: a clean rebuild of all 656,221 files (completed December 6) and the trust gate <code>YuQ9/Gate.lean</code> in 30 separate runs, the backbone and each of the 29 middle slabs, every run with 0 errors and only Lean’s three standard axioms (235,382,276 kernel constants inspected in total; peak memory 103.0 GiB; 20.56 hours). The backbone theorem derives the 13 statements of <code>YuQ9/Spec.lean</code> from 29 slab hypotheses; each slab run proves one as a closed theorem; a script (<code>BUILD/check_assembly.py</code>) checks that the statements agree. The single-term step “has not been elaborated”: one Lean process would need more than 220 GiB. Lemma 3.8, Proposition A.1 and Theorem 3.10 (the unbalanced result) are pen-and-paper; cited results are not formalized. Zero GitHub Actions runs; no outside build reported (17 of the 22 archive parts had never been downloaded, by GitHub’s counter, at 16:40 PST; by about 23:30 PST every part had been downloaded at least 4 times, still with no outside build reported). Read as text by us; not built or run by us.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Human check</dt>
+    <dd>The authors’ own: per the Statement on AI Use (pages 41–42) they directed the research program and proof architecture, inspected the two statement files, reviewed Sections 1–3 and Appendix A, and “take full responsibility”.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Independent check</dt>
+    <dd>None found. A concurrent paper, <a href="https://arxiv.org/abs/2612.13118">arXiv:2612.13118</a> (December 8) by Jun Chen, Shun Watanabe and Lei Yu, proves the q = 1/2 case independently (a second proof, not a check of this one).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert response</dt>
+    <dd>None found as of about 17:00 PST, December 9, 2026: nothing on Gil Kalai’s, Terence Tao’s (blog and Mathstodon) or Scott Aaronson’s blogs, the Xena blog, or the Lean Zulip archive; one news-tracker GitHub issue and one news-aggregator story (WorldAttention, sourced to an X post) summarizing the release. Bluesky, Reddit and Mathstodon search were not readable without login; X was not checked except for one post seen in a screenshot (below). Rechecked about 23:30 PST, December 9: a Hacker News post (21:40 PST) linking the repository had only the poster’s own comment; still no expert response found.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Google’s announcement</dt>
+    <dd>None found on the Google Research, Google DeepMind or Antigravity blogs as of about 17:00 PST, December 9, 2026.</dd>
+  </div>
+</dl>
+<p class="ledger-note"><b>Online claims, checked against the paper.</b> A post on X (December 9, about 13:20 PST, seen in a screenshot) called it “the craziest math proof ever” and said there was “nothing left to prove”. Right: about 1.78 billion lines; more than 220 GB of memory for a check in one Lean process; Yu’s record of 5 since 2023; false at q = 10. Goes too far: the paper itself says q = 9 leaves no conjectured gap in Yu’s conjecture, but the one-process check has not been run (30 runs joined by a script, per the authors); exponents between 9 and 10 are not covered; the order-1/2 inequality for unbalanced rules below |ρ| = 9/10 is the paper’s own open Conjecture 3.11; some steps are pen-and-paper; and there is no peer review yet.</p>
+<p class="ledger-note">Last checked about 17:00 PST, December 9, 2026. The video was recorded on the afternoon of December 9, Pacific time. Public: the paper since December 7, and the full Lean release since the ninth. Peer review: none yet. The Lean: 30 checking runs, reported by the authors; the final join not run; some steps pen-and-paper; no outside build reported; not built by us. Human check: the authors’ own. Independent check: none found, though a concurrent paper by Chen, Watanabe and Yu proves the one-half case. Expert response: none found, and no Hacker News thread. Google’s announcement: none found.</p>
+<p>This is a Specials episode, the thirteenth from Google. Related: episode 119, OpenAI’s Courtade–Kumar and Hellinger papers, and GO07, another signed paper with a proof found by Gemini. If it holds, Yu’s conjecture is settled for balanced rules on its whole range, with by far the largest Lean proof in our catalogue, and with one last join still waiting for a machine big enough to run it.</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">How it was found and checked</h2>
+<ol class="steps">
+  <li><strong>The proof and the AI.</strong> By the paper’s account, the one-half proof splits the correlation into four overlapping ranges, each with its own argument, from low correlation through a semigroup continuation to a high-correlation induction. The proof at nine first reduces any rule to a monotone one, settles the outer cases with five separate claims, and is left with a box of three parameters. That box is cut into 37 slabs and 276,778 small pieces, and on each piece a numerical certificate, or a direct exclusion, shows the dictator wins. The paper’s Statement on AI Use says the results came from extensive use of Gemini 4 models and /teamwork, a multi-agent tool in Google Antigravity, in four stages: proof discovery, numerical certification and audits, the Lean formalization, and the writing. The authors say they directed the program and the proof architecture, inspected the two Lean statement files, reviewed the first three sections and one appendix, and take full responsibility.</li>
+  <li><strong>The Lean.</strong> 656,221 files, 1.78 billion lines, about 180 GB of text. Almost all of it is machine-generated certificate data, each piece checked by Lean’s kernel. The part not generated by a script, for the proof at nine, is 142 modules, about 138,000 lines. For scale: OpenAI’s Lean for Courtade–Kumar, in episode 119, was under 12,000 lines; DeepMind’s PaperLib, about 80 million. This is 22 times PaperLib. What a human must check, the README says, is two statement files and the Mathlib definitions they use. We read both, as text. They define the cube, the noise, balanced rules and dictators, and state 22 propositions that match Theorems 1.1 to 1.3 and Corollary 3.6, by our reading, plus some intermediate steps. Left out, as the README says: the equality cases of Theorem 1.3 at the two boundary correlations, and the general interpolation property, of which Lean proves only the cases it needs.</li>
+  <li><strong>Thirty runs and a script.</strong> One Lean process holding the whole proof would need more than 220 GiB of memory. So the authors checked it in 30 separate runs: one for the backbone, and one for each of 29 middle slabs. Each run reported zero errors and only Lean’s three standard axioms. The backbone proves the full statement from 29 hypotheses, one per slab, and each slab run proves one of them as a closed theorem. A script checks that the statements match, symbol for symbol. But the last step, plugging the 29 theorems into the backbone as one Lean term, has not been run, the authors say; the files for it are included, for machines with enough memory. So the post was right about the memory, but the check in one go has not happened. The proof was checked in pieces, joined by a script. The one-half side fits inside the backbone run, and the paper reports separate kernel replays of it, by the authors. Some lemmas for the unbalanced result remain pen-and-paper, and so does that result itself. There are no automated builds on GitHub, and we did not build any of it.</li>
+</ol>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: at ρ = 1/2 the dictator’s soft scores are 1/4 and 3/4; three-bit majority’s are 0.84375, 0.65625, 0.34375 and 0.15625.</li>
+  <li>Ours, exact rationals at ρ = 1/2: q = 9: majority of three 0.07116, dictator 0.07509 (94.8%); q = 10: 0.056845 vs 0.056314 (100.9%); q = 1/2: 1.3758 vs 1.3660 (here smaller is better, and the dictator wins).</li>
+  <li>Ours: at q = 10 three-bit majority beats the dictator for ρ between about 0.436 and 0.561; it first beats the dictator at q ≈ 9.8614 (the paper: q* ≤ 9.862).</li>
+  <li>Ours: all 12,870 balanced rules on 4 bits (and all on 1–3 bits) at ρ = 0.3, 0.5, 0.7, 0.9: none beats the dictator at q = 1/2 or q = 9; at q = 10 and ρ = 1/2, 32 do on 4 bits (8 on 3 bits).</li>
+  <li>Line counts for scale: 119, OpenAI’s Lean for the Courtade–Kumar paper, 11,657 lines (our count); GO12, DeepMind’s PaperLib, 79,883,453 (our count); GO13, 1,781,952,636 (the README), about 22 times PaperLib.</li>
+  <li>The 37-slab grid in the video is schematic; the slab counts and the 276,778 pieces are the paper’s (Section 4.11).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>A. Javanmard, V. Mirrokni, D. P. Woodruff, <a href="https://arxiv.org/abs/2612.11578">arXiv:2612.11578</a> (<a href="https://arxiv.org/pdf/2612.11578v1">PDF</a>); Statement on AI Use, pages 41–42; Appendix L, pages 83–94.</li>
+  <li>The Lean (not built or run by us): <a href="https://github.com/google-research/symmetric-q-stability-lean">google-research/symmetric-q-stability-lean</a>: <a href="https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d/README.md">README</a>, <a href="https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d/HOW_TO_VERIFY.md">HOW_TO_VERIFY.md</a>, <a href="https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d/REVIEW_GUIDE.md">REVIEW_GUIDE.md</a>, <a href="https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d/MANUSCRIPT_DEVIATIONS.md">MANUSCRIPT_DEVIATIONS.md</a>, the statement files <a href="https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d/browse/YuHalf/Spec.lean">YuHalf/Spec.lean</a> and <a href="https://github.com/google-research/symmetric-q-stability-lean/blob/d891d0d/browse/YuQ9/Spec.lean">YuQ9/Spec.lean</a>, <a href="https://github.com/google-research/symmetric-q-stability-lean/releases/tag/v1.0.0">release v1.0.0</a>.</li>
+  <li>Concurrent: J. Chen, S. Watanabe, L. Yu, <a href="https://arxiv.org/abs/2612.13118">arXiv:2612.13118</a> (December 8, 2026).</li>
+  <li>The conjecture: L. Yu, <a href="https://arxiv.org/abs/2410.10147">arXiv:2410.10147</a> (Annals of Applied Probability); earlier record up to q = 5: L. Yu, <a href="https://arxiv.org/abs/2104.08740">arXiv:2104.08740</a> (Probability Theory and Related Fields, 2023).</li>
+  <li>Our episodes: <a href="../119-courtade-kumar-hellinger-conjectures/">119</a> (OpenAI’s Courtade–Kumar and Hellinger preprints) and <a href="../go07-hadwiger-covering-3d/">GO07</a> (a signed Google paper with a Gemini-found proof).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Google.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is GO13. On December 7, 2026, three researchers at Google, Adel Javanmard, Vahab Mirrokni and David Woodruff, posted a 94-page paper to arXiv. It claims to prove a conjecture about noisy yes-or-no rules, for every exponent q from 1/2 to 9. Two days later they released the Lean proof: more than 656,000 files, about 1.78 billion lines. Soon after, a post on X called it the craziest math proof ever, and said there was nothing left to prove. The paper says its results came from extensive use of Google’s Gemini 4 models. It is signed by its three authors, like GO07, and it is not one of Google’s Cogentic papers. So what is proved, how was it checked, and what is left? Start with some random bits, each plus or minus one. Make a noisy copy: each bit stays the same with probability (1 + ρ)/2, and flips otherwise. ρ is the correlation; at ρ = 1/2, a bit flips 1 time in 4. Now take a balanced rule g, which says yes on exactly half of all inputs. Given the original bits, how likely is g to say yes on the noisy copy? That probability, written T_ρ g, is a soft score between zero and one. A dictator, which just reads the first bit, always scores 1/4 or 3/4. Majority of three bits is sometimes surer, at about 84%, and sometimes less sure, at about 66%. Which rule keeps its scores closest to a confident zero or one? The measure: average the score to the power q, plus one minus the score to the power q. For q above 1, a larger average means more decisive; for q below 1, a smaller one does. Lei Yu conjectured, in a 2024 preprint since accepted by the Annals of Applied Probability, that among balanced rules the dictator and its mirror image, the anti-dictator, are the best, at q = 1/2 and for every q from 1 to 9, at every correlation. Why those ends? Below 1/2, majorities of many bits beat the dictator when the noise is small, as the paper recalls. And Mossel and O’Donnell observed in 2005 that at q = 10, majority of three already wins. As q goes to 1, the question becomes the balanced case of the Courtade–Kumar conjecture, which we met in episode 119. By this paper’s account, two ranges were still open: from 1/2 to 7/8, and from 5 to 9, five being Yu’s record from 2023. Here is our own small check, at ρ = 1/2. At q = 9, majority of three scores about 5% below the dictator. At q = 10, about 1% above it. Among all balanced rules on up to four bits, we found none that beats the dictator at q = 9, and some that do at ten. An illustration, not a proof.</p>
+<h3><span class="t num">2:58</span>The claim</h3>
+<p>The claim. One arXiv paper, 94 pages, in information theory. Theorem 1.1: at q = 1/2, for any number of bits and every correlation from 0 to 1, the dictator gives the smallest average, and for correlations strictly between zero and one, only dictators and anti-dictators reach it. Theorem 1.3: the same at q = 9, where the dictator gives the largest. Both extend to rules whose values lie anywhere between zero and one. Then Corollary 3.6. An interpolation property from earlier work, by Barnes and Özgür and by Yu, turns the two ends into everything in between. So the conjecture holds for every q from 1/2 to 9, except one itself, where the limit gives balanced Courtade–Kumar. There is also a result for unbalanced rules, but only at high correlation, 9/10 and above. What is not claimed. Nothing below 1/2, where dictators are known to lose. Nothing above 9: at ten dictators lose, and the exponents between 9 and 10 are not covered. The paper puts the point where majority of three first wins at 9.862 or below; our computation agrees, at about 9.86. For unbalanced rules, the one-half version is left open below 9/10, a conjecture in the paper itself. And there is no peer review yet. So nothing left to prove goes too far. Yu’s conjecture would be settled, but nearby questions stay open, and the proof awaits review. Nor is the paper alone. On December 8, Jun Chen, Shun Watanabe and Lei Yu, the conjecture’s author, posted their own proof of the one-half case, built on OpenAI’s Hellinger preprint from episode 119, with ChatGPT’s help. They call the Google paper concurrent work, and say they had completed their proofs before it appeared. So far, only the Google paper claims the q = 9 end.</p>
+<h3><span class="t num">4:55</span>How it was found and checked</h3>
+<p>How does the proof go? By the paper’s account, the one-half proof splits the correlation into four overlapping ranges, each with its own argument, from low correlation through a semigroup continuation to a high-correlation induction. The proof at nine first reduces any rule to a monotone one, settles the outer cases with five separate claims, and is left with a box of three parameters. That box is cut into 37 slabs and 276,778 small pieces, and on each piece a numerical certificate, or a direct exclusion, shows the dictator wins. The paper’s Statement on AI Use says the results came from extensive use of Gemini 4 models and /teamwork, a multi-agent tool in Google Antigravity, in four stages: proof discovery, numerical certification and audits, the Lean formalization, and the writing. The authors say they directed the program and the proof architecture, inspected the two Lean statement files, reviewed the first three sections and one appendix, and take full responsibility. Now the Lean: 656,221 files, 1.78 billion lines, about 180 GB of text. Almost all of it is machine-generated certificate data, each piece checked by Lean’s kernel. The part not generated by a script, for the proof at nine, is 142 modules, about 138,000 lines. For scale: OpenAI’s Lean for Courtade–Kumar, in episode 119, was under 12,000 lines; DeepMind’s PaperLib, about 80 million. This is 22 times PaperLib. What a human must check, the README says, is two statement files and the Mathlib definitions they use. We read both, as text. They define the cube, the noise, balanced rules and dictators, and state 22 propositions that match Theorems 1.1 to 1.3 and Corollary 3.6, by our reading, plus some intermediate steps. Left out, as the README says: the equality cases of Theorem 1.3 at the two boundary correlations, and the general interpolation property, of which Lean proves only the cases it needs. Here is the key detail. One Lean process holding the whole proof would need more than 220 GiB of memory. So the authors checked it in 30 separate runs: one for the backbone, and one for each of 29 middle slabs. Each run reported zero errors and only Lean’s three standard axioms. The backbone proves the full statement from 29 hypotheses, one per slab, and each slab run proves one of them as a closed theorem. A script checks that the statements match, symbol for symbol. But the last step, plugging the 29 theorems into the backbone as one Lean term, has not been run, the authors say; the files for it are included, for machines with enough memory. So the post was right about the memory, but the check in one go has not happened. The proof was checked in pieces, joined by a script. The one-half side fits inside the backbone run, and the paper reports separate kernel replays of it, by the authors. Some lemmas for the unbalanced result remain pen-and-paper, and so does that result itself. There are no automated builds on GitHub, and we did not build any of it.</p>
+<h3><span class="t num">8:16</span>Where it stands</h3>
+<p>Where this claim stands, on the afternoon of December 9, Pacific time. Public: the paper since December 7, and the full Lean release since the ninth. Peer review: none yet. The Lean: 30 checking runs, reported by the authors; the final join not run; some steps pen-and-paper; no outside build reported; not built by us. Human check: the authors’ own. Independent check: none found, though a concurrent paper by Chen, Watanabe and Yu proves the one-half case. Expert response: none found, and no Hacker News thread. Google’s announcement: none found. This is a Specials episode, the thirteenth from Google. Related: episode 119, OpenAI’s Courtade–Kumar and Hellinger papers, and GO07, another signed paper with a proof found by Gemini. If it holds, Yu’s conjecture is settled for balanced rules on its whole range, with by far the largest Lean proof in our catalogue, and with one last join still waiting for a machine big enough to run it.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=GO13%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
