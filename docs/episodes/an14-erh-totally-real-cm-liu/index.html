@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Extended Riemann Hypothesis in Lean, with no axioms? Liu’s proof | AI Proved What?</title>
+<meta name="description" content="Baiying Liu’s paper claims the Extended Riemann Hypothesis for every totally real and CM field; an AI-generated Lean repository (1.9 million lines) claims it with no literature axioms. CI from the authors’ cache; not peer reviewed; not built or run by us. Anthropic makes Claude, which helps make this series.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/an14-erh-totally-real-cm-liu/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="The Extended Riemann Hypothesis in Lean, with no axioms?">
+<meta property="og:description" content="Baiying Liu’s paper claims the Extended Riemann Hypothesis for every totally real and CM field; an AI-generated Lean repository (1.9 million lines) claims it with no literature axioms. CI from the authors’ cache; not peer reviewed; not built or run by us. Anthropic makes Claude, which helps make this series.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/an14-erh-totally-real-cm-liu/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/an14-erh-totally-real-cm-liu/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AN14: the Extended Riemann Hypothesis in Lean, with no axioms? A critical strip with zeros on the line one half, and a big purple block of AI-written Lean beside a tiny yellow square for the 49 lines people read.">
+<meta name="twitter:image:alt" content="AN14: the Extended Riemann Hypothesis in Lean, with no axioms? A critical strip with zeros on the line one half, and a big purple block of AI-written Lean beside a tiny yellow square for the 49 lines people read.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AN14 (Specials; a mathematician’s paper and a third-party, AI-generated Lean formalization), December 2026</p>
+<h1>The Extended Riemann Hypothesis in Lean, with no axioms?</h1>
+<p class="subtitle">Baiying Liu’s paper claims the Extended Riemann Hypothesis for the Dedekind zeta function of every totally real and every CM field. An AI-generated Lean repository, developed with Joseph Richey on top of the AN06/AN07 code, now claims it with no theorem from the literature assumed. The same theorem as AX11, where Axiom assumed three. Its public build started from the authors’ own cache; not peer reviewed; not built or run by us.</p>
+
+<div class="player" data-youtube="37Dm41eJUnw" data-title="AN14: the Extended Riemann Hypothesis in Lean?">
+  <a href="https://youtu.be/37Dm41eJUnw">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AN14: the Extended Riemann Hypothesis in Lean, with no axioms? A critical strip with zeros on the line one half, and a big purple block of AI-written Lean beside a tiny yellow square for the 49 lines people read.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">10:12. English captions available. The video loads from YouTube when you press play.</p>
+
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. Claude models helped write both the paper and the Lean code, and the Lean builds on the proof made with Claude in AN06 and AN07; OpenAI’s Codex (GPT-6.2) and Google’s Gemini 4 models were used too. We hold it to the same standards as any other claim, using only public sources. AI Proved What? is independent, not affiliated with Anthropic beyond using its product Claude.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/37Dm41eJUnw?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/37Dm41eJUnw?t=102" data-t="102"><span class="t">1:42</span><span>How we got here</span></a></li>
+  <li><a href="https://youtu.be/37Dm41eJUnw?t=151" data-t="151"><span class="t">2:31</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/37Dm41eJUnw?t=243" data-t="243"><span class="t">4:03</span><span>Three inputs, three routes</span></a></li>
+  <li><a href="https://youtu.be/37Dm41eJUnw?t=300" data-t="300"><span class="t">5:00</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/37Dm41eJUnw?t=370" data-t="370"><span class="t">6:10</span><span>The Lean</span></a></li>
+  <li><a href="https://youtu.be/37Dm41eJUnw?t=474" data-t="474"><span class="t">7:54</span><span>What has been checked</span></a></li>
+  <li><a href="https://youtu.be/37Dm41eJUnw?t=539" data-t="539"><span class="t">8:59</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>This is AN14. Before we start: Anthropic makes Claude, which helps make this series. Claude models helped write the paper and the Lean code here, alongside OpenAI’s Codex and Google’s Gemini 4, and the code builds on the Lean proof made with Claude in AN06 and AN07, through a readable edition first released by Anthropic. So we hold it to the same standards as any other. On December 10, a public Lean repository came to claim a proof of the Extended Riemann Hypothesis for every totally real and every CM number field, assuming no theorem from the literature. Behind it: Baiying Liu, an associate professor at Purdue, and, for the Lean, Joseph Richey, whose GitHub profile says he is a software engineer at Google; the repository credits him by name, not Google.</p>
+<p>The question, briefly. Every number field has a zeta function, named after Dedekind. The Extended Riemann Hypothesis says its nontrivial zeros all lie on the line where the real part is 1/2. A field is totally real if every way of placing it in the complex numbers lands on the real line, like the square root of 2. It is CM if it is totally imaginary and sits, with degree two, over a totally real field, like the field of i. Many fields are neither: the cube root of 2 has one real conjugate and two complex ones. Our example from AX11 is a totally real cubic field of discriminant 148. Our script finds its first zeros on the line, at heights 3.02, 4.88 and 5.95; Liu’s paper uses the same cubic, through its Galois closure, as its example. A few zeros prove nothing about the rest.</p>
+<p>How we got here. In AN06 and AN07, Levent Alpöge, a mathematician at Anthropic, working with Claude, claimed a Lean proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, and outside checks passed. A readable edition is now maintained by the Lean community. On November 27, Liu posted a written account of that proof, about 600 pages long; a longer version followed. On November 29 came Axiom’s conditional Lean proof, AX11, and Liu’s paper, sent to the Hexagon preprint server; it reached arXiv the next day. On November 30, a fork of the community repository formalized his main theorem, with two Brumer–Stark theorems taken as axioms. On December 10, both were replaced by proofs in Lean.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>The claim. The paper, by Liu alone, runs 191 pages in its second arXiv version, of December 3. Theorem one: if a number field is totally real or CM, every zero of its Dedekind zeta function in the critical strip has real part 1/2. Further theorems extend this to some Artin, Hecke and automorphic L-functions. The acknowledgment says OpenAI’s Codex and Claude Opus 5.5 assisted with drafting, checking references, reasoning and auditing. The Hexagon record labels the text a mix of human-written and AI-generated, with only some parts checked and understood by a human. And the proof cites much of its machinery from Liu’s written account of the AN06 proof, also not peer reviewed.</p>
+<p>What is not claimed. Not every number field: the cube root of 2 is outside. Not every Hecke character: the field the character cuts out must itself be totally real or CM, which rules out, for example, mixed signs at the real places. And the Lean covers only theorem one; the rest is on paper. The Lean statement does include old cases. The rationals count as totally real, so it contains the classical Riemann hypothesis, claimed in AN06; and imaginary quadratic fields count as CM, cases already covered by GRH for Dirichlet L-functions. The new cases are non-abelian ones, like our cubic, whose roots’ symmetries do not commute.</p>
+<p>In the paper (v2): Theorem 1.1, the Dedekind zeta functions; Theorem 1.2, Artin L-functions whose splitting field is totally real or CM, and the finite-order Hecke characters whose cyclic field is totally real or CM (with a criterion for when that happens); Theorem 1.3, unitary Hecke characters of ℚ and some unitary Weil representations; Theorem 1.4, standard L-functions of some cuspidal representations obtained by cyclic automorphic induction, in every rank.</p>
+</section>
+
+<section aria-labelledby="routes">
+<h2 id="routes">Three inputs, three routes</h2>
+<p>Here is where the routes differ. Axiom’s proof assumes three theorems. One: the averaged Colmez formula, of Yuan and Zhang. Two: the Brumer–Stark theorem of Dasgupta and Kakde. Three: Brumer–Stark over the integers, by Dasgupta, Kakde, Silliman and Wang, now accepted by the Duke Mathematical Journal. Liu’s paper does not cite the Colmez formula, by our search. At odd primes it uses Wiles’s theorem and an étale formula instead of Dasgupta and Kakde; at the prime two it cites the Duke paper. The Lean chose a third combination: on November 30 it took both Brumer–Stark theorems as axioms, in the special forms it needs; its README says it also reuses parts of Axiom’s code. On December 10, one pull request replaced both by Lean proofs: about 1.1 million new lines, more than half on Hilbert modular forms.</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">How the proof goes</h2>
+<p>How does the proof go, by the paper’s account? First, place the field’s Galois closure inside one fixed CM field, K. That is where the hypothesis enters: for totally real and CM fields, complex conjugation commutes with every symmetry of the closure. For the cube root of 2, our example, it does not, and that field sits inside no CM field. Next, for each large x, pick a prime d between x/2 and x, and build an auxiliary CM field from K, a large cyclotomic field, and the square root of −d. Bound one and the same tuple’s covolume, the size of the lattice its automorphic forms span, twice: from above and from below. Subtracting leaves, after removing a quadratic twist, a one-sided bound on a centered, averaged sum over primes, of size x^(−1/2), up to any small power. A Mellin transform turns that into: no zeros right of 1/2; the functional equation reflects this onto the line. Finally, zeta of K divided by zeta of the original field has no poles, so the original field inherits the result.</p>
+<p>In the paper: Lemma 7.4 (the fixed field K), Lemma 5.1 (the admissible primes d in [x/2, x]), E = K·ℚ(ζ_M, √−d), Theorem 22.1 and Corollary 22.2 (the two covolume bounds on the same tuple), Lemma 25.1 (the subtraction), Section 23 (the Mellin criterion) and Proposition 24.1 (descent, via the Aramata–Brauer theorem). Section 2.5 lists the inputs cited from Liu’s written account of the Dirichlet case.</p>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">The Lean</h2>
+<p>Now the Lean. At the merge, by our count, it has 5,573 files and about 1.89 million lines; the pull request’s own table counts 1.45 million substantive lines. Who wrote it? Per the pull requests: Gemini 4 Neon and Hydrogen and Claude Opus 5.5, at first through a pre-release of Google’s Antigravity harness, and for the last pull request also Claude Fable 5.2. The last pull request labels the Lean code itself: AI generated, AI reviewed. Richey wrote, in the first formalization pull request, that he reviewed and understood the top-level statements but had not reviewed any of the Lean code. The last one says the build is still a bit of a mess, but it does build.</p>
+<p>So why trust a proof no person has reviewed? If Lean’s kernel accepts it, with only Lean’s three standard axioms, what remains to check is the statement. Here that is 49 lines in three files, which we read. The statement: there is a function, differentiable except at one, equal to the Dedekind zeta function where the real part exceeds one, whose zeros with positive real part, other than one, all have real part 1/2; for every totally real and every CM field, with Mathlib’s standard definitions. Mathlib does not yet continue the Dedekind zeta function, hence: there is a function. The continuation is unique, so this is no loophole, and leaving out real parts of zero or less drops only trivial zeros. By our reading, it says what is claimed. Our text search found no sorry outside the challenge file, no axiom declarations, and no native_decide.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<p>What has been checked? The repository’s automated build passed on the merged commit. But not from scratch: it first unpacked a 3.4-gigabyte archive of compiled files, uploaded by the authors, then compiled just one module. The configuration is ready for Comparator, which compares the statements, checks the axioms, and has two kernels, Lean’s own and nanoda, re-check the proof; we found no published run. An outside contributor, also working with AI models including Claude, is re-checking modules one by one with Lean’s standalone checker. Before the big merge, 60 modules stopped with a deep recursion error; they see no reason to think those proofs wrong, but the code cannot currently be re-checked this way. That issue is open. On the big pull request, at an earlier commit, they report the build and axiom check pass; of the first 3,092 modules, none rejected and 15 undecided, with the 60 problem modules not yet reached. We have not checked these reports, and we did not build or run the Lean.</p>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Public</dt>
+    <dd>The paper: <a href="https://arxiv.org/abs/2612.00545">arXiv:2612.00545</a> by Baiying Liu (associate professor at Purdue, per <a href="https://www.math.purdue.edu/~liu2053/">his page</a>), v1 November 30, 2026 (190 pages, then titled “On the Generalized Riemann Hypothesis …”), v2 December 3 (191 pages, revised for the new version of the Dasgupta–Kakde–Silliman–Wang paper); first sent to Hexagon on November 29 (<a href="https://hexagonmath.org/abs/2611.01371">Hexagon 2611.01371</a>, version 3 of December 1, 188 pages, labelled “A mix of human-written and AI-generated text” and “Human understanding: some parts”). The Lean: <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM">liubaiying101/extended-riemann-hypothesis-totally-real-CM</a>, a GitHub fork of the Lean community’s riemann-hypothesis repository (the readable edition of Alpöge’s proof, AN06/AN07), created November 30, “Developed in collaboration with Joseph Richey” (<a href="https://github.com/josephlr">GitHub profile</a>: software engineer at Google; we know of no involvement by Google itself). <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/pull/2">Pull request #2</a> (merged November 30) formalized the main theorem with two Brumer–Stark axioms; <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/pull/12">pull request #12</a>, merged December 10, 11:10 UTC (03:10 PST), replaced both by Lean proofs.</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No. The paper also cites much of its machinery from Liu’s own written account of the AN06 proof (<a href="https://arxiv.org/abs/2611.38136">arXiv:2611.38136</a>, 698 pages, v2 December 1), itself not peer reviewed.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean: what it states (our reading)</dt>
+    <dd>The trust boundary is three files, 49 lines: <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/blob/889f4624b950124dab9523ecdc195ba4b8fe76d6/Challenge.lean">Challenge.lean</a> (12 lines; imports only Statements), <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/blob/889f4624b950124dab9523ecdc195ba4b8fe76d6/src/Statements.lean">src/Statements.lean</a> (22 lines; imports only Mathlib) and <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/blob/889f4624b950124dab9523ecdc195ba4b8fe76d6/comparator.json">comparator.json</a> (15 lines; permitted axioms propext, Quot.sound, Classical.choice; nanoda enabled). For a number field K, DedekindZetaZerosOnLine K says: there is a function f on ℂ, complex-differentiable away from 1, equal to Mathlib’s NumberField.dedekindZeta K wherever Re s &gt; 1, such that every zero s ≠ 1 of f with Re s &gt; 0 has Re s = 1/2. The two theorems assert this for every totally real field and every CM field, with Mathlib’s IsTotallyReal (all infinite places real) and IsCMField (totally complex and quadratic over the maximal real subfield). Mathlib’s dedekindZeta is the Dirichlet series only, hence the “there is f”; such a continuation is unique by the identity theorem, so it is not a loophole. Leaving out Re s ≤ 0 drops only the trivial zeros. By our reading the statement is the Extended Riemann Hypothesis for these fields, nothing more or less. It includes old cases: ℚ (the Riemann hypothesis, as in AN06) and imaginary quadratic fields (from GRH for Dirichlet L-functions); the new cases are non-abelian fields such as the cubic of discriminant 148.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean: size and authorship</dt>
+    <dd>Our count at the merge (889f462): 5,573 Lean files, 1,888,906 lines (src/Lib 5,249 files; src/New 319 files); 619,330 lines after pull request #2. Pull request #12’s own table: 1,111,291 substantive lines added, 1,453,179 in all, 52.9% of the added lines on Hilbert modular forms and 31.0% on Galois representations. Lean v4.37.0-rc1, Mathlib 31ce06e. Our text search (comments stripped) found sorry only in Challenge.lean, where it belongs, no axiom declarations, and no native_decide, implemented_by, extern, unsafe or opaque. Per the pull requests: a pre-release version of Google’s Antigravity harness with Gemini 4 Neon, Gemini 4 Hydrogen and Claude Opus 5.5, and in #12 also Fable 5.2; #12 labels the Lean code itself “AI generated, AI reviewed”; Richey wrote in #2 that he reviewed and understood the top-level statements and “I have not reviewed any of the `.lean` code.” #12: “The build is still a bit of a mess, but it does build”.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean: built from scratch in public; Comparator</dt>
+    <dd>Not found. The automated build on main (<a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/actions/runs/48532719671">run 48532719671</a>, Dec 10, 03:10 PST–03:21 PST) passed, but it first unpacked a 3.4 GB archive of compiled files that the authors uploaded as a <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/releases/tag/ci-cache-seed-254a97f8bcce">pre-release</a>, then compiled one module of 45,507 build jobs; its axiom check reports only propext, Classical.choice and Quot.sound. The README itself says “A cache verifies nothing”. comparator.json is set up for Comparator (statements, permitted axioms, Lean’s kernel and nanoda), but we found no published run. An outside contributor, working with AI models (Claude among them), reports in <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/issues/9">issue #9</a> (open) that before the big merge 60 modules could not be replayed by Lean’s separate checker (deep recursion), adding “We have no reason to think any of these proofs is wrong”; on December 11 they reported, for pull request #12’s head, that the build and axiom check pass, that Lean’s standard checker replays 5,485 of 5,570 modules but rejects the same 60 (deep recursion) and stalls on about 22 others, some stopped above 100 GB of memory, and that all 5,570 pass with a checker they modified to load imports the way the build does (their patch, not reviewed upstream). So no standard independent kernel check has passed yet. Not checked by us. We did not build or run the Lean.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Unconditional</dt>
+    <dd>Claimed in the Lean: no literature axioms since December 10. The paper, as papers do, cites the literature: at the prime 2 the Dasgupta–Kakde–Silliman–Wang theorem (<a href="https://arxiv.org/abs/2310.16399">arXiv:2310.16399</a> v2, accepted by the Duke Mathematical Journal per its arXiv note), and at odd primes Wiles’s theorem and an étale special-value formula; it does not cite the averaged Colmez formula (our search).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Independent check</dt>
+    <dd>Only the outside contributor’s partial replay above. By contrast, Axiom’s repository has an unaffiliated build report (<a href="https://github.com/AxiomMath/erh-totally-real/issues/2">issue #2</a>).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert reaction</dt>
+    <dd>None found from named mathematicians as of about 08:30 PST, December 11, 2026: nothing on the blogs of Terence Tao, Gil Kalai, Scott Aaronson, Kevin Buzzard (Xena), Peter Woit or Danny Calegari; no Hacker News story (one comment links Liu’s Dirichlet paper); a MathOverflow answer quotes Wikipedia’s mention of the work without comment; no news story (the press coverage of the Extended Riemann Hypothesis is about Axiom). Bluesky and Reddit were not readable to us, Mathstodon search needs a login, and the Lean Zulip public archive is out of date. Wolfram MathWorld’s entry on the Dedekind zeta function mentions the paper and the Lean as it was before pull request #12.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Relation to AX11, AN06 and AN07</dt>
+    <dd><a href="../ax11-erh-totally-real-lean/">AX11</a> (Axiom Math, November 29) claims the same two statements, conditional on three theorems taken as axioms: the averaged Colmez formula (Yuan–Zhang), Brumer–Stark (Dasgupta–Kakde) and Brumer–Stark over ℤ (Dasgupta–Kakde–Silliman–Wang). Liu’s Lean never used the first and now claims proofs of the other two (in the forms it needs). Richey pointed Axiom to them in <a href="https://github.com/AxiomMath/erh-totally-real/issues/4">issue #4</a> (December 10). Both projects build on <a href="../an06-riemann-hypothesis-lean/">AN06</a>/<a href="../an07-riemann-hypothesis-lean-checked/">AN07</a>, the Lean proof of RH and GRH for Dirichlet L-functions made by Levent Alpöge with Claude.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked about 08:30 PST, December 11, 2026. Not built or run by us.</p>
+<p>This is a Specials episode. It follows AN06 and AN07, and AX11. If it holds, every totally real and every CM field has all the nontrivial zeros of its zeta function on the critical line, with the two deep inputs proved in Lean rather than assumed, by code that, its authors say, no person has reviewed. That makes a from-scratch build and an independent check the things to watch. Once more: Anthropic makes Claude, which helps make this series. See <a href="../an06-riemann-hypothesis-lean/">AN06</a>, <a href="../an07-riemann-hypothesis-lean-checked/">AN07</a> and <a href="../ax11-erh-totally-real-lean/">AX11</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: signatures of small fields: Q(sqrt2): x**2 - 2, r1 = 2, r2 = 0 (totally real); Q(i): x**2 + 1, r1 = 0, r2 = 1 (CM); Q(cbrt2): x**3 - 2, r1 = 1, r2 = 1 (neither); disc-148 cubic (AX11): x**3 - x**2 - 3*x + 1, r1 = 3, r2 = 0 (totally real); Q(zeta8): x**4 + 1, r1 = 0, r2 = 2 (CM). The Galois closure of ℚ(∛2) is totally complex of degree 6 but not CM (complex conjugation is a transposition in S₃, not central), so ℚ(∛2) sits in no CM field.</li>
+  <li>Ours: x³ − x² − 3x + 1 (AX11’s example) and x³ − 4x + 2 (the paper’s, p. 183) both have discriminant 148 and three real roots, and α = 3 − θ − θ² carries one to the other, as the paper notes (p. 184).</li>
+  <li>Ours: first zeros of ζ (mpmath) 14.1347, 21.022, 25.0109; first zeros of the cubic field’s degree-2 L-function, from AX11’s script, 3.024, 4.8786, 5.9549; so that field’s zeta function has its first zeros at 3.02, 4.88, 5.95, all on the line. A few zeros prove nothing about the rest.</li>
+  <li>Ours: the 49 trust-boundary lines against 1,888,906 lines in all, a ratio of about 38,549 to 1.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>Baiying Liu, <a href="https://arxiv.org/abs/2612.00545">On the Extended Riemann Hypothesis for Totally Real and CM Fields</a>, arXiv:2612.00545 (v2, December 3, 2026); <a href="https://hexagonmath.org/abs/2611.01371">Hexagon 2611.01371</a>.</li>
+  <li>The Lean: <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM">liubaiying101/extended-riemann-hypothesis-totally-real-CM</a> (<a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/blob/889f4624b950124dab9523ecdc195ba4b8fe76d6/src/Statements.lean">Statements.lean</a>, <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/pull/2">PR #2</a>, <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/pull/12">PR #12</a>, <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/issues/9">issue #9</a>, <a href="https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM/actions/runs/48532719671">CI run</a>).</li>
+  <li>Baiying Liu, <a href="https://arxiv.org/abs/2611.38136">On a complete written proof of the Generalized Riemann Hypothesis for Dirichlet L-Functions</a>, arXiv:2611.38136.</li>
+  <li>Axiom Math’s conditional version: <a href="../ax11-erh-totally-real-lean/">AX11</a>; <a href="https://github.com/AxiomMath/erh-totally-real/issues/4">issue #4</a> and <a href="https://github.com/AxiomMath/erh-totally-real/issues/2">issue #2</a> of AxiomMath/erh-totally-real.</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Anthropic beyond using its product Claude, nor with Axiom Math, Purdue or Google.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AN14. Before we start: Anthropic makes Claude, which helps make this series. Claude models helped write the paper and the Lean code here, alongside OpenAI’s Codex and Google’s Gemini 4, and the code builds on the Lean proof made with Claude in AN06 and AN07, through a readable edition first released by Anthropic. So we hold it to the same standards as any other. On December 10, a public Lean repository came to claim a proof of the Extended Riemann Hypothesis for every totally real and every CM number field, assuming no theorem from the literature. Behind it: Baiying Liu, an associate professor at Purdue, and, for the Lean, Joseph Richey, whose GitHub profile says he is a software engineer at Google; the repository credits him by name, not Google. The question, briefly. Every number field has a zeta function, named after Dedekind. The Extended Riemann Hypothesis says its nontrivial zeros all lie on the line where the real part is 1/2. A field is totally real if every way of placing it in the complex numbers lands on the real line, like the square root of 2. It is CM if it is totally imaginary and sits, with degree two, over a totally real field, like the field of i. Many fields are neither: the cube root of 2 has one real conjugate and two complex ones. Our example from AX11 is a totally real cubic field of discriminant 148. Our script finds its first zeros on the line, at heights 3.02, 4.88 and 5.95; Liu’s paper uses the same cubic, through its Galois closure, as its example. A few zeros prove nothing about the rest.</p>
+<h3><span class="t num">1:42</span>How we got here</h3>
+<p>How we got here. In AN06 and AN07, Levent Alpöge, a mathematician at Anthropic, working with Claude, claimed a Lean proof of the Riemann hypothesis and of GRH for Dirichlet L-functions, and outside checks passed. A readable edition is now maintained by the Lean community. On November 27, Liu posted a written account of that proof, about 600 pages long; a longer version followed. On November 29 came Axiom’s conditional Lean proof, AX11, and Liu’s paper, sent to the Hexagon preprint server; it reached arXiv the next day. On November 30, a fork of the community repository formalized his main theorem, with two Brumer–Stark theorems taken as axioms. On December 10, both were replaced by proofs in Lean.</p>
+<h3><span class="t num">2:31</span>The claim</h3>
+<p>The claim. The paper, by Liu alone, runs 191 pages in its second arXiv version, of December 3. Theorem one: if a number field is totally real or CM, every zero of its Dedekind zeta function in the critical strip has real part 1/2. Further theorems extend this to some Artin, Hecke and automorphic L-functions. The acknowledgment says OpenAI’s Codex and Claude Opus 5.5 assisted with drafting, checking references, reasoning and auditing. The Hexagon record labels the text a mix of human-written and AI-generated, with only some parts checked and understood by a human. And the proof cites much of its machinery from Liu’s written account of the AN06 proof, also not peer reviewed. What is not claimed. Not every number field: the cube root of 2 is outside. Not every Hecke character: the field the character cuts out must itself be totally real or CM, which rules out, for example, mixed signs at the real places. And the Lean covers only theorem one; the rest is on paper. The Lean statement does include old cases. The rationals count as totally real, so it contains the classical Riemann hypothesis, claimed in AN06; and imaginary quadratic fields count as CM, cases already covered by GRH for Dirichlet L-functions. The new cases are non-abelian ones, like our cubic, whose roots’ symmetries do not commute.</p>
+<h3><span class="t num">4:03</span>Three inputs, three routes</h3>
+<p>Here is where the routes differ. Axiom’s proof assumes three theorems. One: the averaged Colmez formula, of Yuan and Zhang. Two: the Brumer–Stark theorem of Dasgupta and Kakde. Three: Brumer–Stark over the integers, by Dasgupta, Kakde, Silliman and Wang, now accepted by the Duke Mathematical Journal. Liu’s paper does not cite the Colmez formula, by our search. At odd primes it uses Wiles’s theorem and an étale formula instead of Dasgupta and Kakde; at the prime two it cites the Duke paper. The Lean chose a third combination: on November 30 it took both Brumer–Stark theorems as axioms, in the special forms it needs; its README says it also reuses parts of Axiom’s code. On December 10, one pull request replaced both by Lean proofs: about 1.1 million new lines, more than half on Hilbert modular forms.</p>
+<h3><span class="t num">5:00</span>How the proof goes</h3>
+<p>How does the proof go, by the paper’s account? First, place the field’s Galois closure inside one fixed CM field, K. That is where the hypothesis enters: for totally real and CM fields, complex conjugation commutes with every symmetry of the closure. For the cube root of 2, our example, it does not, and that field sits inside no CM field. Next, for each large x, pick a prime d between x/2 and x, and build an auxiliary CM field from K, a large cyclotomic field, and the square root of −d. Bound one and the same tuple’s covolume, the size of the lattice its automorphic forms span, twice: from above and from below. Subtracting leaves, after removing a quadratic twist, a one-sided bound on a centered, averaged sum over primes, of size x^(−1/2), up to any small power. A Mellin transform turns that into: no zeros right of 1/2; the functional equation reflects this onto the line. Finally, zeta of K divided by zeta of the original field has no poles, so the original field inherits the result.</p>
+<h3><span class="t num">6:10</span>The Lean</h3>
+<p>Now the Lean. At the merge, by our count, it has 5,573 files and about 1.89 million lines; the pull request’s own table counts 1.45 million substantive lines. Who wrote it? Per the pull requests: Gemini 4 Neon and Hydrogen and Claude Opus 5.5, at first through a pre-release of Google’s Antigravity harness, and for the last pull request also Claude Fable 5.2. The last pull request labels the Lean code itself: AI generated, AI reviewed. Richey wrote, in the first formalization pull request, that he reviewed and understood the top-level statements but had not reviewed any of the Lean code. The last one says the build is still a bit of a mess, but it does build. So why trust a proof no person has reviewed? If Lean’s kernel accepts it, with only Lean’s three standard axioms, what remains to check is the statement. Here that is 49 lines in three files, which we read. The statement: there is a function, differentiable except at one, equal to the Dedekind zeta function where the real part exceeds one, whose zeros with positive real part, other than one, all have real part 1/2; for every totally real and every CM field, with Mathlib’s standard definitions. Mathlib does not yet continue the Dedekind zeta function, hence: there is a function. The continuation is unique, so this is no loophole, and leaving out real parts of zero or less drops only trivial zeros. By our reading, it says what is claimed. Our text search found no sorry outside the challenge file, no axiom declarations, and no native_decide.</p>
+<h3><span class="t num">7:54</span>What has been checked</h3>
+<p>What has been checked? The repository’s automated build passed on the merged commit. But not from scratch: it first unpacked a 3.4-gigabyte archive of compiled files, uploaded by the authors, then compiled just one module. The configuration is ready for Comparator, which compares the statements, checks the axioms, and has two kernels, Lean’s own and nanoda, re-check the proof; we found no published run. An outside contributor, also working with AI models including Claude, is re-checking modules one by one with Lean’s standalone checker. Before the big merge, 60 modules stopped with a deep recursion error; they see no reason to think those proofs wrong, but the code cannot currently be re-checked this way. That issue is open. On the big pull request, at an earlier commit, they report the build and axiom check pass; of the first 3,092 modules, none rejected and 15 undecided, with the 60 problem modules not yet reached. We have not checked these reports, and we did not build or run the Lean.</p>
+<h3><span class="t num">8:59</span>Where it stands</h3>
+<p>Where it stands, as of about 6 PM on December 10, Pacific time. Peer reviewed: no. Lean statement: faithful, by our reading. Lean build: in public only from the authors’ own cache, and not by us. Unconditional: claimed, in the Lean. Independent check: only that partial re-check. Expert reaction: none found from named mathematicians. Relation to AX11: the same theorem, though Axiom’s Lean states only that there are no zeros right of 1/2, and still assumes three theorems; Richey has pointed Axiom to the new Brumer–Stark proofs in an issue. This is a Specials episode. It follows AN06 and AN07, and AX11. If it holds, every totally real and every CM field has all the nontrivial zeros of its zeta function on the critical line, with the two deep inputs proved in Lean rather than assumed, by code that, its authors say, no person has reviewed. That makes a from-scratch build and an independent check the things to watch. Once more: Anthropic makes Claude, which helps make this series.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AN14%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
