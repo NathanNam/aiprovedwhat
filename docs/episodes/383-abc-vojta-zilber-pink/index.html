@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The abc conjecture, with an explicit constant? OpenAI’s claims on abc, Vojta and Zilber–Pink | AI Proved What?</title>
+<meta name="description" content="Three OpenAI preprints claim the abc conjecture with an explicit (tower-sized) constant, an effective truncated Vojta inequality with strong Bombieri–Lang, and effective Zilber–Pink for mixed Shimura varieties. Lean statements published, not built. Not peer reviewed; not built or run by us. Anthropic makes Claude, which helps make this series.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/383-abc-vojta-zilber-pink/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="The abc conjecture, with an explicit constant?">
+<meta property="og:description" content="Three OpenAI preprints claim the abc conjecture with an explicit (tower-sized) constant, an effective truncated Vojta inequality with strong Bombieri–Lang, and effective Zilber–Pink for mixed Shimura varieties. Lean statements published, not built. Not peer reviewed; not built or run by us. Anthropic makes Claude, which helps make this series.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/383-abc-vojta-zilber-pink/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/383-abc-vojta-zilber-pink/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="383: the abc conjecture, with an explicit constant? The equation 2 + 3¹⁰·109 = 23⁵ beside a power tower of twos, the size of the claimed constant.">
+<meta name="twitter:image:alt" content="383: the abc conjecture, with an explicit constant? The equation 2 + 3¹⁰·109 = 23⁵ beside a power tower of twos, the size of the claimed constant.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/" aria-current="page">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">Episode 383, December 2026</p>
+<h1>The abc conjecture, with an explicit constant?</h1>
+<p class="subtitle">Three OpenAI preprints claim the abc conjecture with an explicit, tower-sized constant, an effective truncated form of Vojta’s conjecture with strong Bombieri–Lang, and effective Zilber–Pink for mixed Shimura varieties. Five days earlier, Levent Alpöge (Anthropic) announced related claims made with Claude, statements only.</p>
+<!-- papers-note:start -->
+<p class="papers-note">Covers result 383 in OpenAI’s catalog: <a href="#papers-in-result">all 3 papers</a>. <a href="../../connections/#383">See its connections</a> to other results and the work it cites.</p>
+<p class="papers-note">Related, beyond OpenAI’s catalogue: <a href="../../episodes/ax09-faltings-theorem-lean/">AX09</a> (Axiom Math), which this result implies.</p>
+<!-- papers-note:end -->
+
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. Levent Alpöge, whose December 7 announcement OpenAI’s papers cite, is a mathematician at Anthropic; we hold every lab’s claims to the same standard, using public sources only.</p>
+
+<div class="player" data-youtube="xhJGJ6SbWkU" data-title="Episode 383: The abc conjecture, with an explicit constant?">
+  <a href="https://youtu.be/xhJGJ6SbWkU">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play Episode 383: the abc conjecture, with an explicit constant? The equation 2 + 3¹⁰·109 = 23⁵ beside a power tower of twos, the size of the claimed constant.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">11:05. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/xhJGJ6SbWkU?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/xhJGJ6SbWkU?t=176" data-t="176"><span class="t">2:56</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/xhJGJ6SbWkU?t=361" data-t="361"><span class="t">6:01</span><span>How the proofs go</span></a></li>
+  <li><a href="https://youtu.be/xhJGJ6SbWkU?t=469" data-t="469"><span class="t">7:49</span><span>What the Lean states</span></a></li>
+  <li><a href="https://youtu.be/xhJGJ6SbWkU?t=553" data-t="553"><span class="t">9:13</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>Take three whole numbers with no common factor, where a plus b equals c. 1 + 8 = 9. Now multiply the distinct primes that divide a, b and c: here two and three, so six. That product is called the radical. Usually c is far smaller than the radical. Sometimes it is bigger: nine is bigger than six. The quality of a triple compares them: the logarithm of c over the logarithm of the radical. For 1, 8, 9, it is about 1.23. The best quality known is about 1.63, for 2 + 3¹⁰·109 = 23⁵, a triple found by Eric Reyssat. The abc conjecture of Masser and Oesterlé, from 1985, says: for every ε &gt; 0, c is at most a constant, K_ε, times the radical to the power 1 + ε. Equivalently, only finitely many triples have quality above 1 + ε. The ε is needed. The abc paper’s own example: 1 + (3^(2^j) − 1) = 3^(2^j), and c over the radical grows without bound.</p>
+<p>Why care? Counting each prime once, however often it divides, turns out to control a great deal. The paper recalls the link with Szpiro’s conjecture on elliptic curves, and the polynomial version, the Mason–Stothers theorem, where the analogue is a theorem with a short proof. Elkies showed that abc over number fields implies Mordell’s conjecture: a curve of genus two or more has only finitely many rational points, which Faltings proved in 1983. A truncated form of Vojta’s conjecture puts all of this in one height inequality, on any variety, with the same rule: count each prime of contact once. And there is a dispute over an earlier claimed proof. Shinichi Mochizuki proposed a proof through inter-universal Teichmüller theory. The abc paper says the argument for one step, Corollary 3.12 of Part three, is disputed, citing the report of Peter Scholze and Jakob Stix and Mochizuki’s reply. It says its own proof is independent of that theory.</p>
+<p>Anthropic makes Claude, which helps make this series. On December 7, Levent Alpöge, a mathematician at Anthropic, announced on X that he and an unnamed colleague had used Claude to obtain results on abc, Vojta, Zilber–Pink and more. He released 41 Lean files with statements only and said the proofs would come later. Notes hosted by Michael Rubinstein, drafted with AI, describe the files: the archive contains no proofs. Five days later, on December 12, OpenAI posted three papers on the same problems. OpenAI’s history file cites the announcement, and each paper says its work was independent and makes no claims of priority.</p>
+<p>About the announcement: OpenAI’s <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026">history file</a> links Alpöge’s post on X (we did not fetch X) and his archive of statements. The <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/">notes hosted by Michael Rubinstein</a> (credited to Claude, Codex and Gemini, draft 0.5, December 7) describe 41 Lean files, each a single statement whose proof is left as sorry, and list the announcement’s items: abc, effective Roth, effective Mordell, Vojta and Bombieri–Lang, effective Zilber–Pink, a proposed notion of “absolute shtuki”, the extended Riemann hypothesis and corollaries. They say the proofs were promised for later and that “Nothing on this page is evidence that the statements are true.”</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claims, in plain words</h2>
+<p>The claim. Result 383 is three OpenAI papers, 351 pages, no named authors, merged at 9:28 in the morning, Pacific time, on December 12. The first, 82 pages, is titled The abc conjecture. Its Theorem A: for every ε, put N equal to 1 + ⌈1/ε⌉. Then c is at most the larger of two numbers: the radical to the 1 + ε, or a tower of six 2s with 10¹⁵·N on top. So the constant is explicit. For ε = 1, the top of the tower is 2 quadrillion (2·10¹⁵); two to that power alone has about 600 trillion digits, and that is only the top of the tower: five more twos sit beneath it. For rational ε, the paper adds, the least constant is computable: every triple beyond a cutoff obeys the bound with room to spare, so the best constant comes from finitely many triples. It also says the bound makes this finite search impractical. Our own search of all triples with c below 20,000 finds nothing that beats 1, 1, 2 for ε = 1, but the cutoff is unimaginably farther out. Theorem B, a height inequality for binary forms, gives abc over every fixed number field, and Theorem C a height bound on curves. A separate, direct proof, Theorem D, bounds how many height ranges can hold exceptions.</p>
+<p>The abc paper’s Theorem A, in our words: for real ε &gt; 0 and N = 1 + ⌈1/ε⌉, every coprime positive triple with a + b = c has c at most the larger of tow₆(10¹⁵N) and rad(abc)^(1+ε), where tow₀(t) = t and tow_(j+1)(t) = 2^(tow_j(t)); for rational ε the least constant K_ε is computable. Theorem B bounds (r − 2 − η)·h(P) by the once-counted contacts with a squarefree binary form of degree r plus a constant times (1 + h(F) + the root discriminant), uniformly over number fields of bounded degree, giving abc over every fixed number field. Theorem C is the analogue on curves, with 2g − 2 + #D in place of r − 2. Theorem D bounds the number of dyadic height ranges that contain exceptions by a triple exponential in 1/η.</p>
+<p>The second paper, 113 pages, is Vojta’s conjecture and strong Bombieri–Lang. Its Theorem A is an effective, truncated Vojta inequality for points of bounded degree, on any smooth proper variety over a number field, with a normal crossings boundary: an algorithm computes a proper exceptional set and an additive constant. Each prime of contact counts once, and the discriminant has coefficient one. It also claims Lang’s geometric conjecture, a height bound outside one geometric exceptional locus, and strong Bombieri–Lang over finitely generated fields of characteristic zero. By a theorem of Caporaso, Harris and Mazur, the paper adds, this gives one bound for the number of rational points on all curves of a given genus, two or more, over a fixed number field. The Lean does not state that bound. The third paper, 156 pages, proves an effective form of Pink’s conjecture for mixed Shimura varieties: a recursive bound for the total degree of the optimal subvarieties, and, over the algebraic numbers, an algorithm that lists them.</p>
+<p>The Vojta paper’s Theorem A, in our words: for X smooth, proper and integral over a number field, a reduced normal-crossings divisor D, a big line bundle A, a degree bound r and rational ε &gt; 0, one can compute a proper closed set Z containing D and a positive integer C such that h_(K+D)(x) ≤ d(F) + N⁽¹⁾(D, x) + ε·h_A(x) + C for every algebraic point x outside Z of degree at most r over the base field. Its Theorems B and C give a height bound and finiteness outside the geometric exceptional locus E(X, D). The Zilber–Pink paper’s Theorem 1.1 bounds the sum of the degrees of all optimal subvarieties of an irreducible locally closed Y by a recursive function of deg Y, for a fixed complex mixed Shimura variety with a fixed projective embedding; Theorem 1.2 lists the optima, their defects and special closures over the algebraic numbers.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What is not claimed</h2>
+<p>What is not claimed? No running time: the Vojta paper says it gives no bound for it. The direct abc proof bounds how many height ranges hold exceptions, not where the last one lies. In the curve theorems, the paper does not claim effective error constants. For the geometric exceptional locus, it gives no algorithm to compute it, and no effective finiteness off it. The Zilber–Pink paper gives no procedure to recognize a Shimura structure from equations.</p>
+<p>The least constant is computable only in principle: the paper says that “The bound makes this finite search impractical.” The papers make no claim of priority over Alpöge’s announcement and say their work was done independently of it. One of our own readings, not stated in the papers: Theorem A of the Vojta paper, applied to a curve of genus at least two, would give a computable height bound for its rational points (an effective Mordell theorem); the papers do not draw this conclusion, and we do not claim it.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proofs go</h2>
+<p>How it works, by the papers’ account. Suppose a triple beats the bound. Count each prime once, and the divisibility left over, the sum of the extra prime powers, exceeds log a plus log b by a fixed fraction of log c. For Reyssat’s triple, in natural logarithms, that excess is about 22.4, while the log of the radical is about 9.6. The direct proof turns each triple in a long list, at widely separated heights, into integer matrices, called probes, tested on jets in Witt vectors. It compares them using what the papers call arithmetic tensor geometry, a theory they say was developed with AI, from the same release’s family 382. Once the list is long enough, the comparison gives a contradiction. With only one bad triple, the effective proof builds two matrices instead, one with small entries and one whose entries share a huge common divisor, and constructs auxiliary data by congruences to play the role of the others.</p>
+<p>The effective step is unusual. The Vojta paper enumerates candidate exceptional sets and constants, and searches for a proof that one of them works. If the search never ended, the completeness and compactness theorems of logic would give a nonstandard model with a single point of infinite height whose height exceeds every ordinary integer, defeating every candidate. The paper then derives a contradiction at that point. So the search halts, and its output is computable, but the paper gives no bound on how long it takes. For integer triples, an appendix replaces the search with explicit estimates, and that is where the tower comes from. The Zilber–Pink paper uses the same kind of search, with periods and Hodge tensors in place of triples.</p>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">The Lean statements, and what we compared</h2>
+<p>What the Lean states. Eight Comparator challenge files hold 20 theorem statements. The classic abc statement, adapted from Google DeepMind’s Formal Conjectures, matches the conjecture by our reading. The effective file states an explicit bound with its own cutoff, a far smaller constant than the paper’s tower, which the papers do not state; it also states that the least constant is attained below the cutoff, and that for rational exponents primitive recursive functions find the best triples. Other files state Vojta’s inequality, the algorithms, strong Bombieri–Lang and the Zilber–Pink theorems; three, by our reading, go beyond the papers: a higher-dimensional abc, a four-term exceptional set, and Vojta’s inequality over a varying base field. One gap, by our reading: the scope note says Lean proves Lang’s geometric conjecture, but no challenge statement says the exceptional locus is a proper closed set. Size, by our count: 15,051 Lean files, about 2.77 million lines, all but one new in this commit, 11,408 of them from the transcendence library of family 382. Our text search finds no sorry and no axiom declarations. OpenAI’s pull request says Lean and Comparator were not run while preparing it, and we did not build or run it. An outside check comes next.</p>
+<p>Our reading of the challenge files (not a machine check). <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ClassicalABC.lean">ClassicalABC.lean</a>, modified from Formal Conjectures: finitely many coprime positive triples with rad(abc)^(1+ε) &lt; c; a constant K with c &lt; K·rad(abc)^(1+ε); finitely many triples of quality above 1 + ε. These match the conjecture. <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EffectiveABC.lean">EffectiveABC.lean</a> defines its own cutoff, far smaller than the paper’s tower and stated in none of the papers (so this statement is stronger than Theorem A) (3 to the power 2^((2^((2^⌈64000/η⌉)^50))^3) with η = δ/(1 + 2δ)), states the bound c ≤ cutoff·rad(abc)^(1+δ), that every triple at or beyond the cutoff has a smaller ratio than (1, 1, 2), that the least multiplier is attained below it, and that for rational δ primitive recursive functions list the maximizing triples and compute the optimum’s q-th power exactly and its binary digits. <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/TruncatedVojta.lean">TruncatedVojta.lean</a> states the truncated inequality (an exceptional set and constant exist), the height bound outside the locus E, and strong Bombieri–Lang outside E; <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EffectiveVojta.lean">EffectiveVojta.lean</a> states partial recursive solvers on finite encodings; <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/UnboundedVojta.lean">UnboundedVojta.lean</a> the relative inequality; <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SharpHigherABC.lean">SharpHigherABC.lean</a> and <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/MinimalFourTermException.lean">MinimalFourTermException.lean</a> the higher abc statements (these two and the relative inequality correspond to no theorem we found in the three papers); <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EffectiveZilberPink.lean">EffectiveZilberPink.lean</a> a computable degree bound and a computable listing of optima (we read the final statements and spot-checked its roughly thousand lines of definitions, not line by line against Pink’s). No challenge states that E is a proper closed subset, though the scope note says the Lean proves Lang’s geometric conjecture. Every configuration permits only the three standard axioms; two enable_nanoda: false, six leave it unset. We did not read the proofs.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Posted as preprints</dt>
+    <dd>OpenAI, three papers (351 pages), byline “OpenAI”, no named authors, in github.com/openai/math: <a href="https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c">commit 2c4c41b</a>, merged December 12, 2026, 09:28 PST (<a href="https://github.com/openai/math/pull/8">pull request #8</a>).</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No, and not on arXiv (search, December 12, 2026, about 15:15 PST).</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
+    <dd>Twenty statements in eight Comparator files (<a href="https://github.com/openai/math/blob/main/lean/docs/383.md">scope note</a>): classical and effective abc, higher abc, the four-term exception, the truncated Vojta inequality and its algorithms, the relative inequality, strong Bombieri–Lang, and effective Zilber–Pink. Not stated as a challenge, by our reading: that the exceptional locus in Lang’s geometric conjecture is proper and closed; the uniform bound for curves is excluded by the scope note. OpenAI says Lean and Comparator were not run while preparing the pull request; we did not build or run it. Outside Lean check: <a href="https://math.mit.edu/~drew/abc/">Sutherland’s verification page</a> (MIT; generated 21:39 UTC, 13:39 PST, December 12, at commit 0a7d702ba, Lean v4.34.1) covers four of the eight challenge files: ClassicalABC, EffectiveABC, SharpHigherABC and MinimalFourTermException (11 of the 20 statements). The build passes; all 11 theorems use only the three standard axioms; two independent kernel replays accept all 1,189 modules. ClassicalABC, EffectiveABC and SharpHigherABC pass every check, including Comparator with outside kernels. MinimalFourTermException, one of the three files we read as going beyond the papers, fails Comparator (both the lake and the standalone version): an auxiliary proof that a certain ideal is prime has a different proof term in the challenge and the solution. The statements agree, and the page says that by proof irrelevance this cannot change what the theorems say; checkers that compare statements accept it. Not covered: TruncatedVojta, EffectiveVojta, UnboundedVojta and EffectiveZilberPink (the Vojta, Bombieri–Lang and Zilber–Pink statements). The page says whether the statements say what the papers claim is a separate question; a formal check is not a review of the papers. The repository itself has no Lean workflow.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert assessment</dt>
+    <dd>None found as of December 12, 2026, about 15:15 PST, under six hours after the release. Checked: Hacker News (thread of over 400 comments, pseudonymous), the blogs of Terence Tao, Gil Kalai, Scott Aaronson, Kevin Buzzard (Xena) and Peter Woit, Quanta Magazine, openai.com, arXiv; Danny Calegari’s blog did not load at 15:15 PST (it was checked at 13:00 with nothing found). Quanta (December 11), Gil Kalai (December 9) and Peter Woit (December 8) mentioned Alpöge’s announcement before this release, with no expert assessment of the claims.</dd>
+  </div>
+</dl>
+<p class="ledger-note"><!-- last-checked:start -->Last checked December 12, 2026.<!-- last-checked:end --> The repository’s <a href="https://github.com/openai/math/blob/main/README.md">README</a> calls its manuscripts raw research data. Aggregator posts on X (relayed to us, not fetched) said nothing had been verified yet; for the four abc files that is now out of date (see the outside check above). No post on openai.com. Not built or run by us.</p>
+<p>Earlier episodes connect here. Special AX09 covered Axiom’s Lean proof of Faltings’s theorem, which these papers would contain as a special case. Episode 016 covered OpenAI’s earlier Zilber–Pink preprints, which the new paper cites. Anthropic makes Claude, which helps make this series, and Alpöge’s claims are his own, with no proofs public that we found. If these papers hold, the abc conjecture is a theorem with an explicit constant, the exceptional set and constant in Vojta’s truncated inequality can be computed, and unlikely intersections in Shimura varieties can be listed by algorithm. See <a href="../ax09-faltings-theorem-lean/">AX09</a> and <a href="../016-zilber-pink-abelian-varieties-siegel/">016</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: qualities q = log c / log rad(abc): 1 + 8 = 9 gives rad 6 and q ≈ 1.2263; 1 + 4374 = 4375 gives rad 210 and q ≈ 1.5679; 2 + 3¹⁰·109 = 23⁵ (c = 6,436,343, rad = 15,042) gives q ≈ 1.6299, the best known quality (background: found by Eric Reyssat).</li>
+  <li>Ours: all 60,791,198 coprime triples a + b = c with a ≤ b and c &lt; 20,000: 3 have quality above 1.4; the best is (1, 4374, 4375); the largest c / rad(abc)² is 1/2, at (1, 1, 2). A search this small says nothing about the least constant, which the paper’s cutoff puts astronomically farther out.</li>
+  <li>Ours: the paper’s example 1 + (3^m − 1) = 3^m with m = 2^j: 2^(j+2) divides 3^m − 1, and c / rad(abc) = 1.5, 2.7, 5.33, 10.67, 21.33, 42.67 for j = 1 to 6.</li>
+  <li>Ours: for ε = 1, N = 2 and the paper’s constant is tow₆(2·10¹⁵), a tower of six 2s on 2·10¹⁵; 2^(2·10¹⁵) alone has 602,059,991,327,963 digits. The Lean file’s cutoff for δ = 1 is 3^(2^(2^(3·2^9,600,000))), a different and far smaller explicit formula, not stated in the papers.</li>
+  <li>Ours: for 2 + 3¹⁰·109 = 23⁵, log(abc) ≈ 32.05 = log rad ≈ 9.62 plus the excess Σ (ord_p − 1) log p ≈ 22.43 (natural logarithms).</li>
+  <li>Ours, text only: the import closure of the eight solution modules has 15,051 Lean files and 2,771,071 lines (wc -l, counting `public import` lines), 11,408 of them in the transcendence library of family 382; all but one file are new in this commit; Lean v4.34.1; no sorry, axiom declaration or native_decide (comments stripped). The repository itself does not count lines.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The abc conjecture</a> (PDF), 82 pages, December 11, 2026 edition.</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a> (PDF), 113 pages.</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf">Effective Zilber–Pink for mixed Shimura varieties</a> (PDF), 156 pages.</li>
+  <li>The Lean <a href="https://github.com/openai/math/blob/main/lean/docs/383.md">scope note</a> and the eight challenge files listed above.</li>
+  <li><a href="https://math.mit.edu/~drew/abc/">Verification status page for family 383</a> (math.mit.edu/~drew/abc, linked from Andrew Sutherland’s MIT home page; generated 21:39 UTC, December 12, 2026).</li>
+  <li><a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-383">The collection’s catalog</a> (family 383); OpenAI’s <a href="https://github.com/openai/math/blob/main/history.md#december-12-2026">history file</a> (December 12, 2026); <a href="https://github.com/openai/math/pull/8">pull request #8</a>.</li>
+  <li><a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/">Alpöge’s 41 Lean files described</a> (Claude, Codex and Gemini, draft 0.5, December 7, 2026; hosted by M. Rubinstein).</li>
+  <li>Background: J. Oesterlé, Nouvelles approches du “théorème” de Fermat, Sém. Bourbaki 694 (1988); P. Scholze and J. Stix, <a href="https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf">Why abc is still a conjecture</a> (2018); S. Mochizuki, <a href="https://www.kurims.kyoto-u.ac.jp/~motizuki/Cmt2018-08.pdf">Comments on the manuscript by Scholze–Stix</a> (2018); N. Elkies, ABC implies Mordell, IMRN (1991); P. Vojta, A more general abc conjecture, IMRN (1998); R. Pink, A common generalization of the conjectures of André–Oort, Manin–Mumford, and Mordell–Lang (preprint, 2005).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with OpenAI or Anthropic.</p>
+</section>
+
+<!-- papers-list:start -->
+<section aria-labelledby="papers-in-result">
+<h2 id="papers-in-result">The 3 papers in this result</h2>
+<p class="papers-intro">OpenAI groups related papers, such as alternative proofs, supporting results and consequences, into one result; we label the first paper it lists the main paper and the others companions.</p>
+<ul class="sources papers">
+  <li><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The abc conjecture</a> <span class="ptag ptag-main">main paper</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a> <span class="ptag">companion</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf">Effective Zilber–Pink for mixed Shimura varieties</a> <span class="ptag">companion</span></li>
+</ul>
+</section>
+<!-- papers-list:end -->
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>Take three whole numbers with no common factor, where a plus b equals c. 1 + 8 = 9. Now multiply the distinct primes that divide a, b and c: here two and three, so six. That product is called the radical. Usually c is far smaller than the radical. Sometimes it is bigger: nine is bigger than six. The quality of a triple compares them: the logarithm of c over the logarithm of the radical. For 1, 8, 9, it is about 1.23. The best quality known is about 1.63, for 2 + 3¹⁰·109 = 23⁵, a triple found by Eric Reyssat. The abc conjecture of Masser and Oesterlé, from 1985, says: for every ε &gt; 0, c is at most a constant, K_ε, times the radical to the power 1 + ε. Equivalently, only finitely many triples have quality above 1 + ε. The ε is needed. The abc paper’s own example: 1 + (3^(2^j) − 1) = 3^(2^j), and c over the radical grows without bound. Why care? Counting each prime once, however often it divides, turns out to control a great deal. The paper recalls the link with Szpiro’s conjecture on elliptic curves, and the polynomial version, the Mason–Stothers theorem, where the analogue is a theorem with a short proof. Elkies showed that abc over number fields implies Mordell’s conjecture: a curve of genus two or more has only finitely many rational points, which Faltings proved in 1983. A truncated form of Vojta’s conjecture puts all of this in one height inequality, on any variety, with the same rule: count each prime of contact once. And there is a dispute over an earlier claimed proof. Shinichi Mochizuki proposed a proof through inter-universal Teichmüller theory. The abc paper says the argument for one step, Corollary 3.12 of Part three, is disputed, citing the report of Peter Scholze and Jakob Stix and Mochizuki’s reply. It says its own proof is independent of that theory. Anthropic makes Claude, which helps make this series. On December 7, Levent Alpöge, a mathematician at Anthropic, announced on X that he and an unnamed colleague had used Claude to obtain results on abc, Vojta, Zilber–Pink and more. He released 41 Lean files with statements only and said the proofs would come later. Notes hosted by Michael Rubinstein, drafted with AI, describe the files: the archive contains no proofs. Five days later, on December 12, OpenAI posted three papers on the same problems. OpenAI’s history file cites the announcement, and each paper says its work was independent and makes no claims of priority.</p>
+<h3><span class="t num">2:56</span>The claim</h3>
+<p>The claim. Result 383 is three OpenAI papers, 351 pages, no named authors, merged at 9:28 in the morning, Pacific time, on December 12. The first, 82 pages, is titled The abc conjecture. Its Theorem A: for every ε, put N equal to 1 + ⌈1/ε⌉. Then c is at most the larger of two numbers: the radical to the 1 + ε, or a tower of six 2s with 10¹⁵·N on top. So the constant is explicit. For ε = 1, the top of the tower is 2 quadrillion (2·10¹⁵); two to that power alone has about 600 trillion digits, and that is only the top of the tower: five more twos sit beneath it. For rational ε, the paper adds, the least constant is computable: every triple beyond a cutoff obeys the bound with room to spare, so the best constant comes from finitely many triples. It also says the bound makes this finite search impractical. Our own search of all triples with c below 20,000 finds nothing that beats 1, 1, 2 for ε = 1, but the cutoff is unimaginably farther out. Theorem B, a height inequality for binary forms, gives abc over every fixed number field, and Theorem C a height bound on curves. A separate, direct proof, Theorem D, bounds how many height ranges can hold exceptions. The second paper, 113 pages, is Vojta’s conjecture and strong Bombieri–Lang. Its Theorem A is an effective, truncated Vojta inequality for points of bounded degree, on any smooth proper variety over a number field, with a normal crossings boundary: an algorithm computes a proper exceptional set and an additive constant. Each prime of contact counts once, and the discriminant has coefficient one. It also claims Lang’s geometric conjecture, a height bound outside one geometric exceptional locus, and strong Bombieri–Lang over finitely generated fields of characteristic zero. By a theorem of Caporaso, Harris and Mazur, the paper adds, this gives one bound for the number of rational points on all curves of a given genus, two or more, over a fixed number field. The Lean does not state that bound. The third paper, 156 pages, proves an effective form of Pink’s conjecture for mixed Shimura varieties: a recursive bound for the total degree of the optimal subvarieties, and, over the algebraic numbers, an algorithm that lists them. What is not claimed? No running time: the Vojta paper says it gives no bound for it. The direct abc proof bounds how many height ranges hold exceptions, not where the last one lies. In the curve theorems, the paper does not claim effective error constants. For the geometric exceptional locus, it gives no algorithm to compute it, and no effective finiteness off it. The Zilber–Pink paper gives no procedure to recognize a Shimura structure from equations.</p>
+<h3><span class="t num">6:01</span>How the proofs go</h3>
+<p>How it works, by the papers’ account. Suppose a triple beats the bound. Count each prime once, and the divisibility left over, the sum of the extra prime powers, exceeds log a plus log b by a fixed fraction of log c. For Reyssat’s triple, in natural logarithms, that excess is about 22.4, while the log of the radical is about 9.6. The direct proof turns each triple in a long list, at widely separated heights, into integer matrices, called probes, tested on jets in Witt vectors. It compares them using what the papers call arithmetic tensor geometry, a theory they say was developed with AI, from the same release’s family 382. Once the list is long enough, the comparison gives a contradiction. With only one bad triple, the effective proof builds two matrices instead, one with small entries and one whose entries share a huge common divisor, and constructs auxiliary data by congruences to play the role of the others. The effective step is unusual. The Vojta paper enumerates candidate exceptional sets and constants, and searches for a proof that one of them works. If the search never ended, the completeness and compactness theorems of logic would give a nonstandard model with a single point of infinite height whose height exceeds every ordinary integer, defeating every candidate. The paper then derives a contradiction at that point. So the search halts, and its output is computable, but the paper gives no bound on how long it takes. For integer triples, an appendix replaces the search with explicit estimates, and that is where the tower comes from. The Zilber–Pink paper uses the same kind of search, with periods and Hodge tensors in place of triples.</p>
+<h3><span class="t num">7:49</span>What the Lean states</h3>
+<p>What the Lean states. Eight Comparator challenge files hold 20 theorem statements. The classic abc statement, adapted from Google DeepMind’s Formal Conjectures, matches the conjecture by our reading. The effective file states an explicit bound with its own cutoff, a far smaller constant than the paper’s tower, which the papers do not state; it also states that the least constant is attained below the cutoff, and that for rational exponents primitive recursive functions find the best triples. Other files state Vojta’s inequality, the algorithms, strong Bombieri–Lang and the Zilber–Pink theorems; three, by our reading, go beyond the papers: a higher-dimensional abc, a four-term exceptional set, and Vojta’s inequality over a varying base field. One gap, by our reading: the scope note says Lean proves Lang’s geometric conjecture, but no challenge statement says the exceptional locus is a proper closed set. Size, by our count: 15,051 Lean files, about 2.77 million lines, all but one new in this commit, 11,408 of them from the transcendence library of family 382. Our text search finds no sorry and no axiom declarations. OpenAI’s pull request says Lean and Comparator were not run while preparing it, and we did not build or run it. An outside check comes next.</p>
+<h3><span class="t num">9:13</span>Where it stands</h3>
+<p>Where it stands, at about three fifteen in the afternoon, Pacific time, on December 12. Three preprints in OpenAI’s repository, not peer reviewed, not on arXiv. Sutherland’s page at MIT, generated about four hours after the merge, checks four of the eight challenge files. Three, the classic, effective and higher abc files, pass every check, including Comparator. The fourth, the four-term exceptional set, one we read as going beyond the papers, fails Comparator: a helper proof, that a certain ideal is prime, differs between challenge and solution. The statements agree, and the page says this cannot change what the theorems say. The Vojta and Zilber–Pink files are not covered. A formal check is not a review of the papers, and the page says whether the statements match the papers is a separate question. Posts on X, as relayed to us, said nothing had been verified; for the abc files, that has changed. We found no assessment of these papers from Tao, Aaronson, Kalai, Woit, Buzzard or Quanta, and none from a named number theorist. Earlier episodes connect here. Special AX09 covered Axiom’s Lean proof of Faltings’s theorem, which these papers would contain as a special case. Episode 016 covered OpenAI’s earlier Zilber–Pink preprints, which the new paper cites. Anthropic makes Claude, which helps make this series, and Alpöge’s claims are his own, with no proofs public that we found. If these papers hold, the abc conjecture is a theorem with an explicit constant, the exceptional set and constant in Vojta’s truncated inequality can be computed, and unlikely intersections in Shimura varieties can be listed by algorithm.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=Episode%20383%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

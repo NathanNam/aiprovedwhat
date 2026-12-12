@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Riemann hypothesis for every number field? OpenAI’s claimed proof of the Extended Riemann Hypothesis | AI Proved What?</title>
+<meta name="description" content="One 145-page OpenAI preprint claims the Extended Riemann Hypothesis for every number field, hence the Riemann hypothesis, GRH for Dirichlet and finite-order Hecke L-functions, and the strip zeros and poles of Artin L-functions on the critical line, by a route through tensor geometry. Lean statements published; outside checks report the Lean passing. Not peer reviewed; not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/384-extended-riemann-hypothesis-dedekind/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="The Riemann hypothesis, everywhere?">
+<meta property="og:description" content="One 145-page OpenAI preprint claims the Extended Riemann Hypothesis for every number field, hence the Riemann hypothesis, GRH for Dirichlet and finite-order Hecke L-functions, and the strip zeros and poles of Artin L-functions on the critical line, by a route through tensor geometry. Lean statements published; outside checks report the Lean passing. Not peer reviewed; not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/384-extended-riemann-hypothesis-dedekind/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/384-extended-riemann-hypothesis-dedekind/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="384: the Riemann hypothesis for every number field? The critical strip with the first zeros of the Riemann zeta function and of a Dirichlet L-function on the line Re s = 1/2 (heights computed by us).">
+<meta name="twitter:image:alt" content="384: the Riemann hypothesis for every number field? The critical strip with the first zeros of the Riemann zeta function and of a Dirichlet L-function on the line Re s = 1/2 (heights computed by us).">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/" aria-current="page">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">Episode 384, December 2026</p>
+<h1>The Riemann hypothesis, everywhere?</h1>
+<p class="subtitle">One OpenAI preprint claims the Extended Riemann Hypothesis for every number field, and with it the Riemann hypothesis, GRH for Dirichlet and finite-order Hecke L-functions, and Artin L-functions’ strip zeros and poles on the critical line. Two outside checks report its Lean passing; the mathematics has not been reviewed.</p>
+<!-- papers-note:start -->
+<p class="papers-note">Covers result 384 in OpenAI’s catalog: <a href="#papers-in-result">its one paper</a>. <a href="../../connections/#384">See its connections</a> to other results and the work it cites.</p>
+<p class="papers-note">Related, beyond OpenAI’s catalogue: <a href="../../episodes/ax11-erh-totally-real-lean/">AX11</a> (Axiom Math), which this result cites; <a href="../../episodes/an14-erh-totally-real-cm-liu/">AN14</a> (Anthropic), which this result cites; <a href="../../episodes/an06-riemann-hypothesis-lean/">AN06</a> (Anthropic), a claim checked in Lean but with no paper or peer review yet, which this result cites; and <a href="../../episodes/ax02-dedekind-zeta-zero-free-region/">AX02</a> (Axiom Math), related to this result by topic. Anthropic makes Claude, which helps make this series.</p>
+<!-- papers-note:end -->
+
+<div class="player" data-youtube="2ann9giEao4" data-title="Episode 384: The Riemann hypothesis, everywhere?">
+  <a href="https://youtu.be/2ann9giEao4">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play Episode 384: the Riemann hypothesis for every number field? The critical strip with the first zeros of the Riemann zeta function and of a Dirichlet L-function on the line Re s = 1/2 (heights computed by us).">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">11:20. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/2ann9giEao4?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/2ann9giEao4?t=97" data-t="97"><span class="t">1:37</span><span>A crowded few months</span></a></li>
+  <li><a href="https://youtu.be/2ann9giEao4?t=164" data-t="164"><span class="t">2:44</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/2ann9giEao4?t=307" data-t="307"><span class="t">5:07</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/2ann9giEao4?t=518" data-t="518"><span class="t">8:38</span><span>What the Lean states</span></a></li>
+  <li><a href="https://youtu.be/2ann9giEao4?t=609" data-t="609"><span class="t">10:09</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>In 1859, Bernhard Riemann studied the zeta function: the sum of 1/n^s, which is also a product over all the primes. It extends to the whole complex plane, with a single pole at 1, and its zeros are tied to how primes are spread. Apart from trivial zeros at the negative even integers, every zero lies in a strip where the real part is between zero and one. The Riemann hypothesis says they all lie on the middle line, where the real part is 1/2. Our script finds the first three at heights 14.13, 21.02 and 25.01. A few zeros prove nothing about the rest. It is one of the Clay Institute’s Millennium Prize Problems. On December 12, 2026, OpenAI posted a paper claiming a proof, and much more.</p>
+<p>The more comes from number fields: the rational numbers with new roots adjoined, like i, the square root of minus one. In the Gaussian integers, 5 splits, as (2 + i)(2 − i). 3 stays prime. Dedekind gave every number field a zeta function, a sum over its ideals, and Hecke proved in 1917 that it extends to the plane with a single pole. The Extended Riemann Hypothesis says that for every number field, the zeros in the strip lie on the line 1/2. For the Gaussian field, the zeta function is Riemann’s zeta times a Dirichlet L-function. Our script checks this at s = 2. So its zeros are the zeta zeros, plus new ones, the first at 6.02, 10.24 and 12.99.</p>
+<p>This claim lands in a crowded few months. On September 30, OpenAI’s result 003 claimed no zeros of zeta or of any Dirichlet L-function beyond real part 7/8. In October, Cureton and Thorner, with Axiom’s prover, claimed 31/32 for every number field. On November 20, Levent Alpöge, a mathematician at Anthropic, said that working with Claude he had a Lean proof of the Riemann hypothesis, and of GRH for Dirichlet L-functions; outside checks of that Lean passed the next day. A disclosure: Anthropic makes Claude, which helps make this series. Then Axiom, and Baiying Liu of Purdue, claimed the extended hypothesis for totally real and CM fields: Axiom assuming three theorems from the literature, Liu’s Lean now claiming none. On December 7, by OpenAI’s account, Alpöge announced that he and a colleague had used Claude on several problems in this release, sharing Lean statements; OpenAI’s paper says those proofs have yet to appear. Five days later, OpenAI claimed every number field.</p>
+<p>Context we cite: OpenAI’s <a href="https://github.com/openai/math/blob/main/history.md">history file</a> credits Levent Alpöge’s December 7 announcement (an X post; we did not fetch X). A page in Michael Rubinstein’s Waterloo web space, <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/">“Alpöge’s 41 Lean files described”</a> (written by Claude, Codex and Gemini, draft of December 7, cited by OpenAI’s paper), describes 41 Lean statement files and says the archive contains no proofs; its ERH statement is for every number field. Anthropic makes Claude, which helps make this series.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>The claim. Result 384 is one OpenAI paper, 145 pages, with no named authors, dated December 11 and merged into OpenAI’s repository at 9:28 in the morning, Pacific time, on December 12. Its Theorem 1.1: for every number field K, every zero of the Dedekind zeta function in the strip lies on the line where the real part is 1/2. With K the rational numbers, that is the Riemann hypothesis; the paper calls this a new proof. Corollary 1.2 goes further. Hecke L-functions of finite order, which include every Dirichlet L-function, have all their zeros in the strip on the line. Artin L-functions, from representations of Galois groups, have all their zeros and poles in the strip on the line. An appendix uses the theorem to count primes: short intervals, a little longer than the square root of where they start, contain primes of every Frobenius class.</p>
+<p>Alpöge’s Lean: the rational numbers and Dirichlet characters, which also settle abelian fields like the Gaussian field. Axiom and Liu: totally real and CM fields, beyond the abelian ones, like the cubic field of discriminant 148. OpenAI’s claim: every number field, including ones like the field of the cube root of two, which is neither. The paper’s section on earlier work says its corollary strengthens OpenAI’s own 7/8 for Dirichlet L-functions, cites Alpöge’s November note, Axiom and Liu, and Alpöge’s December announcement. It says it makes no claims of priority, that it was done independently of any knowledge of the December proofs, and that its argument is very different from Alpöge’s, even over the rationals.</p>
+<p>In our words, with the mathematics kept exact: Theorem 1.1, for every number field K, every zero of ζ_K(s) with 0 &lt; Re s &lt; 1 has Re s = 1/2. Corollary 1.2, over any number field, every zero of a finite-order Hecke L-function in that strip, and every zero and pole of an Artin L-function there, lies on Re s = 1/2. Proposition 3.4 shows ERH for ζ_K alone locates the zeros and poles of all Artin L-functions of a Galois extension K/k. Appendix A: for a Galois extension L/F and a Frobenius class C, primes of class C appear in (x, x + h) once h ≥ c√x(log 2D_L + [L:ℚ] log(x/h)).</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What is not claimed</h2>
+<p>What is not claimed? The paper says its argument does not exclude poles of Artin L-functions on the critical line. So Artin’s conjecture, that these functions have no poles at all for nontrivial irreducible representations, stays open. Only Hecke characters of finite order are covered; by our reading, L-functions of modular forms or elliptic curves are not mentioned. Nothing is claimed about zeros being simple. And the Lean covers the theorem and the corollary, but not the prime-counting appendix.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proof goes</h2>
+<p>How the proof goes, by the paper’s own account. Its model is a proof about curves over finite fields: Stepanov’s method, in Bombieri’s version, which gives the Riemann hypothesis for curves. To count the points of a curve, build a nonzero function that vanishes at every point, to high order. It cannot have more zeros than poles, so the count is bounded. On a line over a field with Q elements, t^Q − t vanishes at every point. Over the integers, the paper uses the product formula: if every prime up to M divides a nonzero integer n, the sum of their logarithms is at most the logarithm of n. Which integer do many primes divide at once? A Vandermonde determinant, built from the powers of the numbers 0, 1, …, M. By Fermat’s little theorem, the column for t^p agrees with the column for t, modulo p. So every prime up to M divides it, some many times over. For M = 10, our script checks each prime: 2 divides it 38 times, at least the 25 the argument promises.</p>
+<p>The real work is multiplicity. Fix a large auxiliary prime q. By the prime number theorem, the primes between x and q times x, each weighted by its logarithm over itself, add up to about log q. Our script gets 1.6094 for q = 5 and x = 1,000,000, matching log 5. If the hypothesis failed, a zero off the line would push the sum above log q on well-chosen intervals of the same logarithmic length, by a small excess that persists when they are rescaled. To catch it, each prime must be counted m times while the bound grows by much less. Over the integers, the paper uses Fermat at the auxiliary prime: when m is a power of q, raising a base q digit to the m-th power leaves it unchanged modulo q. The price is extra digits, and what replaces a nonzero function is an increase in rank: rows that agree modulo q^m become independent at the integers themselves. Our script reproduces the paper’s small table: recording a difference of digits, instead of the digit, lets the rank grow from 9 to 27, for q = 3.</p>
+<p>One determinant is not enough, so the paper uses a tensor, an array with many indices. Here OpenAI’s tensor papers come in: building on Strassen’s asymptotic spectrum, the Euclidean geometry of tensors from November 24, our episode 379, and the arithmetic tensor geometry posted with this paper, family 382. Each index sits at a point in a plane, and a functional measures the tensor: an index copied to the three corners of a unit triangle counts 1.5 times the log of its number of values. Matching functionals at each prime detect divisibility, and a product formula ties them together. Then two bounds meet. If a zero sits off the line, the prime excess caps the gain per output at nearly zero. A long construction builds a family whose gain grows with the number of extra digits. Both cannot hold. For general fields, primes are sorted by Frobenius class, with Chebotarev’s density theorem, and the Hecke and Artin results follow by class field theory and Brauer’s induction. The paper cites no Colmez formula and no Brumer–Stark theorem, which Axiom’s proof assumes, and uses no theta lifts, which drive Alpöge’s.</p>
+<p>The paper builds on OpenAI’s own tensor papers: <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry in the asymptotic spectrum of tensors</a> (family 379, our <a href="../379-separation-vp-vnp-every-field/">episode 379</a>), and <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a> and <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a> (family 382, released with this paper). The final step (p. 142): the two bounds give (Δ log q/100)·A − o(A) ≤ e(T) ≤ o(1) with A = ⌊√log m⌋ → ∞, which is impossible.</p>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">The Lean statements, and what we compared</h2>
+<p>What the Lean states. Two comparator files. The first, adapted from Formal Conjectures, states the Riemann hypothesis exactly as Mathlib defines it, the same statement as Alpöge’s main theorem; GRH for primitive Dirichlet characters; and the extended hypothesis. Mathlib’s Dedekind zeta is only the series, so the statement takes every function holomorphic away from one that agrees with the series where it converges, and says its zeros in the strip lie on the line. By our reading, this is faithful. It does not itself assert that such a function exists, which Hecke proved; the development’s main theorem builds one. Liu’s statement asserts existence; Axiom’s states only that there are no zeros right of 1/2; both cover totally real and CM fields only. By our count, 1,081 Lean files, about 200,000 lines, almost all new. Our text search finds no sorry and no axiom declarations. The pull request says Lean and Comparator were not run. But by noon, a verification page on Andrew Sutherland’s MIT homepage reported a full sandboxed build, only Lean’s three standard axioms, every module replayed by two kernel checkers, and Comparator passing for both files, with the nanoda checker run although OpenAI’s settings leave it off. It adds that whether the statements say what the paper claims is a separate question. We did not build or run it ourselves.</p>
+<p>Our reading of <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean">ExtendedRiemannHypothesis.lean</a> (not a machine check), adapted from Google DeepMind’s <a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/RiemannHypothesis.lean">Formal Conjectures</a>: the Riemann hypothesis is Mathlib’s RiemannHypothesis; GRH says every zero of L(χ, s) for a primitive Dirichlet character χ, other than the listed trivial zeros, has real part 1/2; ERH says that for every Z : ℂ → ℂ that is complex-differentiable off s = 1 and equals Mathlib’s Dedekind zeta series for Re s &gt; 1, every zero of Z with 0 &lt; Re s &lt; 1 has real part 1/2. Two such Z agree off s = 1 (identity theorem), so this is ERH for the continuation; the statement does not itself assert that the continuation exists, but the development’s main theorem (<a href="https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean">Main.lean</a>) constructs the entire function (s − 1)ζ_K(s). Liu’s statement (<a href="../an14-erh-totally-real-cm-liu/">AN14</a>) asserts the continuation exists and covers zeros with Re s &gt; 0, for totally real and CM fields; Axiom’s (<a href="../ax11-erh-totally-real-lean/">AX11</a>) states only that the pole-removed function has no zeros with Re s &gt; 1/2, for the same fields. <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/HeckeArtin.lean">HeckeArtin.lean</a> defines finite-order Hecke characters on the idèles and Artin representations of finite Galois groups with their Euler factors; for each, any finite set of Euler factors may be omitted, and it asks for a meromorphic function on ℂ given by the Euler product on Re s &gt; 1 with no zero or pole off the line in the strip (and, for Hecke, holomorphic in the strip). Both configurations permit the three standard axioms and set enable_nanoda to false; Liu’s set it to true. We did not read the proofs.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
+    <dd>OpenAI, one paper (145 pages, December 11, 2026 edition), byline “OpenAI”, no named authors, in github.com/openai/math: <a href="https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c">commit 2c4c41b</a>, merged December 12, 2026, 09:28 PST (<a href="https://github.com/openai/math/pull/8">pull request #8</a>).</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No, and not on arXiv (search, December 12, 2026, about 15:15 PST).</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
+    <dd>Theorem 1.1, the Riemann hypothesis, GRH for primitive Dirichlet characters and Corollary 1.2 (<a href="https://github.com/openai/math/blob/main/lean/docs/384.md">scope note</a>; comparators <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean">ExtendedRiemannHypothesis.lean</a> and <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/HeckeArtin.lean">HeckeArtin.lean</a>). By our reading the statements are faithful. The prime-counting appendix is not formalized.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Build and Comparator run published</dt>
+    <dd>Not by OpenAI: the pull request says “Lean and Comparator were not run while preparing this PR.”, and the repository has no Lean check. A <a href="https://math.mit.edu/~drew/erh/">verification page</a> linked from Andrew Sutherland’s MIT homepage (regenerated 13:00 PST, December 12; still “all pass”) reports a sandboxed build with 0 errors, only the three standard axioms for all five theorems, every module replayed by leanchecker and lean4lean, nanoda run although OpenAI’s configuration leaves it off, and Comparator accepting both files. It says whether the statements say what the paper claims is a separate question. A second, independent check by Michael Rubinstein (<a href="https://mrubinst.github.io/openai-erh-lean-check/">status page</a>, complete 14:19 PST, run with Claude Code, it says) reports all 1,083 modules compiled, a kernel replay of every module, Comparator accepting both files, and five checkers and lean4lean accepting the exported proof. Not checked or run by us.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert assessment of the mathematics</dt>
+    <dd>None found as of December 12, 2026, about 15:15 PST, about six hours after the release. Checked: Hacker News (the abc thread, over 400 comments, read in part, no named expert found; a 14:48 PST post linking the MIT page had one comment), news sites (they repeat the claim), Mathstodon tags, the blogs of Terence Tao, Gil Kalai, Scott Aaronson, Peter Woit, Danny Calegari and Kevin Buzzard (Xena), Quanta Magazine, the Lean community blog. The December pieces by Kalai, Woit and Quanta concern Alpöge’s December 7 announcement, not this paper.</dd>
+  </div>
+</dl>
+<p class="ledger-note"><!-- last-checked:start -->Last checked December 12, 2026.<!-- last-checked:end --> The repository’s <a href="https://github.com/openai/math/blob/main/README.md">README</a> says its manuscripts were “produced by an unnamed internal OpenAI model”, are “best understood as a form of raw research data”, and that OpenAI defers “to the math community completely” on credit and concurrent work. The paper “makes no claims of priority” (p. 1). We found no post on openai.com. Posts on X that circulated the claim said nothing had been verified yet (seen via screenshots); that matched the pull request, and for the Lean it has since changed. Not built or run by us.</p>
+<p>Related episodes: 003, AX02, AN06 and AN07, AX11, AN14, and 379. If this paper holds, the zeros of every Dedekind zeta function in the critical strip lie on the critical line, and with them the Riemann hypothesis, its Dirichlet and Hecke relatives, and the zeros and poles of Artin L-functions, all by a route through the geometry of tensors. Related: <a href="../003-quasi-riemann-hypothesis/">003</a>, <a href="../ax02-dedekind-zeta-zero-free-region/">AX02</a>, <a href="../an06-riemann-hypothesis-lean/">AN06</a>, <a href="../an07-riemann-hypothesis-lean-checked/">AN07</a>, <a href="../ax11-erh-totally-real-lean/">AX11</a>, <a href="../an14-erh-totally-real-cm-liu/">AN14</a>, <a href="../379-separation-vp-vnp-every-field/">379</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: the first zeros of the Riemann zeta function on the critical line are at heights 14.13, 21.02, 25.01; of the Dirichlet L-function of the character mod 4, at 6.02, 10.24, 12.99 (mpmath). A few zeros prove nothing about the rest.</li>
+  <li>Ours: the Dedekind zeta function of the Gaussian field at s = 2, as a sum over ideals (up to norm 200,000), is 1.5067; ζ(2) × L(2, χ₋₄) = 1.6449 × 0.916 (Catalan’s constant) = 1.5067. Up to one million, 39,175 primes split in the Gaussian integers and 39,322 stay prime (2 ramifies).</li>
+  <li>Ours: the Vandermonde determinant of 0, 1, …, 10 is 1!·2!⋯10! (28 digits). The paper’s column argument promises ⌊j/p⌋ factors of p from column j; the actual counts are p = 2: 38 (≥ 25), p = 3: 17 (≥ 15), p = 5: 7 (≥ 7), p = 7: 4 (≥ 4). Normalized, Σ_p (1/55)Σ_j ⌊j/p⌋ log p = 0.961 ≤ log 10 = 2.303.</li>
+  <li>Ours: Σ (log p)/p over primes 10⁶ &lt; p ≤ 5·10⁶ is 1.6094, against log 5 = 1.6094 (the prime number theorem’s main term).</li>
+  <li>Ours: the paper’s label-rank table for q = 3, m = 1, by enumeration: recording c = v gives ranks 3, 9, 9; recording c = (v − b) mod q gives 3, 9, 27. Also b²⁵ ≡ b (mod 5) for every b.</li>
+  <li>Ours, text only: the import closure of the two solution modules has 1,081 files and 199,784 lines (wc -l, counting `public import` lines; 1,008 files new in this commit, 73 from earlier releases), plus Mathlib; Lean v4.34.1; no sorry, admit, axiom declaration or native_decide (comments stripped); one opaque definition and three files of custom tactics. Sutherland’s page reports the same module and line counts.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a> (PDF), 145 pages, December 11, 2026 edition (<a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex">LaTeX</a>).</li>
+  <li>The Lean <a href="https://github.com/openai/math/blob/main/lean/docs/384.md">scope note</a>, comparators <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean">ExtendedRiemannHypothesis.lean</a> and <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/HeckeArtin.lean">HeckeArtin.lean</a>, solutions <a href="https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean">FormalConjectures.lean</a> and <a href="https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean">Main.lean</a>.</li>
+  <li><a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-384">The collection’s catalog</a> (family 384); OpenAI’s <a href="https://github.com/openai/math/blob/main/history.md">history file</a> (December 12, 2026); <a href="https://github.com/openai/math/pull/8">pull request #8</a>.</li>
+  <li>Checks reported by others: <a href="https://math.mit.edu/~drew/erh/">The extended Riemann hypothesis: verification status</a> (math.mit.edu/~drew/erh; the same site has pages for <a href="https://math.mit.edu/~drew/abc/">abc</a> and <a href="https://math.mit.edu/~drew/schanuel/">Schanuel</a>, families 383 and 382); Michael Rubinstein, <a href="https://mrubinst.github.io/openai-erh-lean-check/">OpenAI ERH Lean Check</a>.</li>
+  <li>Context: <a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/">Alpöge’s 41 Lean files described</a> (Claude, Codex and Gemini, draft 0.5, December 7, 2026).</li>
+  <li>Background the paper cites: B. Riemann (1859); R. Dedekind, Supplement XI (1879); E. Hecke (1917); E. Artin (1924); S. A. Stepanov (1969); E. Bombieri, Counting points on curves over finite fields, Séminaire Bourbaki (1974); V. Strassen, The asymptotic spectrum of tensors, J. reine angew. Math. 384 (1988); R. Brauer (1947); N. Chebotarev (1926).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with OpenAI.</p>
+</section>
+
+<!-- papers-list:start -->
+<section aria-labelledby="papers-in-result">
+<h2 id="papers-in-result">The paper</h2>
+<p class="papers-intro">OpenAI groups related papers into one result; this one has a single paper.</p>
+<ul class="sources papers">
+  <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a></li>
+</ul>
+</section>
+<!-- papers-list:end -->
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>In 1859, Bernhard Riemann studied the zeta function: the sum of 1/n^s, which is also a product over all the primes. It extends to the whole complex plane, with a single pole at 1, and its zeros are tied to how primes are spread. Apart from trivial zeros at the negative even integers, every zero lies in a strip where the real part is between zero and one. The Riemann hypothesis says they all lie on the middle line, where the real part is 1/2. Our script finds the first three at heights 14.13, 21.02 and 25.01. A few zeros prove nothing about the rest. It is one of the Clay Institute’s Millennium Prize Problems. On December 12, 2026, OpenAI posted a paper claiming a proof, and much more. The more comes from number fields: the rational numbers with new roots adjoined, like i, the square root of minus one. In the Gaussian integers, 5 splits, as (2 + i)(2 − i). 3 stays prime. Dedekind gave every number field a zeta function, a sum over its ideals, and Hecke proved in 1917 that it extends to the plane with a single pole. The Extended Riemann Hypothesis says that for every number field, the zeros in the strip lie on the line 1/2. For the Gaussian field, the zeta function is Riemann’s zeta times a Dirichlet L-function. Our script checks this at s = 2. So its zeros are the zeta zeros, plus new ones, the first at 6.02, 10.24 and 12.99.</p>
+<h3><span class="t num">1:37</span>A crowded few months</h3>
+<p>This claim lands in a crowded few months. On September 30, OpenAI’s result 003 claimed no zeros of zeta or of any Dirichlet L-function beyond real part 7/8. In October, Cureton and Thorner, with Axiom’s prover, claimed 31/32 for every number field. On November 20, Levent Alpöge, a mathematician at Anthropic, said that working with Claude he had a Lean proof of the Riemann hypothesis, and of GRH for Dirichlet L-functions; outside checks of that Lean passed the next day. A disclosure: Anthropic makes Claude, which helps make this series. Then Axiom, and Baiying Liu of Purdue, claimed the extended hypothesis for totally real and CM fields: Axiom assuming three theorems from the literature, Liu’s Lean now claiming none. On December 7, by OpenAI’s account, Alpöge announced that he and a colleague had used Claude on several problems in this release, sharing Lean statements; OpenAI’s paper says those proofs have yet to appear. Five days later, OpenAI claimed every number field.</p>
+<h3><span class="t num">2:44</span>The claim</h3>
+<p>The claim. Result 384 is one OpenAI paper, 145 pages, with no named authors, dated December 11 and merged into OpenAI’s repository at 9:28 in the morning, Pacific time, on December 12. Its Theorem 1.1: for every number field K, every zero of the Dedekind zeta function in the strip lies on the line where the real part is 1/2. With K the rational numbers, that is the Riemann hypothesis; the paper calls this a new proof. Corollary 1.2 goes further. Hecke L-functions of finite order, which include every Dirichlet L-function, have all their zeros in the strip on the line. Artin L-functions, from representations of Galois groups, have all their zeros and poles in the strip on the line. An appendix uses the theorem to count primes: short intervals, a little longer than the square root of where they start, contain primes of every Frobenius class. Alpöge’s Lean: the rational numbers and Dirichlet characters, which also settle abelian fields like the Gaussian field. Axiom and Liu: totally real and CM fields, beyond the abelian ones, like the cubic field of discriminant 148. OpenAI’s claim: every number field, including ones like the field of the cube root of two, which is neither. The paper’s section on earlier work says its corollary strengthens OpenAI’s own 7/8 for Dirichlet L-functions, cites Alpöge’s November note, Axiom and Liu, and Alpöge’s December announcement. It says it makes no claims of priority, that it was done independently of any knowledge of the December proofs, and that its argument is very different from Alpöge’s, even over the rationals. What is not claimed? The paper says its argument does not exclude poles of Artin L-functions on the critical line. So Artin’s conjecture, that these functions have no poles at all for nontrivial irreducible representations, stays open. Only Hecke characters of finite order are covered; by our reading, L-functions of modular forms or elliptic curves are not mentioned. Nothing is claimed about zeros being simple. And the Lean covers the theorem and the corollary, but not the prime-counting appendix.</p>
+<h3><span class="t num">5:07</span>How the proof goes</h3>
+<p>How the proof goes, by the paper’s own account. Its model is a proof about curves over finite fields: Stepanov’s method, in Bombieri’s version, which gives the Riemann hypothesis for curves. To count the points of a curve, build a nonzero function that vanishes at every point, to high order. It cannot have more zeros than poles, so the count is bounded. On a line over a field with Q elements, t^Q − t vanishes at every point. Over the integers, the paper uses the product formula: if every prime up to M divides a nonzero integer n, the sum of their logarithms is at most the logarithm of n. Which integer do many primes divide at once? A Vandermonde determinant, built from the powers of the numbers 0, 1, …, M. By Fermat’s little theorem, the column for t^p agrees with the column for t, modulo p. So every prime up to M divides it, some many times over. For M = 10, our script checks each prime: 2 divides it 38 times, at least the 25 the argument promises. The real work is multiplicity. Fix a large auxiliary prime q. By the prime number theorem, the primes between x and q times x, each weighted by its logarithm over itself, add up to about log q. Our script gets 1.6094 for q = 5 and x = 1,000,000, matching log 5. If the hypothesis failed, a zero off the line would push the sum above log q on well-chosen intervals of the same logarithmic length, by a small excess that persists when they are rescaled. To catch it, each prime must be counted m times while the bound grows by much less. Over the integers, the paper uses Fermat at the auxiliary prime: when m is a power of q, raising a base q digit to the m-th power leaves it unchanged modulo q. The price is extra digits, and what replaces a nonzero function is an increase in rank: rows that agree modulo q^m become independent at the integers themselves. Our script reproduces the paper’s small table: recording a difference of digits, instead of the digit, lets the rank grow from 9 to 27, for q = 3. One determinant is not enough, so the paper uses a tensor, an array with many indices. Here OpenAI’s tensor papers come in: building on Strassen’s asymptotic spectrum, the Euclidean geometry of tensors from November 24, our episode 379, and the arithmetic tensor geometry posted with this paper, family 382. Each index sits at a point in a plane, and a functional measures the tensor: an index copied to the three corners of a unit triangle counts 1.5 times the log of its number of values. Matching functionals at each prime detect divisibility, and a product formula ties them together. Then two bounds meet. If a zero sits off the line, the prime excess caps the gain per output at nearly zero. A long construction builds a family whose gain grows with the number of extra digits. Both cannot hold. For general fields, primes are sorted by Frobenius class, with Chebotarev’s density theorem, and the Hecke and Artin results follow by class field theory and Brauer’s induction. The paper cites no Colmez formula and no Brumer–Stark theorem, which Axiom’s proof assumes, and uses no theta lifts, which drive Alpöge’s.</p>
+<h3><span class="t num">8:38</span>What the Lean states</h3>
+<p>What the Lean states. Two comparator files. The first, adapted from Formal Conjectures, states the Riemann hypothesis exactly as Mathlib defines it, the same statement as Alpöge’s main theorem; GRH for primitive Dirichlet characters; and the extended hypothesis. Mathlib’s Dedekind zeta is only the series, so the statement takes every function holomorphic away from one that agrees with the series where it converges, and says its zeros in the strip lie on the line. By our reading, this is faithful. It does not itself assert that such a function exists, which Hecke proved; the development’s main theorem builds one. Liu’s statement asserts existence; Axiom’s states only that there are no zeros right of 1/2; both cover totally real and CM fields only. By our count, 1,081 Lean files, about 200,000 lines, almost all new. Our text search finds no sorry and no axiom declarations. The pull request says Lean and Comparator were not run. But by noon, a verification page on Andrew Sutherland’s MIT homepage reported a full sandboxed build, only Lean’s three standard axioms, every module replayed by two kernel checkers, and Comparator passing for both files, with the nanoda checker run although OpenAI’s settings leave it off. It adds that whether the statements say what the paper claims is a separate question. We did not build or run it ourselves.</p>
+<h3><span class="t num">10:09</span>Where it stands</h3>
+<p>Where it stands, on the afternoon of December 12, Pacific time, hours after the release. One preprint in OpenAI’s repository, not peer reviewed, and not on arXiv. The Lean is published, and Sutherland’s page reports every check passing, about 2.5 hours after the merge. That means the formal statements follow from the standard axioms, according to those checkers. It is not a review of the paper. Expert response on the mathematics: none yet, that we found; Hacker News comments and news sites repeat the claim. Posts on X said nothing had been verified yet. That matched the pull request, but the formal check has since been reported. Related episodes: 003, AX02, AN06 and AN07, AX11, AN14, and 379. If this paper holds, the zeros of every Dedekind zeta function in the critical strip lie on the critical line, and with them the Riemann hypothesis, its Dirichlet and Hecke relatives, and the zeros and poles of Artin L-functions, all by a route through the geometry of tensors.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=Episode%20384%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
