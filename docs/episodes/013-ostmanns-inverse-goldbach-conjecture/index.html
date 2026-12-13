@@ -86,7 +86,7 @@
 <div class="measure">
 <section aria-labelledby="claim">
 <h2 id="claim">The claim, in plain words</h2>
-<p>For sets <i>A</i> and <i>B</i> of nonnegative integers, <i>A</i> + <i>B</i> is the set of all sums <i>a</i> + <i>b</i>. Many sets split this way: every number from 10 on is {0, 1} plus the even numbers from 10 on. In his 1956 book <i>Additive Zahlentheorie</i>, Hans-Heinrich Ostmann conjectured that the primes do not: no two sets, each with at least two elements, have exactly the primes as their sums, even after adding or removing finitely many numbers. This is the inverse Goldbach problem, and <a href="https://www.erdosproblems.com/431">Erdős problem #431</a>.</p>
+<p>For sets <i>A</i> and <i>B</i> of nonnegative integers, <i>A</i> + <i>B</i> is the set of all sums <i>a</i> + <i>b</i>. Many sets split this way: every number from 10 on is {0, 1} plus the even numbers from 10 on. In his 1956 book <i>Additive Zahlentheorie</i>, Hans-Heinrich Ostmann conjectured that the <a class="gl-term" data-gl="prime" href="../../glossary/#prime" title="A whole number above 1 whose only divisors are 1 and itself.">primes</a> do not: no two sets, each with at least two elements, have exactly the primes as their sums, even after adding or removing finitely many numbers. This is the inverse Goldbach problem, and <a href="https://www.erdosproblems.com/431">Erdős problem #431</a>.</p>
 <p>Result 013 claims to prove it: if |<i>A</i>|, |<i>B</i>| ≥ 2, then <i>A</i> + <i>B</i> and the primes differ in infinitely many numbers. Either infinitely many primes are not sums, or infinitely many composite numbers are.</p>
 </section>
 
@@ -136,7 +136,7 @@
   <li><strong>Two infinite sets.</strong> A short sieve argument reduces to the case where both summands are infinite.</li>
   <li><strong>Residue clocks.</strong> Put <i>D</i> = −<i>B</i>. Every large sum is a prime larger than any fixed prime <i>p</i>, so, after setting aside small elements, <i>A</i> and <i>D</i> occupy disjoint residues mod <i>p</i>. A collision estimate shows that, on average over primes, the two parts are about equal in size.</li>
   <li><strong>No structure.</strong> The summands cannot correlate with quadratic characters, even with centres that move from prime to prime; higher-order characters follow by repeated Cauchy–Schwarz transfers.</li>
-  <li><strong>Coverage.</strong> Every large prime must be a sum. A positive statistic built from this coverage is compared, through a finite-field comparison of binary trees, with what the decorrelation allows; the two cannot both hold. The proof does not use the Green–Harper conjecture.</li>
+  <li><strong>Coverage.</strong> Every large prime must be a sum. A positive statistic built from this coverage is compared, through a finite-field comparison of binary trees, with what the decorrelation allows; the two cannot both hold. The proof does not use the Green–Harper <a class="gl-term" data-gl="conjecture" href="../../glossary/#conjecture" title="A statement that experts expect to be true but nobody has proved.">conjecture</a>.</li>
 </ol>
 </section>
 
@@ -144,7 +144,7 @@
 <h2 id="lean">The Lean statement</h2>
 <pre class="code"><code>theorem main : ∀ A B : Set ℕ, A.Nontrivial → B.Nontrivial →
     Set.Infinite ((A + B) ∆ {n : ℕ | Nat.Prime n})</code></pre>
-<p>This is the statement in the <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/OstmannPrimes.lean">challenge file</a>: <code>Nontrivial</code> means at least two elements, and ∆ is the symmetric difference. The proof behind it is about 4,400 files of OpenAI’s code, about 365,000 lines; a second, separate Lean proof of the same theorem by a different route adds about 3,200 files. A passing Comparator check would guarantee the statement from Lean’s standard axioms. Neither proof is in OpenAI’s formalization catalog yet, and we have not run the check.</p>
+<p>This is the statement in the <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/OstmannPrimes.lean">challenge file</a>: <code>Nontrivial</code> means at least two elements, and ∆ is the symmetric difference. The proof behind it is about 4,400 files of OpenAI’s code, about 365,000 lines; a second, separate <a class="gl-term" data-gl="lean" href="../../glossary/#lean" title="A programming language and proof assistant: you write definitions, statements and proofs in it, and it checks every step mechanically.">Lean</a> proof of the same theorem by a different route adds about 3,200 files. A passing <a class="gl-term" data-gl="comparator" href="../../glossary/#comparator" title="A checking tool from the Lean community.">Comparator</a> check would guarantee the statement from Lean’s standard <a class="gl-term" data-gl="axiom" href="../../glossary/#axiom" title="A statement accepted without proof as a starting point.">axioms</a>. Neither proof is in OpenAI’s <a class="gl-term" data-gl="formalization" href="../../glossary/#formalization" title="Rewriting mathematics in a language like Lean, in full detail, so that a computer can check it.">formalization</a> catalog yet, and we have not run the check.</p>
 </section>
 
 <section aria-labelledby="numbers">

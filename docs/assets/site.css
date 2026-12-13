@@ -1298,4 +1298,8 @@ main li { overflow-wrap: anywhere; }
 /* A Lean proof the lab published but says was not run, with no build log (lean_status.json "not_run"): hollow gold box. */
 .box.hollow, .ledger-row.is-unbuilt .box { border-color: var(--gold); background: transparent; }
 .ledger-row.is-unbuilt dd { color: var(--soft); }
+/* Glossary auto-links (build.py sync_glossary_links): read as ordinary text with a faint dotted underline. */
+a.gl-term { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--dim);
+  text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a.gl-term:hover, a.gl-term:focus-visible { color: var(--blue); text-decoration-color: var(--blue); }
 /* --- site_next additions: end --- */
