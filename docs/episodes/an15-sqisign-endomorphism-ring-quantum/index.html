@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A quantum attack on SQIsign? Anthropic’s subexponential algorithm, under a Riemann hypothesis | AI Proved What?</title>
+<meta name="description" content="Anthropic posted a 157-page paper claiming the first subexponential quantum algorithm for the supersingular endomorphism ring problem, the hard problem under the signature candidate SQIsign. The main result assumes an open Riemann hypothesis; the paper’s own cost estimate is not rigorous. Not peer reviewed, no Lean, no outside review found. Disclosure: Anthropic makes Claude, which helps make this series.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/an15-sqisign-endomorphism-ring-quantum/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="A quantum attack on SQIsign?">
+<meta property="og:description" content="Anthropic posted a 157-page paper claiming the first subexponential quantum algorithm for the supersingular endomorphism ring problem, the hard problem under the signature candidate SQIsign. The main result assumes an open Riemann hypothesis; the paper’s own cost estimate is not rigorous. Not peer reviewed, no Lean, no outside review found. Disclosure: Anthropic makes Claude, which helps make this series.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/an15-sqisign-endomorphism-ring-quantum/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/an15-sqisign-endomorphism-ring-quantum/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AN15: a quantum attack on SQIsign? The graph of the nine supersingular curves for p = 103, joined by isogenies of degree 2, with a path from a known curve to a public key.">
+<meta name="twitter:image:alt" content="AN15: a quantum attack on SQIsign? The graph of the nine supersingular curves for p = 103, joined by isogenies of degree 2, with a path from a known curve to a public key.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../glossary/">Glossary</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AN15 (Specials), December 2026</p>
+<h1>A quantum attack on SQIsign?</h1>
+<p class="subtitle">Anthropic posted a 157-page paper claiming the first subexponential quantum algorithm for the supersingular endomorphism ring problem, the hard problem under the signature candidate SQIsign. The main result assumes an open Riemann hypothesis, and the paper’s own cost estimate is not rigorous. It is not a break of SQIsign today.</p>
+<p class="disclosure"><strong>Disclosure:</strong> Anthropic makes Claude, which helps make this series, and this paper is Anthropic’s own. We hold it to the same standards as any other.</p>
+
+<div class="player" data-youtube="I4pfdDCF0es" data-title="AN15: a quantum attack on SQIsign?">
+  <a href="https://youtu.be/I4pfdDCF0es">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AN15: a quantum attack on SQIsign? The graph of the nine supersingular curves for p = 103, joined by isogenies of degree 2, with a path from a known curve to a public key.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">6:51. English captions available. The video loads from YouTube when you press play.</p>
+<!-- anth-disc:start -->
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. This page mentions Anthropic or its Claude models.</p>
+<!-- anth-disc:end -->
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/I4pfdDCF0es?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/I4pfdDCF0es?t=113" data-t="113"><span class="t">1:53</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/I4pfdDCF0es?t=213" data-t="213"><span class="t">3:33</span><span>How it works</span></a></li>
+  <li><a href="https://youtu.be/I4pfdDCF0es?t=348" data-t="348"><span class="t">5:48</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>Here is a small example, computed by us. Over a finite field with 103² elements, there are exactly nine supersingular <a class="gl-term" data-gl="elliptic-curve" href="../../glossary/#elliptic-curve" title="The solutions of an equation like y² = x³ + ax + b (with no repeated roots on the right).">elliptic curves</a>, counted by their j-invariant. Join two curves when a map of degree two, an isogeny, takes one to the other. You get this graph: connected, with at most three edges at each curve. For a cryptographic prime of 326 bits, the graph has about 2³²² curves. SQIsign publishes one of them as a public key. Finding a path to it from a known curve is believed to be hard. So is the equivalent problem: computing the curve’s endomorphism ring, all the maps from the curve to itself. That ring gives a secret key.</p>
+<p>How hard? For a prime p, the best quantum algorithm until now, by Biasse, Jao and Sankar, took about the fourth root of p gate operations. Earlier this year, Wesolowski, one of the SQIsign authors, found a classical attack taking, heuristically, about the cube root of p, with a huge amount of memory. The SQIsign team revised its parameters for it. Both costs are a fixed power of p: exponential in its number of digits. So the question: can a quantum computer do better than any fixed power?</p>
+<p>On December 21, 2026, Anthropic posted 157-page paper on <a class="gl-term" data-gl="hexagon" href="../../glossary/#hexagon" title="A new preprint server for mathematics, in public beta, set up in response to AI.">Hexagon</a>. It claims the first subexponential quantum algorithm for the problem. The gate count grows like e to the √(3/8) times the square root of log p times log log p. That is slower than any power of p. The qubits grow the same way, with √(1/6) in place of √(3/8). There is a condition. The main theorem assumes five heuristics. The paper proves them all, but two of the proofs assume the <a class="gl-term" data-gl="riemann-hypothesis" href="../../glossary/#riemann-hypothesis" title="Riemann’s 1859 guess that every zero of the zeta function, apart from the trivial ones, has real part exactly 1/2.">Riemann hypothesis</a> for Rankin–Selberg L-functions, which is open. Several steps also use the Riemann hypothesis for Dirichlet L-functions, which includes the original one. For that, the paper cites Alpöge’s <a class="gl-term" data-gl="lean" href="../../glossary/#lean" title="A programming language and proof assistant: you write definitions, statements and proofs in it, and it checks every step mechanically.">Lean</a> proof made with Claude, from AN07, which is not yet <a class="gl-term" data-gl="peer-review" href="../../glossary/#peer-review" title="Before a journal publishes a paper, the editor sends it to experts, the referees, who read it and recommend accepting, revising or rejecting it.">peer reviewed</a>.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">The numbers, and what it doesn’t claim</h2>
+<p>What would it cost? For the three SQIsign security levels, the paper estimates about 2⁷³, 2⁸³, and 2⁹¹ logical gates, give or take five in each exponent, on 2⁴² qubits and more: over 4 trillion, or about three hundred billion with up to twice the gates. The best earlier quantum algorithm, counted the same way, needed 2¹¹⁶ gates and up. NIST defines each level by key search on AES. With no limit on circuit depth, that takes about 2⁸³, 2¹¹⁶ and 2¹⁴⁸ gates. So the paper says the parameters fall short by about 10, 33 and 57 bits. Its own caveat: this estimate is not rigorous, it assumes the open Riemann hypothesis, and its counts do not come from compiled circuits.</p>
+<p>Where it stands, on December 22. Posted as a <a class="gl-term" data-gl="preprint" href="../../glossary/#preprint" title="A paper posted publicly before, or instead of, publication in a journal.">preprint</a>: yes. Peer reviewed: no. Checked in Lean: no. Outside <a class="gl-term" data-gl="expert-review" href="../../glossary/#expert-review" title="Our ledger row for checking by named, independent experts outside a journal: a group such as OSVerify has reviewed the proof, or someone is publicly said to be checking it.">expert review</a>: none that we found. The main result is conditional on a Riemann hypothesis that is still open, and the cost estimate is not rigorous. What is not claimed: a break of SQIsign today. No quantum computer is anywhere near hundreds of billions of qubits.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
+    <dd><a href="https://hexagonmath.org/2612.05516v1">Hexagon 2612.05516 v1</a>, December 21, 2026; 157 pages; CC BY 4.0; byline “Anthropic”.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
+    <dd>No. The paper has no Lean of its own; it cites a Lean proof of the Riemann hypothesis for Dirichlet <i>L</i>-functions (see AN07), which is not peer reviewed.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Outside expert review</dt>
+    <dd>None that we found. Two Hacker News posts had 7 points and no comments; we found no response from the SQIsign team or NIST.</dd>
+  </div>
+</dl>
+<p class="ledger-note"><!-- last-checked:start -->Last checked December 22, 2026.<!-- last-checked:end --> Not built or run by us.</p>
+<p>See also <a href="../an10-module-lattices-quantum-galactic/">AN10</a>, Anthropic’s quantum algorithms for lattices, and <a href="../an07-riemann-hypothesis-lean-checked/">AN07</a>, outside checks of the Lean proof of the Riemann hypothesis for Dirichlet <i>L</i>-functions (from <a href="../an06-riemann-hypothesis-lean/">AN06</a>).</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">How it works, and who wrote it</h2>
+<p>How does it work? Here is the idea, much simplified. Every isogeny from the public curve can be stored as a quantum state. The algorithm builds one carefully weighted superposition of all of them, a Gaussian state, where maps of small degree count most. It starts from maps whose degree is a small prime, and in each round jumps to <a class="gl-term" data-gl="prime" href="../../glossary/#prime" title="A whole number above 1 whose only divisors are 1 and itself.">primes</a> about the square of the size before. It uses the theory of modular forms to steer the amplitudes, so that the right superposition comes out. One copy of that state is enough: measured in stages, it gives what plays the role of one endomorphism. Then a classical step finishes: from one suitable endomorphism, it computes the whole ring, working with abelian varieties of up to eight dimensions. The cost comes from balancing two things: how large the primes are, and how much amplification is needed. That balance gives √(3/8).</p>
+<p>The classical step is new in its own right. Given one endomorphism of the right kind, the paper computes the ring in <a class="gl-term" data-gl="polynomial-time" href="../../glossary/#polynomial-time" title="An algorithm runs in polynomial time when its number of steps grows at most like a fixed power of the input’s size.">polynomial time</a> on an ordinary computer. It calls this step unconditional: for the primes these schemes use, it needs no Riemann hypothesis at all. Some isogeny schemes, SCALLOP and its variants, publish such an endomorphism with each key. The paper says their rings can now be computed classically in polynomial time. The classical step does not apply to CSIDH, which already had a subexponential quantum attack, and the paper says nothing changes there. But if the Riemann hypothesis holds, the quantum algorithm also recovers keys for another candidate, PRISM.</p>
+<p>Who wrote it? The byline says Anthropic, and names no person. Hexagon labels it primarily <a class="gl-term" data-gl="ai-assisted" href="../../glossary/#ai-assisted" title="AI-assisted work has human authors who used AI along the way;">AI-generated</a> text, and, for human understanding, no parts. News reports say Anthropic said that Claude did the main research and writing, with a little technical guidance from people. We did not find that statement in a primary source. There is no Lean, and no peer review. When we looked, two posts on Hacker News had seven points between them and no comments, and we found no response from the SQIsign team or from NIST.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: for p = 103 there are exactly 9 supersingular j-invariants (5 of them in the prime field); their 2-isogeny graph is connected, with at most 3 distinct neighbours each.</li>
+  <li>Ours: the round-3 SQIsign primes 3·2³²⁴−1, 27·2⁵⁰⁰−1 and 17·2⁶⁶⁴−1 have 326, 505 and 669 bits; for the first, the number of supersingular curves is about 2³²².</li>
+  <li>Ours: the fourth root of p is about 2⁸¹·⁴, 2¹²⁶·² and 2¹⁶⁷ for those primes; √(3/8) ≈ 0.612 and 1/√6 ≈ 0.408.</li>
+  <li>Ours, from the paper’s Table 1: the gaps between its gate estimates (2⁷³, 2⁸³, 2⁹¹) and AES key search (2⁸³, 2¹¹⁶, 2¹⁴⁸) are 10, 33 and 57 bits; 2⁴² is about 4.4 trillion.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>Anthropic, <a href="https://hexagonmath.org/2612.05516v1">A subexponential quantum algorithm for the supersingular endomorphism ring problem</a>, Hexagon 2612.05516 v1, December 21, 2026 (<a href="https://hexagonmath.org/pdf/2612.05516v1">PDF</a>, CC BY 4.0).</li>
+  <li><a href="https://sqisign.org/spec/sqisign-20260901.pdf">SQIsign specification</a>, version of September 1, 2026, from <a href="https://sqisign.org/">sqisign.org</a>.</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Anthropic beyond using its product Claude.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AN15. Before we start: Anthropic makes Claude, which helps make this series, and the paper in this episode is Anthropic’s own. We hold it to the same standards as any other. Quantum computers, if they are ever built at scale, would break most of today’s signatures. So cryptographers are choosing replacements. One candidate, in the third round of NIST’s search for extra signature schemes, is called SQIsign. Its team says its public key and signature, together, are the smallest of any post-quantum signature. Its security rests on curves. Here is a small example, computed by us. Over a finite field with 103² elements, there are exactly nine supersingular elliptic curves, counted by their j-invariant. Join two curves when a map of degree two, an isogeny, takes one to the other. You get this graph: connected, with at most three edges at each curve. For a cryptographic prime of 326 bits, the graph has about 2³²² curves. SQIsign publishes one of them as a public key. Finding a path to it from a known curve is believed to be hard. So is the equivalent problem: computing the curve’s endomorphism ring, all the maps from the curve to itself. That ring gives a secret key. How hard? For a prime p, the best quantum algorithm until now, by Biasse, Jao and Sankar, took about the fourth root of p gate operations. Earlier this year, Wesolowski, one of the SQIsign authors, found a classical attack taking, heuristically, about the cube root of p, with a huge amount of memory. The SQIsign team revised its parameters for it. Both costs are a fixed power of p: exponential in its number of digits. So the question: can a quantum computer do better than any fixed power?</p>
+<h3><span class="t num">1:53</span>The claim</h3>
+<p>On December 21, 2026, Anthropic posted 157-page paper on Hexagon. It claims the first subexponential quantum algorithm for the problem. The gate count grows like e to the √(3/8) times the square root of log p times log log p. That is slower than any power of p. The qubits grow the same way, with √(1/6) in place of √(3/8). There is a condition. The main theorem assumes five heuristics. The paper proves them all, but two of the proofs assume the Riemann hypothesis for Rankin–Selberg L-functions, which is open. Several steps also use the Riemann hypothesis for Dirichlet L-functions, which includes the original one. For that, the paper cites Alpöge’s Lean proof made with Claude, from AN07, which is not yet peer reviewed. What would it cost? For the three SQIsign security levels, the paper estimates about 2⁷³, 2⁸³, and 2⁹¹ logical gates, give or take five in each exponent, on 2⁴² qubits and more: over 4 trillion, or about three hundred billion with up to twice the gates. The best earlier quantum algorithm, counted the same way, needed 2¹¹⁶ gates and up. NIST defines each level by key search on AES. With no limit on circuit depth, that takes about 2⁸³, 2¹¹⁶ and 2¹⁴⁸ gates. So the paper says the parameters fall short by about 10, 33 and 57 bits. Its own caveat: this estimate is not rigorous, it assumes the open Riemann hypothesis, and its counts do not come from compiled circuits.</p>
+<h3><span class="t num">3:33</span>How it works</h3>
+<p>How does it work? Here is the idea, much simplified. Every isogeny from the public curve can be stored as a quantum state. The algorithm builds one carefully weighted superposition of all of them, a Gaussian state, where maps of small degree count most. It starts from maps whose degree is a small prime, and in each round jumps to primes about the square of the size before. It uses the theory of modular forms to steer the amplitudes, so that the right superposition comes out. One copy of that state is enough: measured in stages, it gives what plays the role of one endomorphism. Then a classical step finishes: from one suitable endomorphism, it computes the whole ring, working with abelian varieties of up to eight dimensions. The cost comes from balancing two things: how large the primes are, and how much amplification is needed. That balance gives √(3/8). The classical step is new in its own right. Given one endomorphism of the right kind, the paper computes the ring in polynomial time on an ordinary computer. It calls this step unconditional: for the primes these schemes use, it needs no Riemann hypothesis at all. Some isogeny schemes, SCALLOP and its variants, publish such an endomorphism with each key. The paper says their rings can now be computed classically in polynomial time. The classical step does not apply to CSIDH, which already had a subexponential quantum attack, and the paper says nothing changes there. But if the Riemann hypothesis holds, the quantum algorithm also recovers keys for another candidate, PRISM. Who wrote it? The byline says Anthropic, and names no person. Hexagon labels it primarily AI-generated text, and, for human understanding, no parts. News reports say Anthropic said that Claude did the main research and writing, with a little technical guidance from people. We did not find that statement in a primary source. There is no Lean, and no peer review. When we looked, two posts on Hacker News had seven points between them and no comments, and we found no response from the SQIsign team or from NIST.</p>
+<h3><span class="t num">5:48</span>Where it stands</h3>
+<p>Where it stands, on December 22. Posted as a preprint: yes. Peer reviewed: no. Checked in Lean: no. Outside expert review: none that we found. The main result is conditional on a Riemann hypothesis that is still open, and the cost estimate is not rigorous. What is not claimed: a break of SQIsign today. No quantum computer is anywhere near hundreds of billions of qubits. This is a Specials episode. It follows AN10, Anthropic’s quantum algorithm for lattices, which the paper itself called galactic. This one names concrete numbers. If it holds, the quantum security of SQIsign would rest on larger primes: the paper says the number of digits of p would need to grow almost like the square of the security level. Experts will have to read all 157 pages first. Once more: Anthropic makes Claude, which helps make this series, and this paper is Anthropic’s.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AN15%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
