@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal models in every dimension, now in Lean? Axiom’s formalization of a 2006 theorem | AI Proved What?</title>
+<meta name="description" content="Axiom Math says it has formalized in Lean the main theorem of Birkar, Cascini, Hacon and McKernan on the existence of minimal models, over the complex numbers. By our reading the statement matches the paper’s. The code was written with AI agents; independent human review has not been established, and we found no public build. A known, peer-reviewed theorem; not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/ax15-existence-of-minimal-models-lean/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Minimal models in every dimension, now in Lean?">
+<meta property="og:description" content="Axiom Math says it has formalized in Lean the main theorem of Birkar, Cascini, Hacon and McKernan on the existence of minimal models, over the complex numbers. By our reading the statement matches the paper’s. The code was written with AI agents; independent human review has not been established, and we found no public build. A known, peer-reviewed theorem; not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/ax15-existence-of-minimal-models-lean/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/ax15-existence-of-minimal-models-lean/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AX15: minimal models in every dimension, now in Lean? A bar chart of pluricanonical forms by degree: 4, 10, 20, 35, 55, 80.">
+<meta name="twitter:image:alt" content="AX15: minimal models in every dimension, now in Lean? A bar chart of pluricanonical forms by degree: 4, 10, 20, 35, 55, 80.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../glossary/">Glossary</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AX15 (Specials), December 2026</p>
+<h1>Minimal models in every dimension, now in Lean?</h1>
+<p class="subtitle">Axiom Math says it has formalized in Lean the main theorem of Birkar, Cascini, Hacon and McKernan, a known and peer-reviewed result. By our reading the statement matches the paper’s. The code was written with AI agents, and independent human review has not been established.</p>
+<!-- disclosure:start -->
+<div class="banner banner-disclosure" role="note"><p>Anthropic makes Claude, which helps make this series. This project’s metadata names Claude Opus 5.5 and Claude Sonnet 5.5.</p></div>
+<!-- disclosure:end -->
+<p class="disclosure"><strong>Disclosure:</strong> Anthropic makes Claude, which helps make this series. This project’s metadata names Claude Opus 5.5 and Claude Sonnet 5.5. We hold it to the same standards as any other.</p>
+
+<div class="player" data-youtube="HSp8Nu_EEjU" data-title="AX15: minimal models in every dimension, now in Lean?">
+  <a href="https://youtu.be/HSp8Nu_EEjU">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AX15: minimal models in every dimension, now in Lean? A bar chart of pluricanonical forms by degree: 4, 10, 20, 35, 55, 80.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">7:25. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/HSp8Nu_EEjU?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/HSp8Nu_EEjU?t=150" data-t="150"><span class="t">2:30</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/HSp8Nu_EEjU?t=247" data-t="247"><span class="t">4:07</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/HSp8Nu_EEjU?t=387" data-t="387"><span class="t">6:27</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>That is not automatic. Take polynomials in x and y, and keep only the constants and the terms that contain y. Then y, xy, x²y, and so on, can never be built from the others. That ring needs infinitely many generators. So here is the question. For every smooth projective variety, in every dimension, is a finite list of forms enough? It is tied to a second question. Blow up a point of our surface, and a new curve E appears, which the canonical class K meets minus one times. The forms stay the same. Contract that curve, and you are back on the minimal model, where K is never negative on a curve. In higher dimensions, whenever K is a limit of effective divisors, is there always a minimal model to go to?</p>
+<p>In 2006, Birkar, Cascini, Hacon and McKernan answered the first question, and the second in many cases. Their paper appeared in the Journal of the American Mathematical Society in 2010. Its main theorem starts with a space X, projective over a base U, and a boundary divisor Delta, with mild singularities called klt. Everything is measured over U. Write D for K plus Delta. Suppose that D is big, which means it has sections growing as fast as they can. Or suppose that Delta is big, and D is a limit of effective divisors. Then, part one, there is a log terminal model, the version of a minimal model for pairs. Part two: if D is big, there is also a log canonical model. Part three: if D is Q-Cartier, its ring of sections is finitely generated. And as a <a class="gl-term" data-gl="corollary" href="../../glossary/#corollary" title="A statement that follows from a theorem with little or no extra work.">corollary</a>, the canonical ring of every smooth projective variety is finitely generated.</p>
+<p>On December 21, 2026, Axiom Math announced a <a class="gl-term" data-gl="lean" href="../../glossary/#lean" title="A programming language and proof assistant: you write definitions, statements and proofs in it, and it checks every step mechanically.">Lean</a> <a class="gl-term" data-gl="formalization" href="../../glossary/#formalization" title="Rewriting mathematics in a language like Lean, in full detail, so that a computer can check it.">formalization</a> of all three parts, over the complex numbers, in every dimension. The repository, AxiomMath/BCHM, was created a week before. It has one main theorem for each part. It also proves the corollary for smooth projective varieties, and extends it to smooth proper ones. By our count, it has 5,201 Lean files, and about 2.87 million lines. That is about 811,000 more than Axiom’s earlier minimal model library, from AX10, which it builds on. Our text search finds no added <a class="gl-term" data-gl="axiom" href="../../glossary/#axiom" title="A statement accepted without proof as a starting point.">axiom</a>, and a single <a class="gl-term" data-gl="sorry" href="../../glossary/#sorry" title="A Lean keyword that stands in for a missing proof.">sorry</a>, in the <a class="gl-term" data-gl="challenge-file" href="../../glossary/#challenge-file" title="A short Lean file, meant to be read by people, that states the headline theorems with sorry in place of proofs and imports only Mathlib.">challenge file</a>, which is there to state the problem and leave the proof open.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What it doesn’t claim</h2>
+<p>Is the statement right? We compared the three Lean theorems with Theorem 1.2, by reading. Every hypothesis has a counterpart, and so does every conclusion. We also read the definitions just below: klt, big, pseudo-effective, and the two kinds of model. They match the paper’s, some in an equivalent form. We did not check the layers beneath those. For the canonical ring, there is extra help. The challenge file is 50 lines long, and imports only <a class="gl-term" data-gl="mathlib" href="../../glossary/#mathlib" title="The large shared library of mathematics written in Lean by its community, from basic algebra to the zeta function.">Mathlib</a>. It defines the ring from scratch, so a reader can judge that statement without Axiom’s library. Now, what is not claimed. No new mathematics: this theorem was already proved, and <a class="gl-term" data-gl="peer-review" href="../../glossary/#peer-review" title="Before a journal publishes a paper, the editor sends it to experts, the referees, who read it and recommend accepting, revising or rejecting it.">peer reviewed</a>. Not that every sequence of flips stops: the paper says it does not prove that. Not a minimal model for every variety: part one needs something to be big. And nothing beyond the complex numbers.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Original theorem peer reviewed</dt>
+    <dd><a href="https://arxiv.org/abs/math/0610203">arXiv 2006</a>; <a href="https://doi.org/10.1090/S0894-0347-09-00649-3">J. Amer. Math. Soc. 23 (2010)</a>, 405–468.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean code released</dt>
+    <dd><a href="https://github.com/AxiomMath/BCHM">AxiomMath/BCHM</a>, created December 14, 2026; read by us at <a href="https://github.com/AxiomMath/BCHM/tree/0fd9c426553b6fa0f99f25a52f5cbb83c2fb7e8d">0fd9c42</a> (Lean v4.35.0); <a href="https://axiommath.ai/research/bchm-formalization/">blog post</a> December 21.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Public machine check</dt>
+    <dd>None found: no public test runs or logs. Axiom’s <a href="https://github.com/AxiomMath/BCHM/pull/1">pull request #1</a> reports 5,201 of 5,201 files checked and only the three standard axioms for four main results, and says that a separate style gate did not pass.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Independent build</dt>
+    <dd>None that we found. <a href="https://github.com/AxiomMath/BCHM/issues/2">Issue #2</a> proposes reproducible checks; it had no reply when we looked.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Human review of the Lean</dt>
+    <dd>The <a href="https://github.com/AxiomMath/BCHM/blob/0fd9c426553b6fa0f99f25a52f5cbb83c2fb7e8d/formalization.yaml">metadata</a> says “self-assessed”, and that independent human review of the full formalization “has not been established”. The 1,582 StacksFrontier modules it imports directly have “not yet had human review” (<a href="https://github.com/AxiomMath/Stacks/blob/c496df0d9beea9deaeabcea8492605f9a0a2313b/formalization.yaml">Stacks metadata</a>).</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Statement matches Theorem 1.2</dt>
+    <dd>By our reading of the three Lean theorems and the definitions just below them, some of which are equivalent rewordings. We did not check the layers beneath.</dd>
+  </div>
+</dl>
+<p class="ledger-note"><!-- last-checked:start -->Last checked December 22, 2026.<!-- last-checked:end --> Not built or run by us.</p>
+<p>See also <a href="../ax10-minimal-model-program-lean/">AX10</a>, the minimal model program, and <a href="../ax06-stacks-project-lean/">AX06</a>, the Stacks Project.</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">How the proof goes, and who wrote it</h2>
+<p>How does the proof go? The paper proves six theorems together, A to F, climbing one dimension at a time. Theorem A gives a special kind of flip. B is a finiteness statement near a chosen divisor. C gives log terminal models. D is non-vanishing: it finds an effective divisor to work with. E says there are only finitely many models. And F is finite generation. In the paper, E and F in one dimension give B and A in the next; the step to A comes from earlier work of Hacon and McKernan. A and B give C, then D, E and F follow, and the spiral goes up again. The Lean has six matching theorems, stated over projective bases, and wired slightly differently. By our reading, it gets A from C one dimension down, not from F. Axiom says this structure suits formalization: it mapped the dependencies in a blueprint, then gave the parts to AI agents working in parallel.</p>
+<p>Who wrote it? The repository’s metadata lists Brian Nugent and Axiom Math as authors. The post says AI agents, and names no model. The metadata does: Claude Opus 5.5 and Claude Sonnet 5.5, in a framework called AxiomCode Fleet. It calls the method autonomous, and adds that the split into tasks was human-guided. Four of the nine commits, which reorganize the files, also credit AxiomProver. As for review, the metadata says self-assessed, and that independent human review of the full formalization has not been established.</p>
+<p>And the machine checks? In a pull request, Axiom reports that its own checker passed all 5,201 files, and that four main results use only the <a class="gl-term" data-gl="standard-axioms" href="../../glossary/#standard-axioms" title="Lean’s command #print axioms lists every axiom a theorem depends on.">three standard axioms</a>. The same page says that a separate style gate did not pass. We found no public log of those runs, and the repository has no public test runs. Within a day of the announcement, a reader opened an issue proposing reproducible checks. When we looked, it had no reply. The library also rests on Axiom’s Stacks library, from AX06. It directly imports 1,582 modules from StacksFrontier, the part that Axiom’s own metadata says has not yet had human review.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: a smooth quintic surface has 4, 10, 20, 35, 55 and 80 independent pluricanonical forms in degrees 1 to 6; the first four generate the canonical ring.</li>
+  <li>Ours: the ring spanned by 1 and the monomials containing y needs y, xy, x²y, … as generators, infinitely many.</li>
+  <li>Ours: 5,201 Lean files and 2,865,326 lines, 811,049 more than the AX10 library (2,054,277); no added axiom; one sorry, in the 50-line challenge file.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li><a href="https://axiommath.ai/research/bchm-formalization/">“Existence of Minimal Models, Formalized in Lean”</a>, Axiom Math, December 21, 2026.</li>
+  <li><a href="https://github.com/AxiomMath/BCHM">AxiomMath/BCHM</a> (Apache 2.0): <a href="https://github.com/AxiomMath/BCHM/blob/0fd9c426553b6fa0f99f25a52f5cbb83c2fb7e8d/MMP/AlgebraicGeometry/MMP/MinimalModel/Existence/LogTerminalModelExists.lean">part 1</a>, <a href="https://github.com/AxiomMath/BCHM/blob/0fd9c426553b6fa0f99f25a52f5cbb83c2fb7e8d/MMP/AlgebraicGeometry/MMP/MinimalModel/Existence/LogCanonicalModelExists.lean">part 2</a>, <a href="https://github.com/AxiomMath/BCHM/blob/0fd9c426553b6fa0f99f25a52f5cbb83c2fb7e8d/MMP/AlgebraicGeometry/MMP/FiniteGeneration/LogCanonicalRingFG.lean">part 3</a>, the <a href="https://github.com/AxiomMath/BCHM/blob/0fd9c426553b6fa0f99f25a52f5cbb83c2fb7e8d/MMP/AlgebraicGeometry/MMP/MinimalModel/Existence/InductionStep.lean">induction step</a> and the <a href="https://github.com/AxiomMath/BCHM/blob/0fd9c426553b6fa0f99f25a52f5cbb83c2fb7e8d/Challenge/CanonicalRing.lean">challenge file</a>.</li>
+  <li>C. Birkar, P. Cascini, C. D. Hacon, J. McKernan, <a href="https://arxiv.org/abs/math/0610203">Existence of minimal models for varieties of log general type</a>.</li>
+</ul>
+<p>AI Proved What? is independent, not affiliated with Axiom Math, and not affiliated with Anthropic beyond using its product Claude.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AX15. Before we start: Anthropic makes Claude, which helps make this series, and the project in this episode names two Claude models among its tools. We hold it to the same standards as any other. Take a smooth surface in projective space, cut out by one equation of degree five. On it live objects called pluricanonical forms. They come in degrees, and multiplying two of them gives another. In degree one there are four independent forms. In degree two, ten. Then twenty, then thirty-five, and so on, forever. Together they make the canonical ring. Yet the whole infinite list comes from the first four: multiply and add them, and you get everything. The ring is finitely generated. That is not automatic. Take polynomials in x and y, and keep only the constants and the terms that contain y. Then y, xy, x²y, and so on, can never be built from the others. That ring needs infinitely many generators. So here is the question. For every smooth projective variety, in every dimension, is a finite list of forms enough? It is tied to a second question. Blow up a point of our surface, and a new curve E appears, which the canonical class K meets minus one times. The forms stay the same. Contract that curve, and you are back on the minimal model, where K is never negative on a curve. In higher dimensions, whenever K is a limit of effective divisors, is there always a minimal model to go to? In 2006, Birkar, Cascini, Hacon and McKernan answered the first question, and the second in many cases. Their paper appeared in the Journal of the American Mathematical Society in 2010. Its main theorem starts with a space X, projective over a base U, and a boundary divisor Delta, with mild singularities called klt. Everything is measured over U. Write D for K plus Delta. Suppose that D is big, which means it has sections growing as fast as they can. Or suppose that Delta is big, and D is a limit of effective divisors. Then, part one, there is a log terminal model, the version of a minimal model for pairs. Part two: if D is big, there is also a log canonical model. Part three: if D is Q-Cartier, its ring of sections is finitely generated. And as a corollary, the canonical ring of every smooth projective variety is finitely generated.</p>
+<h3><span class="t num">2:30</span>The claim</h3>
+<p>On December 21, 2026, Axiom Math announced a Lean formalization of all three parts, over the complex numbers, in every dimension. The repository, AxiomMath/BCHM, was created a week before. It has one main theorem for each part. It also proves the corollary for smooth projective varieties, and extends it to smooth proper ones. By our count, it has 5,201 Lean files, and about 2.87 million lines. That is about 811,000 more than Axiom’s earlier minimal model library, from AX10, which it builds on. Our text search finds no added axiom, and a single sorry, in the challenge file, which is there to state the problem and leave the proof open. Is the statement right? We compared the three Lean theorems with Theorem 1.2, by reading. Every hypothesis has a counterpart, and so does every conclusion. We also read the definitions just below: klt, big, pseudo-effective, and the two kinds of model. They match the paper’s, some in an equivalent form. We did not check the layers beneath those. For the canonical ring, there is extra help. The challenge file is 50 lines long, and imports only Mathlib. It defines the ring from scratch, so a reader can judge that statement without Axiom’s library. Now, what is not claimed. No new mathematics: this theorem was already proved, and peer reviewed. Not that every sequence of flips stops: the paper says it does not prove that. Not a minimal model for every variety: part one needs something to be big. And nothing beyond the complex numbers.</p>
+<h3><span class="t num">4:07</span>How the proof goes</h3>
+<p>How does the proof go? The paper proves six theorems together, A to F, climbing one dimension at a time. Theorem A gives a special kind of flip. B is a finiteness statement near a chosen divisor. C gives log terminal models. D is non-vanishing: it finds an effective divisor to work with. E says there are only finitely many models. And F is finite generation. In the paper, E and F in one dimension give B and A in the next; the step to A comes from earlier work of Hacon and McKernan. A and B give C, then D, E and F follow, and the spiral goes up again. The Lean has six matching theorems, stated over projective bases, and wired slightly differently. By our reading, it gets A from C one dimension down, not from F. Axiom says this structure suits formalization: it mapped the dependencies in a blueprint, then gave the parts to AI agents working in parallel. Who wrote it? The repository’s metadata lists Brian Nugent and Axiom Math as authors. The post says AI agents, and names no model. The metadata does: Claude Opus 5.5 and Claude Sonnet 5.5, in a framework called AxiomCode Fleet. It calls the method autonomous, and adds that the split into tasks was human-guided. Four of the nine commits, which reorganize the files, also credit AxiomProver. As for review, the metadata says self-assessed, and that independent human review of the full formalization has not been established. And the machine checks? In a pull request, Axiom reports that its own checker passed all 5,201 files, and that four main results use only the three standard axioms. The same page says that a separate style gate did not pass. We found no public log of those runs, and the repository has no public test runs. Within a day of the announcement, a reader opened an issue proposing reproducible checks. When we looked, it had no reply. The library also rests on Axiom’s Stacks library, from AX06. It directly imports 1,582 modules from StacksFrontier, the part that Axiom’s own metadata says has not yet had human review.</p>
+<h3><span class="t num">6:27</span>Where it stands</h3>
+<p>Where it stands, on December 22. The original theorem: published and peer reviewed. The Lean code: released. Axiom’s own checks: reported as passed, without public logs. Independent build: none that we found. Human review of the Lean: not established, by the project’s own account. The statement matches the paper’s Theorem 1.2, by our reading. Not built or run by us. This is a Specials episode. It follows AX10, the minimal model program, and AX06, the Stacks Project. If it holds, a cornerstone of modern algebraic geometry, true in every dimension, now has a proof that a computer can check line by line. What remains is for someone outside Axiom to run it, and for people to read the definitions. Once more: Anthropic makes Claude, which helps make this series, and Claude models are named in this project.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AX15%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
