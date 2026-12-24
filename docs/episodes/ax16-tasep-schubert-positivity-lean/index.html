@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racing particles, Schubert positive? A claimed proof of a 2011 conjecture, formalized in Lean | AI Proved What?</title>
+<meta name="description" content="Colin Defant of Axiom Math posted a paper saying the steady-state weights of the inhomogeneous TASEP on a ring are Schubert positive in both sets of rates, proving conjectures of Lam and Williams and of Cantini, with a Lean formalization that assumes five literature facts. Not peer reviewed; the comparator has not been run; not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/ax16-tasep-schubert-positivity-lean/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Racing particles, Schubert positive?">
+<meta property="og:description" content="Colin Defant of Axiom Math posted a paper saying the steady-state weights of the inhomogeneous TASEP on a ring are Schubert positive in both sets of rates, proving conjectures of Lam and Williams and of Cantini, with a Lean formalization that assumes five literature facts. Not peer reviewed; the comparator has not been run; not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/ax16-tasep-schubert-positivity-lean/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/ax16-tasep-schubert-positivity-lean/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AX16: racing particles, Schubert positive? Four numbered particles on a ring, with clockwise arrows.">
+<meta name="twitter:image:alt" content="AX16: racing particles, Schubert positive? Four numbered particles on a ring, with clockwise arrows.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../glossary/">Glossary</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AX16 (Specials), December 2026</p>
+<h1>Racing particles, Schubert positive?</h1>
+<p class="subtitle">Colin Defant of Axiom Math says the long-run weights of numbered particles racing on a ring are Schubert positive in both sets of rates, proving conjectures from 2011 and 2016, and that the results are formalized in Lean, assuming five facts from the literature. Not peer reviewed.</p>
+<!-- disclosure:start -->
+<div class="banner banner-disclosure" role="note"><p>Anthropic makes Claude, which helps make this series. Both commits of the Lean repository credit Claude Opus 5.5 as co-author.</p></div>
+<!-- disclosure:end -->
+<p class="disclosure"><strong>Disclosure:</strong> Anthropic makes Claude, which helps make this series. Both commits of the Lean repository credit Claude Opus 5.5 as co-author. We hold it to the same standards as any other.</p>
+
+<div class="player" data-youtube="StFpjxLlxME" data-title="AX16: racing particles, Schubert positive?">
+  <a href="https://youtu.be/StFpjxLlxME">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AX16: racing particles, Schubert positive? Four numbered particles on a ring, with clockwise arrows.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">6:04. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/StFpjxLlxME?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/StFpjxLlxME?t=100" data-t="100"><span class="t">1:40</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/StFpjxLlxME?t=192" data-t="192"><span class="t">3:12</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/StFpjxLlxME?t=305" data-t="305"><span class="t">5:05</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>This is AX16. Before we start: Anthropic makes Claude, which helps make this series, and the code in this episode credits a Claude model in its commits. We hold it to the same standards as any other. Put four numbered particles on a ring. Whenever a particle is directly followed, clockwise, by a particle with a larger number, the two can swap. The smaller one overtakes. Each swap has its own rate, x for the particle that jumps, plus u for the particle it jumps over. Let it run for a long time, and each arrangement settles at a fixed share of the time. With every rate equal to one, the arrangement 1432, together with its rotations, holds three eighths of the time. 1234, with its rotations, holds only one twenty-fourth. Our simulation agrees.</p>
+<p>Keep the rates as letters, and each long-run share becomes a polynomial in the x’s and the u’s. With three particles, they are x₁ + u₁, and x₁ + x₂ + u₁ + u₂. Each is a Schubert polynomial in the x’s, plus one in the u’s. Schubert polynomials are a family indexed by permutations. Every polynomial is a combination of them, and in geometry, a sum with nonnegative whole-number coefficients usually means something is being counted. In 2011, with the u’s set to zero, Lam and Williams conjectured that, after a common rescaling, every weight is a nonnegative sum of Schubert polynomials. In 2016, Cantini added the u’s, and conjectured that the polynomials have nonnegative coefficients. Kim and Williams later proved special cases.</p>
+<p>On December 21, 2026, Colin Defant of Axiom Math posted a paper on <a class="gl-term" data-gl="arxiv" href="../../glossary/#arxiv" title="The free online server, run by Cornell, where most mathematics and physics preprints are posted.">arXiv</a>. Its main theorem: for every number of particles and every arrangement, the polynomial weight is a sum of products, one Schubert polynomial in the x’s times one in the u’s, with nonnegative whole-number coefficients. The same holds after dividing out the largest product of rates that divides it, which the paper names eta. The paper says this proves the <a class="gl-term" data-gl="conjecture" href="../../glossary/#conjecture" title="A statement that experts expect to be true but nobody has proved.">conjectures</a> of Lam and Williams, and of Cantini. With the u’s set to zero, it proves a finer version too, and it gives a formula for each weight. For four particles, we solved the system exactly and found the expansions. All coefficients came out nonnegative, as claimed. We also checked the paper’s worked example with five particles.</p>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">The Lean</h2>
+<p>The <a class="gl-term" data-gl="lean" href="../../glossary/#lean" title="A programming language and proof assistant: you write definitions, statements and proofs in it, and it checks every step mechanically.">Lean</a> is in the repository AxiomMath/TasepSchubert. By our count, it has 180 Lean files, and about 32,000 lines. It states and proves all nine numbered results of the paper, assuming five facts. These five facts from the literature, such as a theorem of Kim and Williams and standard results from Fulton’s Intersection Theory, are stated in Lean and taken as hypotheses, not proved. The paper says it <a class="gl-term" data-gl="formalization" href="../../glossary/#formalization" title="Rewriting mathematics in a language like Lean, in full detail, so that a computer can check it.">formalized</a> the results relative to standard literature. A <a class="gl-term" data-gl="challenge-file" href="../../glossary/#challenge-file" title="A short Lean file, meant to be read by people, that states the headline theorems with sorry in place of proofs and imports only Mathlib.">challenge file</a>, which imports only <a class="gl-term" data-gl="mathlib" href="../../glossary/#mathlib" title="The large shared library of mathematics written in Lean by its community, from basic algebra to the zeta function.">Mathlib</a>, restates the nine results with <a class="gl-term" data-gl="sorry" href="../../glossary/#sorry" title="A Lean keyword that stands in for a missing proof.">sorry</a>, so that a checking tool can compare them with the proofs. The README says that tool has not yet been run.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Paper posted</dt>
+    <dd><a href="https://arxiv.org/abs/2612.35056">arXiv:2612.35056v1</a>, December 21, 2026; single author. Not peer reviewed.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Lean code released</dt>
+    <dd><a href="https://github.com/AxiomMath/TasepSchubert">AxiomMath/TasepSchubert</a>, created December 20, 2026; read by us at <a href="https://github.com/AxiomMath/TasepSchubert/tree/c95eb2e94029f27b25d2a818f8833147258ccf7a">c95eb2e</a> (Lean v4.36.0). Five facts from the literature are taken as hypotheses (<a href="https://github.com/AxiomMath/TasepSchubert/blob/c95eb2e94029f27b25d2a818f8833147258ccf7a/README.md">README</a>).</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Comparator run</dt>
+    <dd>The README says the comparator, which checks the <a href="https://github.com/AxiomMath/TasepSchubert/blob/c95eb2e94029f27b25d2a818f8833147258ccf7a/Challenge/Basic.lean">challenge statements</a> against the proofs, “has not yet been run on this repository.”</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Independent build</dt>
+    <dd>None that we found. A build check was added and <a href="https://github.com/AxiomMath/TasepSchubert/commit/c95eb2e94029f27b25d2a818f8833147258ccf7a">removed a day later</a>; GitHub shows no runs.</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Our small-case check</dt>
+    <dd>Four particles solved exactly, all weights expanded with nonnegative coefficients; the paper’s five-particle example 13524 matches the exact chain at random rational rates.</dd>
+  </div>
+</dl>
+<p class="ledger-note"><!-- last-checked:start -->Last checked December 23, 2026.<!-- last-checked:end --> Not built or run by us.</p>
+<p>See also <a href="../ax15-existence-of-minimal-models-lean/">AX15</a>, minimal models in Lean, and <a href="../ax10-minimal-model-program-lean/">AX10</a>, the minimal model program, which rest on the same Stacks library.</p>
+</section>
+
+<section aria-labelledby="proof">
+<h2 id="proof">How the proof goes, and who did it</h2>
+<p>How does the proof go? First, algebra. Cantini’s exchange equations relate the weights of neighbouring arrangements, once each site gets an extra variable. Using them, the paper builds every arrangement starting with one from 12…n, by a fixed sequence of moves. It writes each weight, after dividing out eta, as a coefficient extracted from a product of simple factors. With the u’s set to zero, for 13524, there are sixteen factors. Then geometry. The paper builds a space of nested subspaces, one step per move, a tower of projective bundles. Taking that coefficient becomes pushing a class down this tower to a pair of flag varieties. The class comes from a bundle with enough sections, so it is represented by actual subvarieties. On flag varieties, the classes of actual subvarieties are nonnegative sums of Schubert classes, and Schubert polynomials stand for Schubert classes. So the coefficients count something, and cannot be negative.</p>
+<p>Who did the work? The paper has one author. Its note on AI says the proofs were generated through human AI collaboration, and that the author used AxiomProver to formalize the results in Lean. It names no model. The repository’s two commits both credit Claude Opus 5.5 as co-author. On checks: the repository added an automatic build check, then removed it a day later. GitHub shows no runs. The commit says compiling Axiom’s Stacks library from scratch exceeds GitHub’s six-hour limit. We found no public build log. The code imports eighty modules from StacksFrontier, the part that Axiom’s Stacks README says was written by AI agents, and needs review most. Its proofs are machine-checked; what it lacks is human review. The paper is not <a class="gl-term" data-gl="peer-review" href="../../glossary/#peer-review" title="Before a journal publishes a paper, the editor sends it to experts, the referees, who read it and recommend accepting, revising or rejecting it.">peer reviewed</a>, and we found no outside response yet.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: four particles with every rate 1: the arrangement 1432 with its rotations holds 3/8 of the time, 1324 holds 5/24, 1243, 1342 and 1423 hold 1/8 each, and 1234 holds 1/24; a 200,000-jump simulation agrees to within 0.01.</li>
+  <li>Ours: three particles: the weights are x₁ + u₁ and x₁ + x₂ + u₁ + u₂, each a Schubert polynomial in the x’s plus one in the u’s.</li>
+  <li>Ours: four particles, solved exactly in both sets of rates: every weight, and its quotient by eta, is a nonnegative integer sum of products of Schubert polynomials.</li>
+  <li>Ours: the paper’s Example 2.4 (13524): eta, formula (3) and the 16 factors of Figure 2 check out against the exact five-particle chain at random rational rates.</li>
+  <li>Ours: 180 Lean files and 32,017 lines; nine sorries, all in the challenge file; no added axiom; 80 imported Stacks modules, all from StacksFrontier.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>C. Defant, <a href="https://arxiv.org/abs/2612.35056">Schubert Positivity for the Inhomogeneous TASEP on a Ring</a>, arXiv:2612.35056, December 21, 2026.</li>
+  <li><a href="https://github.com/AxiomMath/TasepSchubert">AxiomMath/TasepSchubert</a> (Apache 2.0): the <a href="https://github.com/AxiomMath/TasepSchubert/blob/c95eb2e94029f27b25d2a818f8833147258ccf7a/README.md">README</a>, the <a href="https://github.com/AxiomMath/TasepSchubert/blob/c95eb2e94029f27b25d2a818f8833147258ccf7a/Challenge/Basic.lean">challenge file</a> and the <a href="https://github.com/AxiomMath/TasepSchubert/blob/c95eb2e94029f27b25d2a818f8833147258ccf7a/TasepSchubert/Main.lean">main file</a>.</li>
+  <li>Earlier work: T. Lam and L. Williams, <a href="https://arxiv.org/abs/1102.4406">A Markov chain on the symmetric group which is Schubert positive?</a> (2011); L. Cantini, <a href="https://arxiv.org/abs/1602.07921">Inhomogenous multispecies TASEP on a ring with spectral parameters</a> (2016); D. Kim and L. Williams, <a href="https://arxiv.org/abs/2106.13378">Schubert polynomials, the inhomogeneous TASEP, and evil-avoiding permutations</a> (2021).</li>
+  <li>Axiom’s <a href="https://github.com/AxiomMath/Stacks/blob/ea58435651f8d008abd1b5ec5e534e75a56957bb/README.md">Stacks README</a> on StacksCore and StacksFrontier.</li>
+</ul>
+<p>AI Proved What? is independent, not affiliated with Axiom Math, and not affiliated with Anthropic beyond using its product Claude.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>This is AX16. Before we start: Anthropic makes Claude, which helps make this series, and the code in this episode credits a Claude model in its commits. We hold it to the same standards as any other. Put four numbered particles on a ring. Whenever a particle is directly followed, clockwise, by a particle with a larger number, the two can swap. The smaller one overtakes. Each swap has its own rate, x for the particle that jumps, plus u for the particle it jumps over. Let it run for a long time, and each arrangement settles at a fixed share of the time. With every rate equal to one, the arrangement 1432, together with its rotations, holds three eighths of the time. 1234, with its rotations, holds only one twenty-fourth. Our simulation agrees. Keep the rates as letters, and each long-run share becomes a polynomial in the x’s and the u’s. With three particles, they are x₁ + u₁, and x₁ + x₂ + u₁ + u₂. Each is a Schubert polynomial in the x’s, plus one in the u’s. Schubert polynomials are a family indexed by permutations. Every polynomial is a combination of them, and in geometry, a sum with nonnegative whole-number coefficients usually means something is being counted. In 2011, with the u’s set to zero, Lam and Williams conjectured that, after a common rescaling, every weight is a nonnegative sum of Schubert polynomials. In 2016, Cantini added the u’s, and conjectured that the polynomials have nonnegative coefficients. Kim and Williams later proved special cases.</p>
+<h3><span class="t num">1:40</span>The claim</h3>
+<p>On December 21, 2026, Colin Defant of Axiom Math posted a paper on arXiv. Its main theorem: for every number of particles and every arrangement, the polynomial weight is a sum of products, one Schubert polynomial in the x’s times one in the u’s, with nonnegative whole-number coefficients. The same holds after dividing out the largest product of rates that divides it, which the paper names eta. The paper says this proves the conjectures of Lam and Williams, and of Cantini. With the u’s set to zero, it proves a finer version too, and it gives a formula for each weight. For four particles, we solved the system exactly and found the expansions. All coefficients came out nonnegative, as claimed. We also checked the paper’s worked example with five particles. The Lean is in the repository AxiomMath/TasepSchubert. By our count, it has 180 Lean files, and about 32,000 lines. It states and proves all nine numbered results of the paper, assuming five facts. These five facts from the literature, such as a theorem of Kim and Williams and standard results from Fulton’s Intersection Theory, are stated in Lean and taken as hypotheses, not proved. The paper says it formalized the results relative to standard literature. A challenge file, which imports only Mathlib, restates the nine results with sorry, so that a checking tool can compare them with the proofs. The README says that tool has not yet been run.</p>
+<h3><span class="t num">3:12</span>How the proof goes</h3>
+<p>How does the proof go? First, algebra. Cantini’s exchange equations relate the weights of neighbouring arrangements, once each site gets an extra variable. Using them, the paper builds every arrangement starting with one from 12…n, by a fixed sequence of moves. It writes each weight, after dividing out eta, as a coefficient extracted from a product of simple factors. With the u’s set to zero, for 13524, there are sixteen factors. Then geometry. The paper builds a space of nested subspaces, one step per move, a tower of projective bundles. Taking that coefficient becomes pushing a class down this tower to a pair of flag varieties. The class comes from a bundle with enough sections, so it is represented by actual subvarieties. On flag varieties, the classes of actual subvarieties are nonnegative sums of Schubert classes, and Schubert polynomials stand for Schubert classes. So the coefficients count something, and cannot be negative. Who did the work? The paper has one author. Its note on AI says the proofs were generated through human AI collaboration, and that the author used AxiomProver to formalize the results in Lean. It names no model. The repository’s two commits both credit Claude Opus 5.5 as co-author. On checks: the repository added an automatic build check, then removed it a day later. GitHub shows no runs. The commit says compiling Axiom’s Stacks library from scratch exceeds GitHub’s six-hour limit. We found no public build log. The code imports eighty modules from StacksFrontier, the part that Axiom’s Stacks README says was written by AI agents, and needs review most. Its proofs are machine-checked; what it lacks is human review. The paper is not peer reviewed, and we found no outside response yet.</p>
+<h3><span class="t num">5:05</span>Where it stands</h3>
+<p>Where it stands, on December 23. The paper: posted, not peer reviewed. The Lean code: released, with five literature facts assumed. The comparison tool: not yet run, by the README. Independent build: none that we found. Our own exact check, for four particles, and the paper’s five-particle example: they agree. Not built or run by us. This is a Specials episode. It follows AX15 and AX10, earlier Axiom Math projects built on the same Stacks library. If it holds, a question from 2011 has its answer, in a stronger form: the long-run weights of particles racing on a ring are Schubert positive, in both sets of rates. What remains is for others to check the paper and to run the Lean. Once more: Anthropic makes Claude, which helps make this series, and a Claude model is credited in this project’s commits.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AX16%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

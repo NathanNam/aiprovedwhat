@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aaronson–Ambainis conjecture proved? PSI’s AI proof in Lean, not yet checked outside | AI Proved What?</title>
-<meta name="description" content="PSI says a non-public Anthropic model found a proof of the Aaronson–Ambainis conjecture (open since 2008): some bit has influence at least (ε/d)^7, where ε is the variance and d the degree. A 60-page paper by David Turturean and a Lean proof of the influence bound, replayed by three kernels in checks PSI ran itself, on rented machines and in private repositories. Not on arXiv, not peer reviewed, no outside statement yet; the quantum consequences are not in Lean. Not built or run by us.">
+<meta name="description" content="PSI says a non-public Anthropic model found a proof of the Aaronson–Ambainis conjecture (open since 2008): some bit has influence at least (ε/d)^7, where ε is the variance and d the degree. A 60-page paper by David Turturean and a Lean proof of the influence bound, replayed by three kernels in checks PSI ran itself, on rented machines and in private repositories. On arXiv (2611.09773), not peer reviewed; the quantum consequences are not in Lean. Not built or run by us.">
 <link rel="canonical" href="https://aiprovedwhat.com/episodes/psi06-aaronson-ambainis-conjecture/">
 <meta property="og:type" content="video.other">
 <meta property="og:site_name" content="AI Proved What?">
 <meta property="og:title" content="Aaronson–Ambainis conjecture proved?">
-<meta property="og:description" content="PSI says a non-public Anthropic model found a proof of the Aaronson–Ambainis conjecture (open since 2008): some bit has influence at least (ε/d)^7, where ε is the variance and d the degree. A 60-page paper by David Turturean and a Lean proof of the influence bound, replayed by three kernels in checks PSI ran itself, on rented machines and in private repositories. Not on arXiv, not peer reviewed, no outside statement yet; the quantum consequences are not in Lean. Not built or run by us.">
+<meta property="og:description" content="PSI says a non-public Anthropic model found a proof of the Aaronson–Ambainis conjecture (open since 2008): some bit has influence at least (ε/d)^7, where ε is the variance and d the degree. A 60-page paper by David Turturean and a Lean proof of the influence bound, replayed by three kernels in checks PSI ran itself, on rented machines and in private repositories. On arXiv (2611.09773), not peer reviewed; the quantum consequences are not in Lean. Not built or run by us.">
 <meta property="og:url" content="https://aiprovedwhat.com/episodes/psi06-aaronson-ambainis-conjecture/">
 <meta property="og:image" content="https://aiprovedwhat.com/episodes/psi06-aaronson-ambainis-conjecture/thumbnail.jpg">
 <meta property="og:image:width" content="1280">
@@ -49,7 +49,7 @@
 <main id="main">
 <p class="meta">PSI06 (outside OpenAI’s math catalogue), November 2026</p>
 <h1>The Aaronson–Ambainis conjecture, proved?</h1>
-<p class="subtitle">PSI says a non-public Anthropic model found a proof, with a 60-page paper and a Lean proof of the influence bound. Not yet on arXiv, peer reviewed or checked by anyone outside PSI.</p>
+<p class="subtitle">PSI says a non-public Anthropic model found a proof, with a 60-page paper and a Lean proof of the influence bound. On arXiv, not peer reviewed; we have found no outside check of the Lean.</p>
 <!-- disclosure:start -->
 <div class="banner banner-disclosure" role="note"><p>The paper says its mathematical statements were produced by AI models (“a non-public Anthropic model”). AI Proved What? is made with Claude, Anthropic’s AI, and holds results made with Anthropic models to the same standards.</p></div>
 <!-- disclosure:end -->
@@ -90,7 +90,7 @@
   </div>
   <div class="ledger-row">
     <dt><span class="box" aria-hidden="true"></span>On arXiv, peer reviewed</dt>
-    <dd>No arXiv or ECCC posting found as of November 6, 2026; not peer reviewed.</dd>
+    <dd>On arXiv: <a href="https://arxiv.org/abs/2611.09773">2611.09773</a>, submitted November 6, 2026 (corrected December 23, 2026; this row said no posting was found). Not peer reviewed.</dd>
   </div>
   <div class="ledger-row">
     <dt><span class="box" aria-hidden="true"></span>Independent review</dt>
@@ -105,8 +105,9 @@
     <dd>Lean 4.33.0, Mathlib v4.33.0. The statement <a href="https://github.com/physical-superintelligence/aaronson-ambainis/blob/2a6ceaef872a/AaronsonAmbainis/Conjecture.lean">PrintedConjecture</a> imports only Mathlib, with the bound (ε/d)<sup>7</sup>; no placeholder and no added axiom, per the README. Covers the influence bound (Theorem 1.1, Corollary 1.2), not the quantum consequences (paper Section 1.3) or the survey, overview and remarks (Sections 1.4, 1.5, 9). Not built or run by us.</dd>
   </div>
 </dl>
-<p class="ledger-note"><!-- last-checked:start -->Last checked December 22, 2026.<!-- last-checked:end --> Where it stands. The paper is not on arXiv, as of November 6, and has not been peer reviewed. Jim Halverson audited the proof, and Phiala Shanahan commented on the Lean; both are PSI advisors, so not independent of PSI. PSI quotes the Stanford group, Guy Blanc, Jordan Docter, Carmen Strassle and Li-Yang Tan: this is a huge result. PSI says they are writing a shorter exposition of the proof; we found no statement under their own names yet. The paper thanks Scott Aaronson for referring PSI to them. We found no public statement from Aaronson or Ambainis. The Lean proof is PSI’s; we did not build or run it.</p>
+<p class="ledger-note"><!-- last-checked:start -->Last checked December 23, 2026.<!-- last-checked:end --> Where it stands. The paper is not on arXiv, as of November 6, and has not been peer reviewed. Jim Halverson audited the proof, and Phiala Shanahan commented on the Lean; both are PSI advisors, so not independent of PSI. PSI quotes the Stanford group, Guy Blanc, Jordan Docter, Carmen Strassle and Li-Yang Tan: this is a huge result. PSI says they are writing a shorter exposition of the proof; we found no statement under their own names yet. The paper thanks Scott Aaronson for referring PSI to them. We found no public statement from Aaronson or Ambainis. The Lean proof is PSI’s; we did not build or run it.</p>
 <p>This is outside OpenAI’s math catalogue, and PSI’s second entry, after PSI01–05. If it holds, a question open since 2008 is settled: bounded polynomials of low degree have influential bits, so exponential quantum speedups in the query model need structure. The proof comes with machine checks that anyone can repeat, though no outsider has published a run yet. What remains is for outside experts to confirm that the short Lean statement says what Aaronson and Ambainis meant, and to read the paper’s parts that Lean does not cover. See <a href="../psi01-05-open-quantum-problems/">PSI01–05</a>.</p>
+<p><strong>Later (added December 23, 2026).</strong> Thomas Huffstutler, David Miloschewsky and Supartha Podder posted <a href="https://arxiv.org/abs/2611.12795">a short proof of the conjecture</a> (November 9), which uses a special case of one inequality from Turturean’s paper and proves that case itself. Nikhil Bansal, Shachar Lovett and Makrand Sinha posted <a href="https://arxiv.org/abs/2612.10644">a related theorem</a> (December 7) that, they say, proves a strong form of a conjecture of Aaronson and Ambainis. Anthropic published <a href="https://github.com/anthropics/crypto-notes/tree/main/notes/000140-aaronson-ambainis-proof">a note by Claude</a> (December 22) with another proof, which it says was found independently, by the same main steps, and checked in Lean. None is <a class="gl-term" data-gl="peer-review" href="../../glossary/#peer-review" title="Before a journal publishes a paper, the editor sends it to experts, the referees, who read it and recommend accepting, revising or rejecting it.">peer reviewed</a> as far as we know, and we have not run that Lean. Anthropic makes Claude, which helps make this series.</p>
 </section>
 
 <section aria-labelledby="proof">
