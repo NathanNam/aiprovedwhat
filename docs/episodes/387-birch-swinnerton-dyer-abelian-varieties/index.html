@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The full Birch and Swinnerton-Dyer formula? OpenAI’s claimed proof for abelian varieties | AI Proved What?</title>
+<meta name="description" content="Eight OpenAI preprints (2,478 pages) claim the full Birch and Swinnerton-Dyer formula, leading coefficient included, for every abelian variety over every number field (global continuation of L stays open), and the classical formula for every elliptic curve over ℚ. Eleven Lean statements; no outside check yet. Not peer reviewed; not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/387-birch-swinnerton-dyer-abelian-varieties/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="The full Birch and Swinnerton-Dyer formula?">
+<meta property="og:description" content="Eight OpenAI preprints (2,478 pages) claim the full Birch and Swinnerton-Dyer formula, leading coefficient included, for every abelian variety over every number field (global continuation of L stays open), and the classical formula for every elliptic curve over ℚ. Eleven Lean statements; no outside check yet. Not peer reviewed; not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/387-birch-swinnerton-dyer-abelian-varieties/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/387-birch-swinnerton-dyer-abelian-varieties/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="387: the full Birch and Swinnerton-Dyer formula, claimed? The leading-coefficient formula L^(r)(A,1)/r! = Ω·R·#Sha·∏c_v / (#A_tors·#A^∨_tors), with small pictures of a period, a lattice of points, Sha, a Tamagawa line and five torsion points, and our ratio 1.00000 for four curves.">
+<meta name="twitter:image:alt" content="387: the full Birch and Swinnerton-Dyer formula, claimed? The leading-coefficient formula L^(r)(A,1)/r! = Ω·R·#Sha·∏c_v / (#A_tors·#A^∨_tors), with small pictures of a period, a lattice of points, Sha, a Tamagawa line and five torsion points, and our ratio 1.00000 for four curves.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/" aria-current="page">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../glossary/">Glossary</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">Episode 387, December 2026</p>
+<h1>The full Birch and Swinnerton-Dyer formula?</h1>
+<p class="subtitle">Eight OpenAI preprints claim the Birch and Swinnerton-Dyer formula, leading coefficient included, for every abelian variety over every number field (global continuation of the L-function stays open), and the classical formula for every elliptic curve over the rationals. Eleven Lean statements are published; no outside check yet, and the mathematics has not been reviewed.</p>
+<!-- papers-note:start -->
+<p class="papers-note">Covers result 387 in OpenAI’s catalog: <a href="#papers-in-result">all 8 papers</a>. <a href="../../connections/#387">See its connections</a> to other results and the work it cites.</p>
+<!-- papers-note:end -->
+
+<div class="player" data-youtube="sm-ld5vzFVo" data-title="Episode 387: the full Birch and Swinnerton-Dyer formula?">
+  <a href="https://youtu.be/sm-ld5vzFVo">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play Episode 387: the full Birch and Swinnerton-Dyer formula, claimed? The leading-coefficient formula L^(r)(A,1)/r! = Ω·R·#Sha·∏c_v / (#A_tors·#A^∨_tors), with small pictures of a period, a lattice of points, Sha, a Tamagawa line and five torsion points, and our ratio 1.00000 for four curves.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">10:07. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=0" data-t="0"><span class="t">0:00</span><span>The question: the leading coefficient</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=63" data-t="63"><span class="t">1:03</span><span>Our check on four curves</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=96" data-t="96"><span class="t">1:36</span><span>The original product</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=122" data-t="122"><span class="t">2:02</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=234" data-t="234"><span class="t">3:54</span><span>What is not claimed</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=286" data-t="286"><span class="t">4:46</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=339" data-t="339"><span class="t">5:39</span><span>A rank-two example</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=394" data-t="394"><span class="t">6:34</span><span>Absolute values and the sign</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=455" data-t="455"><span class="t">7:35</span><span>What the Lean states</span></a></li>
+  <li><a href="https://youtu.be/sm-ld5vzFVo?t=535" data-t="535"><span class="t">8:55</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>Episode 386 covered OpenAI’s claimed proof of the rank <a class="gl-term" data-gl="conjecture" href="../../glossary/#conjecture" title="A statement that experts expect to be true but nobody has proved.">conjecture</a>: for every <a class="gl-term" data-gl="elliptic-curve" href="../../glossary/#elliptic-curve" title="The solutions of an equation like y² = x³ + ax + b (with no repeated roots on the right).">elliptic curve</a> over the rationals, the order of vanishing of its <a class="gl-term" data-gl="l-function" href="../../glossary/#l-function" title="A relative of the zeta function: a series a1/1s + a2/2s + a3/3s + … whose coefficients come from some arithmetic object and factor over the primes.">L-function</a> at 1 equals the rank. But Birch and Swinnerton-Dyer also predicted the first nonzero Taylor coefficient. On the left, the r-th derivative at 1, divided by r factorial. On the right: the real period, an integral over the real points; the regulator, the volume of the lattice of rational points, measured by heights; the order of the Tate–Shafarevich group, Sha, which counts the related curves that have solutions everywhere locally but no rational point; the Tamagawa numbers at the bad <a class="gl-term" data-gl="prime" href="../../glossary/#prime" title="A whole number above 1 whose only divisors are 1 and itself.">primes</a>; and the torsion, squared, below. In Andrew Wiles’s official description for the Clay Institute, the prize problem is the rank equality. This formula is a remark, the refined version, and another remark extends the conjecture to abelian varieties, the higher-dimensional cousins of elliptic curves, over any <a class="gl-term" data-gl="number-field" href="../../glossary/#number-field" title="A field built by adding finitely many algebraic numbers to the fractions and allowing all the arithmetic that follows.">number field</a>.</p>
+<p>Every term except Sha can be computed. Our script does it for the four curves of episode 386, of ranks 0 to 3: the leading coefficient from a rapidly converging series, the period by integration, the regulator from heights of the standard generators, the Tamagawa number, the torsion. The ratio, which the formula says is the order of Sha, comes out 1, to five decimal places, for all four. For the rank-two curve, the elliptic paper in this release claims to prove that Sha is trivial.</p>
+<p>Birch and Swinnerton-Dyer started from point counts: the product, over primes up to x, of the number of points modulo p divided by p, seemed to grow like a power of log x, the power being the rank. A paper in this release claims the constant too, off a thin set of cutoffs. Our count, for every prime up to 200,000: the logarithm of the product, minus the logarithm of that prediction, wobbles near zero for all four curves.</p>
+<p>In Andrew Wiles’s <a href="https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf">official problem description</a> for the Clay Institute, the prize problem is the rank equality, which family 386 claimed (<a href="../386-birch-swinnerton-dyer-rank/">episode 386</a>); the leading-coefficient formula is a remark, and another remark extends the conjecture to abelian varieties over number fields. OpenAI’s October paper (<a href="../002-bsd-formula/">episode 002</a>) claimed the full formula when a Selmer group is small.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>The claim. Family 387 is eight OpenAI papers, 2,478 pages, with no named authors, dated December 25, and merged into OpenAI’s repository at 11:10 on the night of December 26, Pacific time. The headline paper, 99 pages, states Theorem 1.1. Let A be an abelian variety over a number field K, of rank r. Sha is finite, by the December 19 paper. L of A over K, divided by (s − 1)^r, continues holomorphically, without zeros, to the half-plane where the real part of s exceeds 1, together with a disk around 1. So the order at 1 is r. And the leading coefficient equals the predicted value: period, regulator, Sha and Tamagawa numbers, over the torsion of A and of its dual. A second paper, 192 pages, claims the classical formula for every elliptic curve over the rationals.</p>
+<p>Four papers build the machinery, synthetic arithmetic cohomology. The rest claim more. A 34-page paper gives another proof of Artin’s holomorphy conjecture, with the <a class="gl-term" data-gl="riemann-hypothesis" href="../../glossary/#riemann-hypothesis" title="Riemann’s 1859 guess that every zero of the zeta function, apart from the trivial ones, has real part exactly 1/2.">Riemann hypothesis</a> for Artin L-functions; it credits earlier <a class="gl-term" data-gl="lean" href="../../glossary/#lean" title="A programming language and proof assistant: you write definitions, statements and proofs in it, and it checks every step mechanically.">Lean</a> proofs by Alpöge, an anonymous collaborator and Claude. Anthropic makes Claude, which helps make this series. The equivariant paper, 210 pages, claims the order at 1 of every Artin twist, Kato’s cyclotomic main conjecture for elliptic curves away from the prime two, and every finite abelian p-group as the p-part of some Sha. The headline paper adds Sato–Tate equidistribution for abelian varieties and, from the same estimate, the Riemann hypothesis for a broad class of automorphic L-functions over totally real and CM fields.</p>
+<p>In our words, with the mathematics kept exact: the headline paper’s Theorem 1.1 says that for an abelian variety A over a number field K with r = rank A(K), Sha(A/K) is finite; on the union of Re s &gt; 1 with an open disk about 1, L(A/K, s)/(s − 1)ʳ has a single-valued holomorphic continuation without zeros; ord at s = 1 is r; and L⁽ʳ⁾(A/K, 1)/r! = Ω_K(A)·R_K(A)·#Sha(A/K)·∏_v c_v / (#A(K)_tors·#A^∨(K)_tors), Tate’s form, with A^∨ the dual abelian variety and all finite Euler factors. The elliptic paper’s Theorem 1.1 gives, for every E over ℚ, L⁽ʳ⁾(E, 1)/r! = Ω_E·Reg_E·#Sha·∏_p c_p / (#E(ℚ)_tors)², and determines Sha(389a1) = 0.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What is not claimed</h2>
+<p>What is not claimed? A global continuation. The headline paper’s summary says global meromorphic continuation and the functional equation remain open in general. Its theorem reaches the L-function only on that region near 1, though the equivariant paper continues its logarithmic derivative to the whole plane. For Artin twists, the size of the leading coefficient is given, but no general formula for its phase, and the integral equivariant Tamagawa number conjecture stays open, as does Kato’s conjecture at height-one primes containing two. The original product is claimed off a thin set of cutoffs, not at every one. Nothing here is <a class="gl-term" data-gl="peer-review" href="../../glossary/#peer-review" title="Before a journal publishes a paper, the editor sends it to experts, the referees, who read it and recommend accepting, revising or rejecting it.">peer reviewed</a>. Of the December 19 release, the Clay Institute wrote on December 23 that the unhurried nature of its evaluation process remains valuable.</p>
+<p>The headline paper’s <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/README.md">README</a> says global meromorphic continuation and the functional equation remain open in general. Clay’s rules require publication in a qualifying outlet, two years and general acceptance before it considers a solution.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proof goes</h2>
+<p>How the proof goes, by the papers’ account. Start with one Euler factor. At a good prime p, the factor at s = 1 is p divided by the number of points modulo p. Leave it out, and the order stays the same, but the coefficient is multiplied by the inverse, the number of points divided by p. The papers build a complex for each s from a question familiar on curves: prescribe local expansions at finitely many places, and ask whether some single global section has them all. The obstructions become the terms of the complex, and allowing poles at one more prime corresponds to omitting its Euler factor. Far to the right, its logarithmic determinant matches the logarithm of the Euler product’s size; near s equals one, the same determinants are read as periods, heights and lattice indices.</p>
+<p>The elliptic paper shows the idea on the rank-two curve 389a1. Twist it by −2 and by −1, to get curves of rank 0 and rank 1. Multiply the L-functions of the curve and the first twist, and divide by the square of the second. The orders at 1, 2 + 0 − 2 × 1, cancel, by the rank theorem of 386. The two surfaces, the curve times the first twist and the second twist squared, become isomorphic over the <a class="gl-term" data-gl="algebraic-number" href="../../glossary/#algebraic-number" title="A number that solves some polynomial equation whose coefficients are whole numbers (not all zero).">algebraic numbers</a>, though over the rationals every map between them is zero. Comparing their arithmetic volumes gives the quotient’s value at one. At the prime three the curves have 6, 6 and 2 points, a local factor of four over thirty-six; our count agrees. With the twists’ coefficients found by comparison with curves having complex multiplication, the rank-two coefficient follows.</p>
+<p>For a general abelian variety, the fourth cohomology paper says such relative comparisons fix the coefficient’s size only up to one unknown constant for each Galois orbit of simple geometric isogeny classes. Its fix: realize the Lie coordinates at all places by a single isomorphism; the product formula for its change of volume then forces each constant to vanish. That gives the order and the absolute value. The sign is subtle: every Euler factor of ζ(s − 1/2) is positive at s = 1, yet ζ(1/2) is negative. So the headline paper continues the logarithm of the Euler product. That needs cancellation among Frobenius traces: weighted sums bounded by x^ε, where the Weil bound for each trace alone gives √x. The logarithm is then holomorphic to the right of 1 and real on the real axis there, so the coefficient is positive.</p>
+<p>The machinery is in the four papers on synthetic arithmetic cohomology (I: construction and Riemann–Roch; II: comparison with Galois cohomology; III: periods, heights and regulators; IV: L-functions of abelian varieties). The papers also use family 386’s rank theorem and the December 19 finiteness of Sha.</p>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">The Lean statements</h2>
+<p>What the Lean states. There are eleven <a class="gl-term" data-gl="comparator" href="../../glossary/#comparator" title="A checking tool from the Lean community.">Comparator</a> statements. <a class="gl-term" data-gl="mathlib" href="../../glossary/#mathlib" title="The large shared library of mathematics written in Lean by its community, from basic algebra to the zeta function.">Mathlib</a> has no abelian varieties or Néron models, so the headline statement defines them itself, with heights, periods and Sha, in about 600 lines. Its theorem: the points are finitely generated, Sha is finite, a suitable L-function exists, and for every function analytic to the right of 1 and at 1 that equals the Euler product far to the right, the order at 1 is the rank and the leading coefficient is one positive number, the same for every choice of arithmetic data. Those 600 lines we could not fully judge. The elliptic statement uses Mathlib’s own L-series and point heights; by our reading it is faithful. The Artin twist statement gives the order only, and the Kato statement is about classes characterized by their periods; matching them with Kato’s own classes is done outside Lean. The eleven proofs import 18,097 of OpenAI’s files besides Mathlib, about 3.6 million lines by our count: almost all new, 130 from 386, 8 from 382. No <a class="gl-term" data-gl="sorry" href="../../glossary/#sorry" title="A Lean keyword that stands in for a missing proof.">sorry</a>, no axiom declarations. The pull request also edits three files of 386’s Lean proofs, but none of its Comparator statements. We did not build or run it.</p>
+<p>The eleven statements: <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NumberFieldBSD.lean">NumberFieldBSD</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/AbelianVarietyLFunctionNonvanishing.lean">AbelianVarietyLFunctionNonvanishing</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/StrongBSD.lean">StrongBSD</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/FCStrongBSD.lean">FCStrongBSD</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EllipticCurveRiemannHypothesis.lean">EllipticCurveRiemannHypothesis</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ConjugateEigenformRanks.lean">ConjugateEigenformRanks</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EquivariantBSDRank.lean">EquivariantBSDRank</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SatoTate.lean">SatoTate</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/MonodromyIndependence.lean">MonodromyIndependence</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/PrescribedSha.lean">PrescribedSha</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/KatoMainConjecture.lean">KatoMainConjecture</a>. We did not build or run them.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<p>Where it stands, about an hour after the merge. Eight preprints in OpenAI’s repository, not peer reviewed, and not on arXiv. No outside check of the new Lean yet: Andrew Sutherland’s site, which checked the Lean proofs for 386, has no page for this family; its page for 386 reports all 48 checks passing, on the earlier commit. Expert response: none found. A Hacker News post had 3 points. Dan Roberts of OpenAI announced it on X as a belated merry update, as relayed to us. The release also corrects one sentence of a proof in the December 19 Sha paper, which the headline cites; OpenAI says its theorem is unchanged.</p>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Posted as preprints</dt>
+    <dd>OpenAI, eight papers (34 + 441 + 546 + 641 + 192 + 315 + 99 + 210 = 2,478 pages, December 25, 2026 edition), byline “OpenAI”, no named authors, in github.com/openai/math: <a href="https://github.com/openai/math/commit/5fb5af031f">commit 5fb5af0</a>, merged December 26, 2026, 23:10 PST (07:10 UTC December 27; <a href="https://github.com/openai/math/pull/11">pull request #11</a>, opened and merged by the same account). OpenAI’s <a href="https://github.com/openai/math/blob/main/history.md#december-25-2026">history file</a> lists it under December 25.</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No, and not on arXiv (December 27, 2026, about 14:55 PST (22:55 UTC)).</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
+    <dd>Eleven Comparator statements (<a href="https://github.com/openai/math/blob/main/lean/docs/387.md">scope note</a>), each importing only Mathlib, with the three standard axioms permitted. <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NumberFieldBSD.lean">NumberFieldBSD.lean</a> (636 lines) states the headline theorem; Mathlib has no abelian varieties or Néron models, so the file defines points, models, Tate modules, Euler factors, Sha, heights, Néron component groups and the period itself before the theorem, and we could not fully judge those definitions. <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/StrongBSD.lean">StrongBSD.lean</a> states the formula for elliptic curves over ℚ with Mathlib’s own L-series and naive heights; faithful by our reading. <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EquivariantBSDRank.lean">EquivariantBSDRank.lean</a> gives the order of Artin twists only, and the scope note says the Kato statement relies on comparison results outside Lean. Outside check of the Lean: none found. The pull request does not say whether Lean or Comparator was run. Andrew Sutherland’s MIT site, which checked family 386’s statements, has no page for this family; <a href="https://math.mit.edu/~drew/openai-bsd/">its family 386 page</a> (last updated December 24, 04:33 UTC) reports all 48 checks passing on the earlier commit, before this release edited three of 386’s Lean proof files. That page says its checks were run with Claude Code; Anthropic makes Claude, which helps make this series. Not built or run by us.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert assessment of the mathematics</dt>
+    <dd>None found as of December 27, 2026, about 14:55 PST (22:55 UTC). Checked: Hacker News (four posts; the largest, <a href="https://news.ycombinator.com/item?id=51072320">“Full Birch and Swinnerton-Dyer Conjecture”</a>, had 102 points and 27 comments; <a href="https://news.ycombinator.com/item?id=51071424">the first</a>, an hour after the merge, had 20), the blogs of Terence Tao, Gil Kalai, Scott Aaronson, Peter Woit and Kevin Buzzard (Xena), Quanta Magazine, arXiv and Andrew Sutherland’s site (no page for 387). Mathstodon and Matt Baker’s blog were checked only at 00:05 PST. The Clay Institute’s <a href="https://www.claymath.org/news/">December 23 update</a> is about the December 19 release, not this one; it says the unhurried nature of its evaluation process remains valuable.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked December 27, 2026, about 14:55 PST (22:55 UTC). Dan Roberts of OpenAI announced the update on X (relayed to us, not fetched). The same pull request makes a <a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/README.md#correction-december-25-2026">one-sentence correction</a> to the December 19 Sha-finiteness paper, which the headline theorem cites, in the proof of Proposition 18.3 (p. 479); OpenAI says the theorem statement is unchanged. The repository’s <a href="https://github.com/openai/math/blob/main/README.md">README</a> calls its manuscripts raw research data. Not built or run by us.</p>
+<p>Related episodes: 386, 002, 384 and 382. Anthropic makes Claude, which helps make this series. If these papers hold, the full Birch and Swinnerton-Dyer formula, leading coefficient included, is true for every abelian variety over every number field, with the L-function reached near 1. Its global continuation would still be open. Related: <a href="../386-birch-swinnerton-dyer-rank/">386</a>, <a href="../002-bsd-formula/">002</a>, <a href="../384-extended-riemann-hypothesis-dedekind/">384</a>, <a href="../382-schanuel-transcendence-tensors/">382</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: every term of the formula except Sha, for 11a1, 37a1, 389a1 and 5077a1 (curves, ranks and generators from Cremona’s and the LMFDB’s tables): 11a1: rank 0, L* 0.253842, Ω 1.269209, Reg 1.000000, c 5, torsion 5, ratio 1.00000; 37a1: rank 1, L* 0.306000, Ω 5.986917, Reg 0.051111, c 1, torsion 1, ratio 1.00000; 389a1: rank 2, L* 0.759317, Ω 4.980425, Reg 0.152460, c 1, torsion 1, ratio 1.00000; 5077a1: rank 3, L* 1.731850, Ω 4.151688, Reg 0.417143, c 1, torsion 1, ratio 1.00000. L* from the rapidly converging series with root number aₙ at the prime conductor; Ω by numerical integration (checked against the arithmetic–geometric mean); regulators from canonical heights by repeated doubling (height normalized for the divisor 2[0]); the ratio is what the formula says equals #Sha. For 5077a1 we use the generators (−2, 3), (−1, 3), (0, 2); the triple (−3, 0), (−2, 3), (−1, 3) spans a subgroup of index 2.</li>
+  <li>Ours: the logarithm of the Birch–Swinnerton-Dyer product of #E(F_p)/p over good primes up to x, minus the logarithm of e^(rγ)·√2·(log x)^r / L*, for every prime up to 200,000; mean over 10⁵ &lt; p ≤ 2·10⁵: 11a1 +0.009, 37a1 +0.005, 389a1 +0.042, 5077a1 -0.017. The factor √2 is 2^(τ/2) with τ = 1 for these curves without complex multiplication. This illustrates the claimed asymptotic; it checks nothing in the papers.</li>
+  <li>Ours: in the elliptic paper’s example, 389a1 and its twists by −2 and −1 have 6, 6 and 2 points modulo 3, so the local factor is 2²/(6·6) = 1/9.</li>
+  <li>Ours, text only: the import closure of the eleven solution modules has 18,097 files and 3,577,472 lines (wc -l), plus Mathlib: 17,959 new in pull request #11, 130 from family 386 (pull request #10), 8 from family 382. The pull request adds 20,915 Lean files (4,068,807 lines). No sorry, admit tactic, axiom declaration or native_decide (comments stripped); 123 opaque definitions, which carry values.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf">Artin holomorphy and positive interpolation</a> (PDF), 34 pages (<a href="https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf">Synthetic arithmetic cohomology I: Construction and Riemann–Roch</a> (PDF), 441 pages (<a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf">Synthetic arithmetic cohomology II: Comparison to Galois cohomology</a> (PDF), 546 pages (<a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf">Synthetic arithmetic cohomology III: Periods, heights and regulators</a> (PDF), 641 pages (<a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over ℚ</a> (PDF), 192 pages (<a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf">Synthetic arithmetic cohomology IV: L-functions of abelian varieties</a> (PDF), 315 pages (<a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf">The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields</a> (PDF), 99 pages (<a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf">Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture</a> (PDF), 210 pages (<a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex">LaTeX</a>).</li>
+  <li>All eight: December 25, 2026 edition. The Lean <a href="https://github.com/openai/math/blob/main/lean/docs/387.md">scope note</a>; <a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-387">the collection’s catalog</a> (family 387); OpenAI’s <a href="https://github.com/openai/math/blob/main/history.md#december-25-2026">history file</a>; <a href="https://github.com/openai/math/pull/11">pull request #11</a>.</li>
+  <li>The Clay Mathematics Institute: Wiles’s <a href="https://www.claymath.org/wp-content/uploads/2022/05/birchswin.pdf">official problem description</a>; <a href="https://www.claymath.org/news/">news</a> (December 23, 2026 update).</li>
+  <li>Background the papers cite: B. J. Birch and H. P. F. Swinnerton-Dyer (1963, 1965); J. Tate (1966); J. Coates and A. Wiles (1977); B. Gross and D. Zagier (1986); V. Kolyvagin (1990); K. Rubin (1991); K. Kato (2004); C. Skinner and E. Urban (2014); W. Zhang (2014); J. Cremona; W. Stein and C. Wuthrich (2013).</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with OpenAI.</p>
+</section>
+
+<!-- papers-list:start -->
+<section aria-labelledby="papers-in-result">
+<h2 id="papers-in-result">The 8 papers in this result</h2>
+<p class="papers-intro">OpenAI groups related papers, such as alternative proofs, supporting results and consequences, into one result; we label the first paper it lists the main paper and the others companions.</p>
+<ul class="sources papers">
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf">Artin holomorphy and positive interpolation</a> <span class="ptag ptag-main">main paper</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf">Synthetic arithmetic cohomology I. Construction and Riemann–Roch</a> <span class="ptag">companion</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf">Synthetic arithmetic cohomology II. Comparison to Galois cohomology</a> <span class="ptag">companion</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf">Synthetic arithmetic cohomology III. Periods, heights and regulators</a> <span class="ptag">companion</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over ℚ</a> <span class="ptag">companion</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf">Synthetic arithmetic cohomology IV. <i>L</i>-functions of abelian varieties</a> <span class="ptag">companion</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf">The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields</a> <span class="ptag">companion</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf">Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture</a> <span class="ptag">companion</span></li>
+</ul>
+</section>
+<!-- papers-list:end -->
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question: the leading coefficient</h3>
+<p>Episode 386 covered OpenAI’s claimed proof of the rank conjecture: for every elliptic curve over the rationals, the order of vanishing of its L-function at 1 equals the rank. But Birch and Swinnerton-Dyer also predicted the first nonzero Taylor coefficient. On the left, the r-th derivative at 1, divided by r factorial. On the right: the real period, an integral over the real points; the regulator, the volume of the lattice of rational points, measured by heights; the order of the Tate–Shafarevich group, Sha, which counts the related curves that have solutions everywhere locally but no rational point; the Tamagawa numbers at the bad primes; and the torsion, squared, below. In Andrew Wiles’s official description for the Clay Institute, the prize problem is the rank equality. This formula is a remark, the refined version, and another remark extends the conjecture to abelian varieties, the higher-dimensional cousins of elliptic curves, over any number field.</p>
+<h3><span class="t num">1:03</span>Our check on four curves</h3>
+<p>Every term except Sha can be computed. Our script does it for the four curves of episode 386, of ranks 0 to 3: the leading coefficient from a rapidly converging series, the period by integration, the regulator from heights of the standard generators, the Tamagawa number, the torsion. The ratio, which the formula says is the order of Sha, comes out 1, to five decimal places, for all four. For the rank-two curve, the elliptic paper in this release claims to prove that Sha is trivial.</p>
+<h3><span class="t num">1:36</span>The original product</h3>
+<p>Birch and Swinnerton-Dyer started from point counts: the product, over primes up to x, of the number of points modulo p divided by p, seemed to grow like a power of log x, the power being the rank. A paper in this release claims the constant too, off a thin set of cutoffs. Our count, for every prime up to 200,000: the logarithm of the product, minus the logarithm of that prediction, wobbles near zero for all four curves.</p>
+<h3><span class="t num">2:02</span>The claim</h3>
+<p>The claim. Family 387 is eight OpenAI papers, 2,478 pages, with no named authors, dated December 25, and merged into OpenAI’s repository at 11:10 on the night of December 26, Pacific time. The headline paper, 99 pages, states Theorem 1.1. Let A be an abelian variety over a number field K, of rank r. Sha is finite, by the December 19 paper. L of A over K, divided by (s − 1)^r, continues holomorphically, without zeros, to the half-plane where the real part of s exceeds 1, together with a disk around 1. So the order at 1 is r. And the leading coefficient equals the predicted value: period, regulator, Sha and Tamagawa numbers, over the torsion of A and of its dual. A second paper, 192 pages, claims the classical formula for every elliptic curve over the rationals. Four papers build the machinery, synthetic arithmetic cohomology. The rest claim more. A 34-page paper gives another proof of Artin’s holomorphy conjecture, with the Riemann hypothesis for Artin L-functions; it credits earlier Lean proofs by Alpöge, an anonymous collaborator and Claude. Anthropic makes Claude, which helps make this series. The equivariant paper, 210 pages, claims the order at 1 of every Artin twist, Kato’s cyclotomic main conjecture for elliptic curves away from the prime two, and every finite abelian p-group as the p-part of some Sha. The headline paper adds Sato–Tate equidistribution for abelian varieties and, from the same estimate, the Riemann hypothesis for a broad class of automorphic L-functions over totally real and CM fields.</p>
+<h3><span class="t num">3:54</span>What is not claimed</h3>
+<p>What is not claimed? A global continuation. The headline paper’s summary says global meromorphic continuation and the functional equation remain open in general. Its theorem reaches the L-function only on that region near 1, though the equivariant paper continues its logarithmic derivative to the whole plane. For Artin twists, the size of the leading coefficient is given, but no general formula for its phase, and the integral equivariant Tamagawa number conjecture stays open, as does Kato’s conjecture at height-one primes containing two. The original product is claimed off a thin set of cutoffs, not at every one. Nothing here is peer reviewed. Of the December 19 release, the Clay Institute wrote on December 23 that the unhurried nature of its evaluation process remains valuable.</p>
+<h3><span class="t num">4:46</span>How the proof goes</h3>
+<p>How the proof goes, by the papers’ account. Start with one Euler factor. At a good prime p, the factor at s = 1 is p divided by the number of points modulo p. Leave it out, and the order stays the same, but the coefficient is multiplied by the inverse, the number of points divided by p. The papers build a complex for each s from a question familiar on curves: prescribe local expansions at finitely many places, and ask whether some single global section has them all. The obstructions become the terms of the complex, and allowing poles at one more prime corresponds to omitting its Euler factor. Far to the right, its logarithmic determinant matches the logarithm of the Euler product’s size; near s equals one, the same determinants are read as periods, heights and lattice indices.</p>
+<h3><span class="t num">5:39</span>A rank-two example</h3>
+<p>The elliptic paper shows the idea on the rank-two curve 389a1. Twist it by −2 and by −1, to get curves of rank 0 and rank 1. Multiply the L-functions of the curve and the first twist, and divide by the square of the second. The orders at 1, 2 + 0 − 2 × 1, cancel, by the rank theorem of 386. The two surfaces, the curve times the first twist and the second twist squared, become isomorphic over the algebraic numbers, though over the rationals every map between them is zero. Comparing their arithmetic volumes gives the quotient’s value at one. At the prime three the curves have 6, 6 and 2 points, a local factor of four over thirty-six; our count agrees. With the twists’ coefficients found by comparison with curves having complex multiplication, the rank-two coefficient follows.</p>
+<h3><span class="t num">6:34</span>Absolute values and the sign</h3>
+<p>For a general abelian variety, the fourth cohomology paper says such relative comparisons fix the coefficient’s size only up to one unknown constant for each Galois orbit of simple geometric isogeny classes. Its fix: realize the Lie coordinates at all places by a single isomorphism; the product formula for its change of volume then forces each constant to vanish. That gives the order and the absolute value. The sign is subtle: every Euler factor of ζ(s − 1/2) is positive at s = 1, yet ζ(1/2) is negative. So the headline paper continues the logarithm of the Euler product. That needs cancellation among Frobenius traces: weighted sums bounded by x^ε, where the Weil bound for each trace alone gives √x. The logarithm is then holomorphic to the right of 1 and real on the real axis there, so the coefficient is positive.</p>
+<h3><span class="t num">7:35</span>What the Lean states</h3>
+<p>What the Lean states. There are eleven Comparator statements. Mathlib has no abelian varieties or Néron models, so the headline statement defines them itself, with heights, periods and Sha, in about 600 lines. Its theorem: the points are finitely generated, Sha is finite, a suitable L-function exists, and for every function analytic to the right of 1 and at 1 that equals the Euler product far to the right, the order at 1 is the rank and the leading coefficient is one positive number, the same for every choice of arithmetic data. Those 600 lines we could not fully judge. The elliptic statement uses Mathlib’s own L-series and point heights; by our reading it is faithful. The Artin twist statement gives the order only, and the Kato statement is about classes characterized by their periods; matching them with Kato’s own classes is done outside Lean. The eleven proofs import 18,097 of OpenAI’s files besides Mathlib, about 3.6 million lines by our count: almost all new, 130 from 386, 8 from 382. No sorry, no axiom declarations. The pull request also edits three files of 386’s Lean proofs, but none of its Comparator statements. We did not build or run it.</p>
+<h3><span class="t num">8:55</span>Where it stands</h3>
+<p>Where it stands, about an hour after the merge. Eight preprints in OpenAI’s repository, not peer reviewed, and not on arXiv. No outside check of the new Lean yet: Andrew Sutherland’s site, which checked the Lean proofs for 386, has no page for this family; its page for 386 reports all 48 checks passing, on the earlier commit. Expert response: none found. A Hacker News post had 3 points. Dan Roberts of OpenAI announced it on X as a belated merry update, as relayed to us. The release also corrects one sentence of a proof in the December 19 Sha paper, which the headline cites; OpenAI says its theorem is unchanged. Related episodes: 386, 002, 384 and 382. Anthropic makes Claude, which helps make this series. If these papers hold, the full Birch and Swinnerton-Dyer formula, leading coefficient included, is true for every abelian variety over every number field, with the L-function reached near 1. Its global continuation would still be open.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=Episode%20387%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
