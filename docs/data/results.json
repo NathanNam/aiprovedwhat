@@ -6,7 +6,7 @@
   "papers": "The papers OpenAI groups into this result, in OpenAI's order. role is 'main' for the first-listed paper and 'companion' for the others.",
   "lean.status": "main: a published Lean proof of the main theorem; partial: of part of the claim; none: no Lean proof published. By OpenAI unless lean.by names another lab (265: Axiom); lean.via names the result whose Lean proof covers it (074, 077, 078 through 079). Classified from OpenAI's scope notes, or the other lab's repository.",
   "peer_review": "Whether the claim has been peer reviewed.",
-  "kind": "'catalogue' for a result in OpenAI's math catalogue. OpenAI's one-off claims outside it (an OpenAI announcement (S01), a researcher’s paper made with GPT-6 Astra (S02), a signed Oxford paper with its proof for every k derived by ChatGPT 6 Astra (S03)) and results from other labs (Axiom Math, PSI (Physical Superintelligence), Anthropic, Google), and an anonymous Lean release with no paper (S05), credited to no lab, are listed separately under 'specials' with kind 'special', each with its source lab, and are not counted in 'count'.",
+  "kind": "'catalogue' for a result in OpenAI's math catalogue. OpenAI's one-off claims outside it (an OpenAI announcement (S01), a researcher’s paper made with GPT-6 Astra (S02), a signed Oxford paper with its proof for every k derived by ChatGPT 6 Astra (S03)) and results from other labs (Axiom Math, PSI (Physical Superintelligence), Anthropic, Google), and an anonymous Lean release with no paper (S05), credited to no lab, are listed separately under 'specials' with kind 'special', each with its source lab (source is null for an entry credited to no lab), and are not counted in 'count'.",
   "record": "The four-step record. expert_review.kind is 'reviewed' when a named outside person or group has published a review or an independent check (OSVerify, with verdict and case links; outside Lean checks of AN01, AN06, AN07) and 'announced' when a named group is said to be checking it (378). stage: 'preprint' (the paper is public) or 'announced' (announced, paper not public). preprint: who posted it and when. expert_review: null, or {kind, by, source, source_label} plus, for kind 'reviewed', verdict (major / minor issues), papers_reviewed, papers_total, cases (title, url, verdict per reviewed paper) and checked (the date we last checked the reviewer's site); for kind 'announced', quote (the announcing text, quoted exactly) and since. peer_review: 'not yet' until refereed. lean: as lean.status.",
   "revisions": "Changes OpenAI made after the episode was out, or notes about another result's change that affects this one: date, kind (extended, implied-by, lean-added, files-restored, follow-up), note, new_episode (a new episode is planned), by (the result that changed), sources.",
   "versions": "Videos of this episode, newest first: the current one (current: true, Public) and earlier ones (Unlisted on YouTube) with label, date (from our run log, null if not logged), unlisted (date it was unlisted) and url. Empty if the episode was never remade.",
@@ -25107,6 +25107,8 @@
   {
    "id": "S01",
    "kind": "special",
+   "source": "openai",
+   "source_label": "OpenAI-linked, outside its catalogue",
    "title": "Finite-time blowup for Navier–Stokes and Euler",
    "subject": "Mathematical physics",
    "announced": "2026-09-08",
@@ -25145,6 +25147,8 @@
   {
    "id": "S02",
    "kind": "special",
+   "source": "openai",
+   "source_label": "OpenAI-linked, outside its catalogue",
    "title": "An algebraic quantization of gravity from the null cone",
    "subject": "Mathematical physics",
    "announced": "2026-11-25",
@@ -25178,6 +25182,8 @@
   {
    "id": "S03",
    "kind": "special",
+   "source": "openai",
+   "source_label": "OpenAI-linked, outside its catalogue",
    "title": "The k-server conjecture is true",
    "subject": "Theoretical computer science",
    "announced": "2026-09-14",
@@ -25212,6 +25218,8 @@
   {
    "id": "AN01",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "Fermat’s Last Theorem, formalized in Lean",
    "subject": "Number theory",
    "announced": "2026-09-04",
@@ -25249,6 +25257,8 @@
   {
    "id": "AX01",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "The classification of finite simple groups, formalized in Lean",
    "subject": "Group theory",
    "announced": "2026-10-26",
@@ -25281,6 +25291,8 @@
   {
    "id": "PSI01",
    "kind": "special",
+   "source": "psi",
+   "source_label": "PSI",
    "title": "Three copies of the Werner state: the sharp curve in dimensions three and four and a bound in every dimension",
    "subject": "Mathematical physics",
    "announced": "2026-10-23",
@@ -25313,6 +25325,8 @@
   {
    "id": "PSI02",
    "kind": "special",
+   "source": "psi",
+   "source_label": "PSI",
    "title": "The vacuum Bell correlation of the massive free scalar field attains the classical bound for bounded regions beyond a finite separation",
    "subject": "Mathematical physics",
    "announced": "2026-10-23",
@@ -25345,6 +25359,8 @@
   {
    "id": "PSI03",
    "kind": "special",
+   "source": "psi",
+   "source_label": "PSI",
    "title": "The optimal CGLMP measurements on maximally entangled states",
    "subject": "Mathematical physics",
    "announced": "2026-10-23",
@@ -25377,6 +25393,8 @@
   {
    "id": "PSI04",
    "kind": "special",
+   "source": "psi",
+   "source_label": "PSI",
    "title": "Entanglement Breaking after 2(d−1) PPT Maps",
    "subject": "Mathematical physics",
    "announced": "2026-10-23",
@@ -25410,6 +25428,8 @@
   {
    "id": "PSI05",
    "kind": "special",
+   "source": "psi",
+   "source_label": "PSI",
    "title": "An extensibly causal quantum process with no purification",
    "subject": "Mathematical physics",
    "announced": "2026-10-23",
@@ -25442,6 +25462,8 @@
   {
    "id": "AX02",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "No zeros past 31/32 for the Dedekind zeta function of every number field",
    "subject": "Number theory",
    "announced": "2026-10-12",
@@ -25473,6 +25495,8 @@
   {
    "id": "AX03",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "The Huang–Jiang–Oblomkov conjecture: Rogers–Ramanujan identities from X^a = Y^b",
    "subject": "Combinatorics",
    "announced": "2026-09-17",
@@ -25504,6 +25528,8 @@
   {
    "id": "AX04",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "Explicit positive lower density for the Collatz conjecture",
    "subject": "Number theory",
    "announced": "2026-10-14",
@@ -25535,6 +25561,8 @@
   {
    "id": "AX05",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "The Lyons–White conjecture: rate-monotonicity of random walks on dihedral groups",
    "subject": "Probability and statistical mechanics",
    "announced": "2026-08-27",
@@ -25568,6 +25596,8 @@
   {
    "id": "AX06",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "The Stacks Project, formalized in Lean",
    "subject": "Algebraic and complex geometry",
    "announced": "2026-11-04",
@@ -25597,6 +25627,8 @@
   {
    "id": "AN02",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "More than two thirds of the zeta zeros are simple and on the critical line",
    "subject": "Number theory",
    "announced": "2026-08-10",
@@ -25635,6 +25667,8 @@
   {
    "id": "AN03",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "A 2^o(n) time algorithm for 3-SAT",
    "subject": "Theoretical computer science",
    "announced": "2026-10-26",
@@ -25667,6 +25701,8 @@
   {
    "id": "AX07",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "The Weil conjectures formalized in Lean",
    "subject": "Algebraic and complex geometry",
    "announced": "2026-11-06",
@@ -25696,6 +25732,8 @@
   {
    "id": "PSI06",
    "kind": "special",
+   "source": "psi",
+   "source_label": "PSI",
    "title": "A proof of the Aaronson–Ambainis conjecture",
    "subject": "Theoretical computer science",
    "announced": "2026-11-06",
@@ -25729,6 +25767,8 @@
   {
    "id": "AN04",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "Fermat’s Last Theorem in Lean in 30 hours (claimed)",
    "subject": "Number theory",
    "announced": "2026-11-09",
@@ -25757,6 +25797,8 @@
   {
    "id": "AN05",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "The spinless modular bootstrap at large central charge",
    "subject": "Mathematical physics",
    "announced": "2026-11-07",
@@ -25790,6 +25832,8 @@
   {
    "id": "AX08",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "Cluster algebras, formalized in Lean",
    "subject": "Combinatorics",
    "announced": "2026-11-10",
@@ -25819,6 +25863,8 @@
   {
    "id": "AX09",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "Faltings’ theorem (the Mordell conjecture), formalized in Lean",
    "subject": "Number theory",
    "announced": "2026-11-12",
@@ -25849,6 +25895,8 @@
   {
    "id": "AX10",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "The minimal model program in dimension at most four, formalized in Lean (OpenAI’s result 056)",
    "subject": "Algebraic and complex geometry",
    "announced": "2026-11-17",
@@ -25877,6 +25925,8 @@
   {
    "id": "AN06",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "The Riemann hypothesis and GRH for Dirichlet L-functions, claimed in Lean (Alpöge, with Claude)",
    "subject": "Number theory",
    "announced": "2026-11-20",
@@ -25919,6 +25969,8 @@
   {
    "id": "AN07",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "The Riemann hypothesis in Lean, checked: what the kernels confirm (follow-up to AN06)",
    "subject": "Number theory",
    "announced": "2026-11-20",
@@ -25957,6 +26009,8 @@
   {
    "id": "AN08",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "VP ≠ VNP over every field",
    "subject": "Theoretical computer science",
    "announced": "2026-11-23",
@@ -25989,6 +26043,8 @@
   {
    "id": "GO01",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Unconditional Integer Factorization in Time L_N[1/3, O(1)]",
    "subject": "Theoretical computer science",
    "announced": "2026-11-25",
@@ -26021,6 +26077,8 @@
   {
    "id": "GO02",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Unconditional Deterministic Subexponential Integer Factoring and Quadratic Nonresidue Construction",
    "subject": "Theoretical computer science",
    "announced": "2026-11-25",
@@ -26053,6 +26111,8 @@
   {
    "id": "GO03",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Discrete Logarithms in Finite Fields of Fixed Characteristic in Sub-Quasi-Polynomial Time",
    "subject": "Theoretical computer science",
    "announced": "2026-11-25",
@@ -26086,6 +26146,8 @@
   {
    "id": "GO04",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Breaking the Square-Root Barrier for the Log-Rank Conjecture",
    "subject": "Theoretical computer science",
    "announced": "2026-11-25",
@@ -26118,6 +26180,8 @@
   {
    "id": "GO05",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Unconditional Edge Reconstruction of Simple Graphs of Linear Density",
    "subject": "Combinatorics",
    "announced": "2026-11-25",
@@ -26152,6 +26216,8 @@
   {
    "id": "GO06",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "An Exact Polynomial-Time Algorithm for 1/5-Approximate Nash Equilibria in Bimatrix Games",
    "subject": "Theoretical computer science",
    "announced": "2026-11-25",
@@ -26184,6 +26250,8 @@
   {
    "id": "GO08",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Intractability of Approximate Correlated Equilibria in Two-Player Convex Games",
    "subject": "Theoretical computer science",
    "announced": "2026-10-30",
@@ -26218,6 +26286,8 @@
   {
    "id": "GO09",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Polynomial Dimension Dependence for Fictitious Play Convergence",
    "subject": "Theoretical computer science",
    "announced": "2026-11-24",
@@ -26252,6 +26322,8 @@
   {
    "id": "GO10",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Nearly Tight O(log log log m) Prophet Inequalities for Subadditive Combinatorial Auctions",
    "subject": "Theoretical computer science",
    "announced": "2026-11-24",
@@ -26285,6 +26357,8 @@
   {
    "id": "GO11",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Near-Quadratic Sample Compression for All VC Classes",
    "subject": "Theoretical computer science",
    "announced": "2026-11-18",
@@ -26318,6 +26392,8 @@
   {
    "id": "GO07",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Hadwiger’s Covering Conjecture in Three Dimensions",
    "subject": "Convex and metric geometry",
    "announced": "2026-11-24",
@@ -26351,6 +26427,8 @@
   {
    "id": "AN09",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs",
    "subject": "Theoretical computer science",
    "announced": "2026-10-05",
@@ -26389,6 +26467,8 @@
   {
    "id": "AX11",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields (conditional on three theorems)",
    "subject": "Number theory",
    "announced": "2026-11-29",
@@ -26424,6 +26504,8 @@
   {
    "id": "AX12",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "The Ramanujan–Petersson conjecture for holomorphic cusp forms of weight k ≥ 2 (Deligne’s theorem), formalized in Lean",
    "subject": "Number theory",
    "announced": "2026-11-29",
@@ -26453,6 +26535,8 @@
   {
    "id": "AN10",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
    "subject": "Cryptography and quantum algorithms",
    "announced": "2026-11-30",
@@ -26487,6 +26571,8 @@
   {
    "id": "AN11",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "Papers 2–4 of Anthropic’s lattice release: worst-case to average-case reductions (search SVP to SIS and LWE; a converse of the dual attack; encryption from GapSVP within Õ(n), classically)",
    "subject": "Cryptography and lattices",
    "announced": "2026-11-30",
@@ -26529,6 +26615,8 @@
   {
    "id": "AN12",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "A counterexample to the invariant subspace problem on ℓ²",
    "subject": "Operator theory and functional analysis",
    "announced": "2026-12-02",
@@ -26564,6 +26652,8 @@
   {
    "id": "AX13",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "Six LeanEval problems in Lean (Axiom Math): the Weil conjectures, Ramanujan’s τ bound, Faltings’s theorem, the Weyl bound for Dirichlet L-functions, Chowla and twin primes over F_q[T], and topological reconstruction of varieties",
    "subject": "Number theory and algebraic geometry",
    "announced": "2026-12-01",
@@ -26595,6 +26685,8 @@
   {
    "id": "AX14",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "Five LeanEval problems resting on the classification of finite simple groups (Ore, Schreier, 5-transitive groups, Nikolov–Segal, profinite rigidity of PSL(2, ℤ[ω])), formalized in Lean",
    "subject": "Group theory",
    "announced": "2026-12-01",
@@ -26627,6 +26719,8 @@
   {
    "id": "GO12",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Formal Papers and PaperLib (Google DeepMind): AI-generated Lean 4 formalizations of about 25,000 existing papers",
    "subject": "Formalization (many fields)",
    "announced": "2026-12-05",
@@ -26657,6 +26751,8 @@
   {
    "id": "AN13",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "An exotic four-sphere from monopole equations",
    "subject": "Low-dimensional topology (smooth four-manifolds)",
    "announced": "2026-12-06",
@@ -26695,6 +26791,8 @@
   {
    "id": "GO13",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2,9]",
    "subject": "Boolean functions and information theory",
    "announced": "2026-12-07",
@@ -26728,6 +26826,8 @@
   {
    "id": "AN14",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "On the Extended Riemann Hypothesis for Totally Real and CM Fields",
    "subject": "Number theory",
    "announced": "2026-11-30",
@@ -26765,6 +26865,8 @@
   {
    "id": "GO14",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Constant-Time Dynamic Dictionaries Need Randomness",
    "subject": "Theoretical computer science",
    "announced": "2026-12-09",
@@ -26798,6 +26900,8 @@
   {
    "id": "GO15",
    "kind": "special",
+   "source": "google",
+   "source_label": "Google",
    "title": "Robust Passive Quantum Memory in Three Dimensions, Part I: Thermal and Zero-Temperature Perturbative Stability",
    "subject": "Mathematical physics",
    "announced": "2026-11-16",
@@ -26832,6 +26936,8 @@
   {
    "id": "AX15",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "Existence of minimal models (Birkar–Cascini–Hacon–McKernan, Theorem 1.2), formalized in Lean",
    "subject": "Algebraic and complex geometry",
    "announced": "2026-12-21",
@@ -26859,6 +26965,8 @@
   {
    "id": "AX16",
    "kind": "special",
+   "source": "axiom",
+   "source_label": "Axiom Math",
    "title": "Schubert positivity for the inhomogeneous TASEP on a ring, with a Lean formalization",
    "subject": "Combinatorics",
    "announced": "2026-12-21",
@@ -26892,6 +27000,8 @@
   {
    "id": "AN15",
    "kind": "special",
+   "source": "anthropic",
+   "source_label": "Anthropic",
    "title": "A subexponential quantum algorithm for the supersingular endomorphism ring problem",
    "subject": "Cryptography and quantum algorithms",
    "announced": "2026-12-21",
@@ -26923,6 +27033,8 @@
   {
    "id": "S05",
    "kind": "special",
+   "source": null,
+   "source_label": "No lab, anonymous",
    "title": "Langlands reciprocity for GL(n) over number fields (anonymous Lean release)",
    "subject": "Number theory",
    "announced": "2026-12-29",
