@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven colours for the plane? OpenAI’s claimed answer to the Hadwiger–Nelson problem | AI Proved What?</title>
+<meta name="description" content="A 248-page OpenAI preprint claims that six colours never suffice for the plane, so its chromatic number is exactly seven. What is claimed for arbitrary and for measurable colourings, how the partly computer-assisted proof goes, and what the Lean covers. Not peer reviewed; not built or run by us.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/158-chromatic-number-plane-seven/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Seven colours for the plane?">
+<meta property="og:description" content="A 248-page OpenAI preprint claims that six colours never suffice for the plane, so its chromatic number is exactly seven. What is claimed for arbitrary and for measurable colourings, how the partly computer-assisted proof goes, and what the Lean covers. Not peer reviewed; not built or run by us.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/158-chromatic-number-plane-seven/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/158-chromatic-number-plane-seven/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="158: six colours fail? Seven-colour hexagons with a white circle of radius one around a blue hexagon’s centre; the circle never touches blue again.">
+<meta name="twitter:image:alt" content="158: six colours fail? Seven-colour hexagons with a white circle of radius one around a blue hexagon’s centre; the circle never touches blue again.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/" aria-current="page">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../glossary/">Glossary</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">Episode 158, new version, December 2026</p>
+<h1>Seven colours for the plane?</h1>
+<p class="subtitle">A 248-page OpenAI preprint claims that every six-colouring of the plane has two points at distance one with the same colour, so the chromatic number of the plane is exactly seven. The proof is partly computer-assisted; a Lean proof is published; nobody outside has confirmed it that we know of.</p>
+<!-- papers-note:start -->
+<p class="papers-note">Covers result 158 in OpenAI’s catalog: <a href="#papers-in-result">all 3 papers</a>. <a href="../../connections/#158">See its connections</a> to other results and the work it cites.</p>
+<!-- papers-note:end -->
+
+<div class="player" data-youtube="zqagXqol7wI" data-title="Episode 158: seven colours for the plane?">
+  <a href="https://youtu.be/zqagXqol7wI">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play Episode 158: six colours fail? Seven-colour hexagons with a white circle of radius one around a blue hexagon’s centre; the circle never touches blue again.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">7:44. English captions available. The video loads from YouTube when you press play.</p>
+<!-- versions:start -->
+<section class="versions" aria-labelledby="versions-h">
+<h2 id="versions-h">Versions of this episode</h2>
+<ol>
+  <li class="cur">Current: exactly seven, from OpenAI’s December 9 papers · shown above</li>
+  <li>September paper, latest video (October 24, 2026): five colours never suffice; six or seven · <a href="https://www.youtube.com/watch?v=TYGHsl5z3aY">Watch the previous version</a> <span class="meta">(Unlisted on YouTube)</span></li>
+  <li>Picture-first remake (October 19, 2026): the September 23 paper, six or seven · <a href="https://www.youtube.com/watch?v=QEtjS2zI6l4">Watch the previous version</a> <span class="meta">(Unlisted on YouTube)</span></li>
+  <li>Original (October 16, 2026): the September 23 paper, six or seven · <a href="https://www.youtube.com/watch?v=VmsvJiW1Sfg">Watch the previous version</a> <span class="meta">(Unlisted on YouTube)</span></li>
+</ol>
+</section>
+<!-- versions:end -->
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/zqagXqol7wI?t=0" data-t="0"><span class="t">0:00</span><span>The question</span></a></li>
+  <li><a href="https://youtu.be/zqagXqol7wI?t=110" data-t="110"><span class="t">1:50</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/zqagXqol7wI?t=225" data-t="225"><span class="t">3:45</span><span>How the proof goes</span></a></li>
+  <li><a href="https://youtu.be/zqagXqol7wI?t=411" data-t="411"><span class="t">6:51</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>Colour every point of the plane, with one rule: two points exactly one unit apart must get different colours. So draw a circle of radius one around any point, and nothing on that circle may share the colour of its centre. How few colours are enough? Seven will do. Tile the plane with small hexagons, and repeat seven colours in this pattern. Two points in the same hexagon are less than one unit apart. Two hexagons of the same colour are more than one unit apart. So no pair of the same colour lands on exactly one.</p>
+<p>Three colours are too few. Take a triangle with sides of length one: it uses up all three. Glue on a second triangle, and its far tip must repeat the colour of the first tip. Now make a copy of that shape, hinge the two at one tip, and swing until the other tips are one unit apart. Both tips match the hinge, so they match each other, and that breaks the rule. This is the Moser spindle. So the answer is at least four, and at most seven. As the paper tells it, Edward Nelson posed the problem in 1950 and found the four. John Isbell found the seven hexagon colours. It’s now called the Hadwiger–Nelson problem. The <a class="gl-term" data-gl="bound" href="../../glossary/#bound" title="A proved limit on a quantity that may be hard to pin down exactly.">lower bound</a> stayed at four until 2018, when de Grey built a finite set of points that defeats four colours.</p>
+<p>In a paper dated September, OpenAI claimed that five colours fail too. Our earlier episode covered that paper, which left the answer at six or seven. So one question remained: could six colours work? They come remarkably close. The new paper cites a tiling, reported by Parts, that colours more than 99.98% of the plane with six colours and breaks no rule. Cut the plane into 10,000 equal shares, and fewer than two stay blank. Can that last sliver ever be filled?</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>Result 158 now has a new <a class="gl-term" data-gl="companion-paper" href="../../glossary/#companion-paper" title="Within a result, the first paper OpenAI lists is labelled the main paper and the others companions: alternative proofs, supporting results or consequences.">main paper</a> from OpenAI: 248 pages, dated December 9 and released on December 31. It claims that six colours never work. However you colour the plane with six colours, some two points exactly one unit apart share a colour. The colour classes can be any sets at all, as wild as you like. Together with the hexagons, that would make the chromatic number of the plane exactly seven.</p>
+<p>If the colours are measurable, meaning that each one has a well-defined area, the paper says more. Then the bad pairs are not rare accidents. In every large enough square, at least a fixed positive share of random unit steps starts and ends on the same colour. The paper doesn’t compute that share. For scale, here is our own simple pattern of six colours. About one unit step in 150 breaks the rule. Better patterns break it far less often, but if the theorem is right, no measurable one gets to zero. For completely arbitrary colourings, the paper’s main theorem says that a bad pair exists, without saying how common they are.</p>
+<p>In the paper’s terms (Theorem 1.1, in standard set theory with the <a class="gl-term" data-gl="axiom" href="../../glossary/#axiom" title="A statement accepted without proof as a starting point.">axiom</a> of choice): the chromatic number of the Euclidean plane is seven; there is a proper Borel seven-colouring; and in every Lebesgue measurable six-colouring, the pairs of a point x and a unit direction u for which x and x + u have the same colour form a set of positive measure. So seven is also the answer for Borel and for measurable colourings.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What is not claimed</h2>
+<p>And there is something the paper doesn’t give: an example. By a compactness theorem of de Bruijn and Erdős, if the claim is right, some finite set of points must already need seven colours. But the paper says its argument gives no explicit witness or upper bound on its size. We only know that such a set must be big. The paper cites a November <a class="gl-term" data-gl="preprint" href="../../glossary/#preprint" title="A paper posted publicly before, or instead of, publication in a journal.">preprint</a> with a lower bound of 10,690 points. Its listed authors are O’Neill, Kirkby, and two AI models, Astra and Fable. Astra is OpenAI’s own model. Fable is made by Anthropic, which also makes Claude, and Claude helps make this series. A second new OpenAI paper studies how much such finite tests can reveal about measurable colourings, for any set of forbidden distances.</p>
+<p>The lower bound of 10,690 points is from <a href="https://charlesponeill.com/maths-releases/hadwiger-nelson/">a preprint of November 24, 2026</a> by Charles O’Neill, Max Kirkby, Astra and Fable. Its authors say the arguments were developed by Astra (OpenAI’s GPT-6.2 Astra), with Fable (Anthropic’s Fable 5.2) as a second model, and that the manuscript was prepared with Claude; O’Neill takes responsibility for the results. We have not checked it.</p>
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proof goes</h2>
+<p>How does the proof go? A wild colouring has no shape to hold on to. So the first step, taken from the September paper, is a trade. If any proper six-colouring exists, then there is also a measurable one that obeys the rule for almost every unit pair. It may look nothing like the original. But now it’s enough to rule out the measurable kind. Next, the paper turns it into six closed sets that cover the plane, and whose interiors never overlap. Now there are borders, and corners where several colours meet.</p>
+<p>Corners are where the trouble starts. In an idealized picture, if three colours meet at a point, all three are banned from the circle of radius one around it. The other three must cover that whole circle. With five colours, only two would be left, and that quickly fails. With six, there is still room to choose. So the paper has to sort out which corners can occur, and how the choices at one corner fit the choices at another. Much of that job goes to a computer.</p>
+<p>The geometry becomes long lists of yes-or-no rules, and programs search for any way to satisfy them. According to the paper, they show that six colours never meet at one point, and then that five never do. They also help pin down how the remaining corners link into chains. The recorded run took about twenty minutes. Beyond this part, the paper says, the proof uses no further computational checks. The chains close up into special shapes. One kind is called a wheel: a shape with the same width, one unit, in every direction. Each wheel has a centre colour, and either three or five colours around its rim. From all this, the paper builds a plane map. Then the proof splits in two: is there a wheel with five rim colours, or not?</p>
+<p>Suppose there is none. Then the paper finds two special holes, disk-shaped regions very far apart, and draws a loop around each. Along each loop it keeps a count, based on which pieces are near and which are far. Winding around the hole makes that count nonzero, and that traps the region the loop runs through: it can’t spread off to infinity, or wrap around the other hole. So the paper can wrap it in a new loop, and that one in another, switching between two halves of the six colours each time. But all these loops have to cross one fixed path between the holes. So they pile up, and where they pile up, the colours contradict each other.</p>
+<p>Now suppose there is a wheel with five rim colours. Take an icosahedron, and give opposite corners the same colour. That uses six colours, and every corner is surrounded by the other five: just like the wheel. By following the map from colour to colour, the paper builds a surface out of triangles over this icosahedron. The map is infinite, so the surface has to go on forever. But only five or ten triangles meet at each corner, and never two tens side by side. So the angles can be chosen to add up to less than a full turn at every corner. Such a surface curves like a sphere, and has to close up. It can’t be both infinite and closed. So both cases fail, and if every step is right, so do six colours.</p>
+<p>The pictures are ours and schematic, after the paper’s Section 2. The trade in the first step is Theorem 1.3 of <a href="https://github.com/openai/math/blob/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf">the September paper</a>. The last use of computation is in Section 29; <a href="https://github.com/openai/math/blob/main/preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/build/verification/README.md">the programs</a> are published with the paper.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<p>Where does this stand? It’s a preprint, just released, and not <a class="gl-term" data-gl="peer-review" href="../../glossary/#peer-review" title="Before a journal publishes a paper, the editor sends it to experts, the referees, who read it and recommend accepting, revising or rejecting it.">peer reviewed</a>. We found no outside check and no <a class="gl-term" data-gl="expert-review" href="../../glossary/#expert-review" title="Our ledger row for checking by named, independent experts outside a journal: a group such as OSVerify has reviewed the proof, or someone is publicly said to be checking it.">expert review</a> of the new proof. OpenAI also published a <a class="gl-term" data-gl="lean" href="../../glossary/#lean" title="A programming language and proof assistant: you write definitions, statements and proofs in it, and it checks every step mechanically.">Lean</a> proof, and its main statement says just what you’d hope: the chromatic number of the plane is seven, for arbitrary colourings. The Lean has its own version of the computer search. Programs write certificates while it builds, and Lean checks them. We count 775 files and about 123,000 lines, before those certificates. The finite tests paper is not covered. And we have not built or run any of it.</p>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Posted as preprints</dt>
+    <dd>OpenAI, 248 pages, dated December 9, 2026, byline “OpenAI”, with the programs for its finite checks, in github.com/openai/math; released December 31, 2026 (<a href="https://github.com/openai/math/pull/12">pull request #12</a>). A second new paper, on finite tests, has 87 pages.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No. We found no arXiv version (December 31, 2026, about 19:50 PST).</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
+    <dd>By OpenAI. <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/PlaneColoring.lean">PlaneColoring.lean</a>, adapted from Google DeepMind’s Formal Conjectures (Erdős problem 508), states that the chromatic number of the unit-distance graph of the plane is 7, for arbitrary colourings; it matches the unrestricted part of Theorem 1.1 by our reading. The Lean development also states that the bad pairs have positive outer measure in every six-colouring, measurable or not (<a href="https://github.com/openai/math/blob/main/lean/OAI/Geometry/PlaneColoring/Main.lean">Main.lean</a>, measure_monochromaticUnitPairs_pos); that is not part of the Comparator statement. The Lean has its own version of the computer search: <a href="https://github.com/openai/math/blob/main/lean/scripts/plane-coloring/README.md">Python and Rust programs</a> write certificates during the build, and Lean checks them. By our count the proof imports 775 OpenAI files, 122,695 lines, plus the files the build generates; no sorry or axiom declaration in a text search. The five-colour statement (<a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EuclideanFiveColor.lean">EuclideanFiveColor.lean</a>) is kept. The finite tests paper is <a href="https://github.com/openai/math/blob/main/lean/docs/158.md">outside the scope</a>.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Built or run by us</dt>
+    <dd>No: neither the Lean nor the paper’s own programs. The paper records a successful run of its programs in about 20 minutes.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>None found (December 31, 2026, about 19:50 PST). We looked at Hacker News, arXiv, OSVerify, Andrew Sutherland’s site and the web; <a href="https://www.erdosproblems.com/508">Erdős problem 508</a> still listed six or seven (last edited December 20, 2026). The older Lean proofs, that five colours do not suffice and seven do, have had an independent check, according to <a href="https://mathworld.wolfram.com/Hadwiger-NelsonProblem.html">MathWorld</a> (Toledo, 2026); that says nothing about six colours.</dd>
+  </div>
+</dl>
+<p class="ledger-note"><!-- last-checked:start -->Last checked December 31, 2026.<!-- last-checked:end --> The reading behind this page was done by Claude, not by a human specialist. The repository’s <a href="https://github.com/openai/math/blob/main/README.md">README</a> calls its manuscripts raw research data. This episode replaces our earlier one on the same result, made from the September paper, which claimed that five colours never suffice and left six or seven open; that video is listed under Versions.</p>
+<p>If it holds, the question Nelson asked in 1950 has its answer. The simple pattern of hexagons cannot be beaten. Seven colours are enough for the plane, and six never are.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: the hexagon colouring (hexagons of circumradius 1/2, as in the new paper) gave no same-coloured pair among 1,000,000 random pairs at distance 1, and none among 1,000,000 pairs at distances between 1 and √7/2 ≈ 1.3229, the gap the paper proves.</li>
+  <li>Ours: the Moser spindle has 11 unit pairs, no proper colouring with three colours and 384 with four; the second half is turned by 33.56 degrees.</li>
+  <li>Ours: a simple six-colour hexagon pattern (circumradius 0.5525, colours repeating with period six) has 0.658 percent of random unit steps starting and ending on the same colour, about 1 in 152 (4 million samples). It is the best of a small search, not the best known: the preprint by O’Neill and co-authors reports a pattern below 0.00041 percent.</li>
+  <li>The paper’s: the cited partial colouring covers more than 99.985698 percent of the plane with six colours, so about 1.43 in 10,000 stays blank. The mosaic in the video shows the shares only, not that tiling.</li>
+  <li>The paper’s, rebuilt by us: in the closed-surface case at most five triangles meet at ordinary corners and at most ten at the special ones, and then there are at most 72 corners. Our script rebuilds the paper’s example: 72 corners, 210 edges, 140 triangles, no two tens side by side.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/paper.pdf">The chromatic number of the Euclidean plane is seven</a> (PDF), 248 pages, December 9, 2026.</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Finite-tests-for-Euclidean-distance-colorings-December-9-2026/paper.pdf">Finite tests for Euclidean distance colorings</a> (PDF), 87 pages, December 9, 2026.</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf">The Euclidean plane is not five-colorable</a> (PDF), 62 pages, September 23, 2026.</li>
+  <li>The Lean <a href="https://github.com/openai/math/blob/main/lean/docs/158.md">scope note</a> and <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/PlaneColoring.lean">main statement</a>; <a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-158">the collection’s catalog</a> (result 158).</li>
+  <li>C. O’Neill, M. Kirkby, Astra and Fable, <a href="https://charlesponeill.com/maths-releases/hadwiger-nelson/">Six colours suffice for every unit-distance graph with at most 10,689 vertices or 245,510 edges</a>, preprint, November 24, 2026.</li>
+  <li>Background the paper cites: A. Soifer’s history of the problem; L. and W. Moser; N. G. de Bruijn and P. Erdős; A. de Grey (2018); J. Parts.</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with OpenAI.</p>
+</section>
+
+<!-- papers-list:start -->
+<section aria-labelledby="papers-in-result">
+<h2 id="papers-in-result">The 3 papers in this result</h2>
+<p class="papers-intro">OpenAI groups related papers, such as alternative proofs, supporting results and consequences, into one result; we label the first paper it lists the main paper and the others companions.</p>
+<ul class="sources papers">
+  <li><a href="https://github.com/openai/math/blob/main/preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/paper.pdf">The chromatic number of the Euclidean plane is seven</a> <span class="ptag ptag-main">main paper</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/Finite-tests-for-Euclidean-distance-colorings-December-9-2026/paper.pdf">Finite tests for Euclidean distance colorings</a> <span class="ptag">companion</span></li>
+  <li><a href="https://github.com/openai/math/blob/main/preprints/The-Euclidean-plane-is-not-five-colorable-September-23-2026/paper.pdf">The Euclidean plane is not five-colorable</a> <span class="ptag">companion</span></li>
+</ul>
+</section>
+<!-- papers-list:end -->
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question</h3>
+<p>Colour every point of the plane, with one rule: two points exactly one unit apart must get different colours. So draw a circle of radius one around any point, and nothing on that circle may share the colour of its centre. How few colours are enough? Seven will do. Tile the plane with small hexagons, and repeat seven colours in this pattern. Two points in the same hexagon are less than one unit apart. Two hexagons of the same colour are more than one unit apart. So no pair of the same colour lands on exactly one. Three colours are too few. Take a triangle with sides of length one: it uses up all three. Glue on a second triangle, and its far tip must repeat the colour of the first tip. Now make a copy of that shape, hinge the two at one tip, and swing until the other tips are one unit apart. Both tips match the hinge, so they match each other, and that breaks the rule. This is the Moser spindle. So the answer is at least four, and at most seven. As the paper tells it, Edward Nelson posed the problem in 1950 and found the four. John Isbell found the seven hexagon colours. It’s now called the Hadwiger–Nelson problem. The lower bound stayed at four until 2018, when de Grey built a finite set of points that defeats four colours. In a paper dated September, OpenAI claimed that five colours fail too. Our earlier episode covered that paper, which left the answer at six or seven. So one question remained: could six colours work? They come remarkably close. The new paper cites a tiling, reported by Parts, that colours more than 99.98% of the plane with six colours and breaks no rule. Cut the plane into 10,000 equal shares, and fewer than two stay blank. Can that last sliver ever be filled?</p>
+<h3><span class="t num">1:50</span>The claim</h3>
+<p>Result 158 now has a new main paper from OpenAI: 248 pages, dated December 9 and released on December 31. It claims that six colours never work. However you colour the plane with six colours, some two points exactly one unit apart share a colour. The colour classes can be any sets at all, as wild as you like. Together with the hexagons, that would make the chromatic number of the plane exactly seven. If the colours are measurable, meaning that each one has a well-defined area, the paper says more. Then the bad pairs are not rare accidents. In every large enough square, at least a fixed positive share of random unit steps starts and ends on the same colour. The paper doesn’t compute that share. For scale, here is our own simple pattern of six colours. About one unit step in 150 breaks the rule. Better patterns break it far less often, but if the theorem is right, no measurable one gets to zero. For completely arbitrary colourings, the paper’s main theorem says that a bad pair exists, without saying how common they are. And there is something the paper doesn’t give: an example. By a compactness theorem of de Bruijn and Erdős, if the claim is right, some finite set of points must already need seven colours. But the paper says its argument gives no explicit witness or upper bound on its size. We only know that such a set must be big. The paper cites a November preprint with a lower bound of 10,690 points. Its listed authors are O’Neill, Kirkby, and two AI models, Astra and Fable. Astra is OpenAI’s own model. Fable is made by Anthropic, which also makes Claude, and Claude helps make this series. A second new OpenAI paper studies how much such finite tests can reveal about measurable colourings, for any set of forbidden distances.</p>
+<h3><span class="t num">3:45</span>How the proof goes</h3>
+<p>How does the proof go? A wild colouring has no shape to hold on to. So the first step, taken from the September paper, is a trade. If any proper six-colouring exists, then there is also a measurable one that obeys the rule for almost every unit pair. It may look nothing like the original. But now it’s enough to rule out the measurable kind. Next, the paper turns it into six closed sets that cover the plane, and whose interiors never overlap. Now there are borders, and corners where several colours meet. Corners are where the trouble starts. In an idealized picture, if three colours meet at a point, all three are banned from the circle of radius one around it. The other three must cover that whole circle. With five colours, only two would be left, and that quickly fails. With six, there is still room to choose. So the paper has to sort out which corners can occur, and how the choices at one corner fit the choices at another. Much of that job goes to a computer. The geometry becomes long lists of yes-or-no rules, and programs search for any way to satisfy them. According to the paper, they show that six colours never meet at one point, and then that five never do. They also help pin down how the remaining corners link into chains. The recorded run took about twenty minutes. Beyond this part, the paper says, the proof uses no further computational checks. The chains close up into special shapes. One kind is called a wheel: a shape with the same width, one unit, in every direction. Each wheel has a centre colour, and either three or five colours around its rim. From all this, the paper builds a plane map. Then the proof splits in two: is there a wheel with five rim colours, or not? Suppose there is none. Then the paper finds two special holes, disk-shaped regions very far apart, and draws a loop around each. Along each loop it keeps a count, based on which pieces are near and which are far. Winding around the hole makes that count nonzero, and that traps the region the loop runs through: it can’t spread off to infinity, or wrap around the other hole. So the paper can wrap it in a new loop, and that one in another, switching between two halves of the six colours each time. But all these loops have to cross one fixed path between the holes. So they pile up, and where they pile up, the colours contradict each other. Now suppose there is a wheel with five rim colours. Take an icosahedron, and give opposite corners the same colour. That uses six colours, and every corner is surrounded by the other five: just like the wheel. By following the map from colour to colour, the paper builds a surface out of triangles over this icosahedron. The map is infinite, so the surface has to go on forever. But only five or ten triangles meet at each corner, and never two tens side by side. So the angles can be chosen to add up to less than a full turn at every corner. Such a surface curves like a sphere, and has to close up. It can’t be both infinite and closed. So both cases fail, and if every step is right, so do six colours.</p>
+<h3><span class="t num">6:51</span>Where it stands</h3>
+<p>Where does this stand? It’s a preprint, just released, and not peer reviewed. We found no outside check and no expert review of the new proof. OpenAI also published a Lean proof, and its main statement says just what you’d hope: the chromatic number of the plane is seven, for arbitrary colourings. The Lean has its own version of the computer search. Programs write certificates while it builds, and Lean checks them. We count 775 files and about 123,000 lines, before those certificates. The finite tests paper is not covered. And we have not built or run any of it. If it holds, the question Nelson asked in 1950 has its answer. The simple pattern of hexagons cannot be beaten. Seven colours are enough for the plane, and six never are.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=Episode%20158%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

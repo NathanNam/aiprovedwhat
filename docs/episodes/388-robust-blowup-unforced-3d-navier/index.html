@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Result 388: Robust blowup in unforced 3D Navier–Stokes | AI Proved What?</title>
-<meta name="description" content="Robust blowup in unforced 3D Navier–Stokes. Result 388 in OpenAI&#x27;s math release (Partial differential equations): OpenAI&#x27;s summary, the papers, and how far the proof has been checked.">
+<title>Can a fluid left alone break down? OpenAI’s claimed blowup for Navier–Stokes with no force | AI Proved What?</title>
+<meta name="description" content="Five OpenAI preprints (1,701 pages) claim that the 3D Navier–Stokes equations blow up in finite time with zero force, at every positive viscosity, for a whole ball of starting velocities. An earlier preprint by Alpöge and Buckmaster already claimed unforced blowup. Not peer reviewed; no outside check found; not built or run by us.">
 <link rel="canonical" href="https://aiprovedwhat.com/episodes/388-robust-blowup-unforced-3d-navier/">
-<meta property="og:type" content="article">
+<meta property="og:type" content="video.other">
 <meta property="og:site_name" content="AI Proved What?">
-<meta property="og:title" content="Result 388: Robust blowup in unforced 3D Navier–Stokes | AI Proved What?">
-<meta property="og:description" content="Robust blowup in unforced 3D Navier–Stokes. Result 388 in OpenAI&#x27;s math release (Partial differential equations): OpenAI&#x27;s summary, the papers, and how far the proof has been checked.">
+<meta property="og:title" content="Can a fluid left alone break down?">
+<meta property="og:description" content="Five OpenAI preprints (1,701 pages) claim that the 3D Navier–Stokes equations blow up in finite time with zero force, at every positive viscosity, for a whole ball of starting velocities. An earlier preprint by Alpöge and Buckmaster already claimed unforced blowup. Not peer reviewed; no outside check found; not built or run by us.">
 <meta property="og:url" content="https://aiprovedwhat.com/episodes/388-robust-blowup-unforced-3d-navier/">
-<meta property="og:image" content="https://aiprovedwhat.com/assets/share-card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI Proved What? New mathematics claimed by AI labs, explained and checked: 442 claims, 5 labs, 831 papers, plus an anonymous Lean release with no paper (S05). A map of OpenAI’s 386 math results, their 821 papers and the 15,368 earlier works they cite, and 57 claims outside OpenAI’s catalogue, 54 of them on one arc per lab.">
-<meta name="twitter:image:alt" content="AI Proved What? New mathematics claimed by AI labs, explained and checked: 442 claims, 5 labs, 831 papers, plus an anonymous Lean release with no paper (S05). A map of OpenAI’s 386 math results, their 821 papers and the 15,368 earlier works they cite, and 57 claims outside OpenAI’s catalogue, 54 of them on one arc per lab.">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/388-robust-blowup-unforced-3d-navier/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="388: no force, still blows up? Navier–Stokes, left alone. Nested circles, each holding a swirl and a smaller circle, with the words force = 0.">
+<meta name="twitter:image:alt" content="388: no force, still blows up? Navier–Stokes, left alone. Nested circles, each holding a swirl and a smaller circle, with the words force = 0.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1117">
-<meta name="generator" content="tools/site/build.py">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -26,7 +25,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
-<link rel="alternate" type="application/rss+xml" title="AI Proved What? updates" href="https://aiprovedwhat.com/updates/feed.xml">
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
@@ -49,40 +47,139 @@
   </nav>
 </header>
 <main id="main">
-<p class="meta">Result 388 · <a href="../../subjects/partial-differential-equations/">Partial differential equations</a></p>
-<h1 class="result-title">Robust blowup in unforced 3D Navier–Stokes</h1>
+<p class="meta">Episode 388, December 2026</p>
+<h1>Can a fluid left alone break down?</h1>
+<p class="subtitle">Five OpenAI preprints claim that the three-dimensional Navier–Stokes equations blow up in finite time with no force at all, at every positive viscosity, for a whole ball of starting velocities. An earlier preprint by Levent Alpöge and Tristan Buckmaster already claimed unforced blowup. Neither is peer reviewed.</p>
+<!-- papers-note:start -->
+<p class="papers-note">Covers result 388 in OpenAI’s catalog: <a href="#papers-in-result">all 5 papers</a>. <a href="../../connections/#388">See its connections</a> to other results and the work it cites.</p>
+<p class="papers-note">Related, beyond OpenAI’s catalogue: <a href="../../episodes/s01-navier-stokes-euler-blowup/">S01</a> (OpenAI-linked, outside its catalogue), which this result builds on.</p>
+<!-- papers-note:end -->
+
+<div class="player" data-youtube="pVCZbGM2UjE" data-title="Episode 388: can a fluid left alone break down?">
+  <a href="https://youtu.be/pVCZbGM2UjE">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play Episode 388: no force, still blows up? Navier–Stokes, left alone. Nested circles, each holding a swirl and a smaller circle, with the words force = 0.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">7:38. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=0" data-t="0"><span class="t">0:00</span><span>The question: a fluid left alone</span></a></li>
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=34" data-t="34"><span class="t">0:34</span><span>Clay’s four statements</span></a></li>
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=71" data-t="71"><span class="t">1:11</span><span>An earlier claim</span></a></li>
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=117" data-t="117"><span class="t">1:57</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=187" data-t="187"><span class="t">3:07</span><span>What it says about A, B, C and D</span></a></li>
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=233" data-t="233"><span class="t">3:53</span><span>What is not claimed</span></a></li>
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=258" data-t="258"><span class="t">4:18</span><span>How the proof goes: a cascade</span></a></li>
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=330" data-t="330"><span class="t">5:30</span><span>Correcting errors that arrive late</span></a></li>
+  <li><a href="https://youtu.be/pVCZbGM2UjE?t=390" data-t="390"><span class="t">6:30</span><span>Where it stands</span></a></li>
+</ol>
+</section>
 
 <div class="measure">
-<section aria-labelledby="summary">
-<h2 id="summary">OpenAI’s summary</h2>
-<div class="summary"><p>For every positive viscosity, finite-time blowup in the unforced Navier–Stokes equations on ℝ³ persists throughout an open ball of divergence-free H³ initial velocities centered at a smooth, compactly supported field. Moreover, the first singularity occurs at a single point, and its time and location vary continuously under perturbations of the initial velocity. At unit viscosity, one can prescribe global regularity or blowup independently at any finite set of positive multiples of a single initial velocity. For each blowup one can prescribe the time, location and any of infinitely many stable profiles that repeat up to rotation in rescaled variables.</p></div>
-<p class="attribution">Summary and paper titles from <a href="https://github.com/openai/math/blob/main/CONTENTS.md">OpenAI’s catalog</a>, used under the Apache License&nbsp;2.0.</p>
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>Stir a thick fluid, then let go. The Navier-Stokes equations say how its velocity changes. The flow carries itself along. Pressure keeps it from being squeezed. And viscosity, its internal friction, smooths it out. Now start from a perfectly smooth velocity, and apply no force at all. Does the flow stay smooth forever? Or can its speed run away to infinity, at some point, in a finite time? That is called blowup. It would not mean that real water breaks. It would mean that these equations can stop having a smooth answer.</p>
+<p>The question is one of the Clay Institute’s prize problems. The official statement, by Charles Fefferman, asks for a proof of any one of four statements. A and B say that, with no force, smoothness always lasts: A in all of space, B in a periodic box. C and D say that it can fail, for some smooth start and some smooth force. In our Special S01, OpenAI claimed C and D, using a force that drives the fluid from rest. What happens when the fluid is left alone stayed open in those papers. Now OpenAI claims an answer: blowup, in all of space, with no force.</p>
+<p>The four statements are in Charles Fefferman’s <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">official problem description</a>; ours are short forms (the full ones also ask for decay or periodicity, and for bounded energy in all of space). The forced claim is in <a href="../s01-navier-stokes-euler-blowup/">Special S01</a>.</p>
+</section>
+
+<section aria-labelledby="earlier">
+<h2 id="earlier">An earlier claim</h2>
+<p>It is not the first such claim. On November 20, 2026, Levent Alpöge, of Anthropic, and Tristan Buckmaster, of New York University, posted a <a class="gl-term" data-gl="preprint" href="../../glossary/#preprint" title="A paper posted publicly before, or instead of, publication in a journal.">preprint</a> claiming unforced blowup both in space and in the periodic box. It rests on a computer-checked certificate for a flow that repeats itself at smaller and smaller scales. They released the certificate’s data on December 31, the day OpenAI’s papers appeared, and report that their own run of the checks passed. We found no outside confirmation yet. They say they used Claude throughout. Anthropic makes Claude, which helps make this series. OpenAI’s paper cites their work, says its own argument is independent, and makes no claims of priority.</p>
+<p>Levent Alpöge and Tristan Buckmaster, <a href="https://github.com/tristanbuckmaster/navier-stokes">“Finite-time blow-up for the Navier–Stokes equations”</a>: first version November 20, 2026 (79 pages), current version December 31, 2026 (89 pages). It claims blowup with no force in all of space and in the periodic box, from a flow that repeats itself at smaller and smaller scales; the existence of that flow rests on a large computer-made certificate. The certificate’s data became public on December 31. Buckmaster <a href="https://mastodon.social/@tristanbuckmaster/117883185303731119">writes</a> that he ran the whole verification at New York University and that it passes, and that Anthropic approved the release of the data; a second verifier is unfinished. That numerical check is not part of their <a class="gl-term" data-gl="lean" href="../../glossary/#lean" title="A programming language and proof assistant: you write definitions, statements and proofs in it, and it checks every step mechanically.">Lean</a>, and the README says their patched Lean package “was not rebuilt when this repository was assembled”. In November Terence Tao <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">wrote</a> that the strategy was “broadly clear” and that more work was needed for a professionally written proof. We found no independent confirmation.</p>
+<p><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. Alpöge works at Anthropic, and the preprint says its authors used Claude throughout and thanks Anthropic for supporting the collaboration. The December version adds that Google’s Gemini was also used for some of the Lean proofs in the audit.</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim, in plain words</h2>
+<p>Result 388 is five OpenAI preprints, 1,701 pages, dated December 28. The headline theorem is in the fourth. For every positive viscosity, it says, there is a smooth starting velocity, zero outside a bounded region, with a whole ball of other starting velocities around it. From every one of them, with no force, the solution breaks down in finite time. It does so at exactly one point. And when the start shifts slightly, the time and the place shift only slightly.</p>
+<p>The word to notice is ball. Picture each starting velocity as one point in an enormous space. A blowup could be like a pencil balanced on its tip, lost at the slightest nudge. Sergiu Klainerman has suggested that instability could make singularities hard to detect. Here the claim is the opposite. Nudge the start in any direction, by little enough, and it still blows up. The theorem doesn’t say how little. Alpöge and Buckmaster claim something different: near their flow, a start blows up after a correction in finitely many directions. They don’t say how many are needed.</p>
+<p>In our words, with the mathematics kept exact: Paper IV’s Theorem 1.1 says that for every viscosity ν &gt; 0 there are a smooth, compactly supported, divergence-free velocity a∗ and open balls about it, in H³ and in L^∞, such that every starting velocity in either ball has a finite maximal lifespan T and exactly one singular point z at time T. The speed is at most C(1 + 1/(√(T − t) + |x − z|)), and T and z depend Hölder continuously on the start in the uniform norm. Corollary 2.6 adds a ball in L³.</p>
+<h3>What it says about Clay’s four statements</h3>
+<p>What does this say about Clay’s four statements? Zero counts as a smooth force. So the paper says its theorem gives statement C, with force zero, and that makes statement A false. The paper makes no such claim about B, the periodic box. That one appears only in OpenAI’s Lean code and its notes, which state that B fails too, at every positive viscosity. The Alpöge and Buckmaster preprint claims both.</p>
+<p>Paper IV, page 2, says the theorem for a∗ alone implies statement (C) with zero force, “hence the negation of Statement (A)”. None of the five papers claims blowup of the Navier–Stokes equations in the periodic box (Paper III works in one, but with a modified equation). OpenAI’s Lean gets the periodic case by adding up translated copies on a large torus and rescaling.</p>
+<h3>Paper V: choosing the outcome</h3>
+<p>The fifth paper plays with strength. Take one velocity pattern, and multiply it by a few different numbers. At viscosity one, the paper claims, a pattern can be designed so that each strength does what you chose: stay smooth forever, or blow up, at a time and a place you pick. So three rising strengths could give blowup, then smoothness, then blowup again.</p>
+</section>
+
+<section aria-labelledby="not">
+<h2 id="not">What is not claimed</h2>
+<p>So what is not claimed? Not that every flow blows up. Small enough starts are known to stay smooth. Not a size for the ball, and not a statement about real fluids, where these equations are only a model. Not priority. And nobody has been awarded the prize. Clay’s rules ask for publication in a qualifying outlet, at least two years after that, and general acceptance by mathematicians.</p>
+<p>The prize conditions are in Clay’s <a href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">rules</a>, section 4. On <a href="https://www.claymath.org/navier-stokes-announcement/">September 11</a>, three days after OpenAI’s forced claim, the institute wrote, without naming a paper, that the problem “has apparently been settled” and that its process is “deliberately unhurried”. On <a href="https://www.claymath.org/news/millennium-prize-problems-update-2/">December 23</a> it wrote of “the claims that the Navier-Stokes problem has been settled” and said “The unhurried nature of the evaluation process remains valuable.” Neither announces a prize, and both came before this release. We found no Clay statement about this release.</p>
+</section>
+
+<section aria-labelledby="how">
+<h2 id="how">How the proof goes</h2>
+<p>How could a fluid do this with no outside help? By a cascade. At one scale, the flow sets up a smaller region inside itself, ready to do the same again. Make a region three times smaller, and its speed is three times larger, while its step takes nine times less time. So infinitely many steps fit into a finite time, and the energy they need shrinks at every step. Three is our choice, for the picture. The paper’s ratio is a large number it leaves unspecified. And viscosity gives no discount. In each region’s own units, friction is as strong as in the last.</p>
+<p>Each region has to prepare spin, or vorticity, for the next. Paper one shows how a motion can go out, come back, and still leave something behind. Slide each level of the fluid a tiny way, in a direction that turns with height, and a straight thread becomes a corkscrew. Slide the opposite way, and it winds in the same sense. A pause between the two lets viscosity blur away the part that would cancel, so the gain survives. Paper two goes the other way. It shows how, in a fluid without friction, a moving layer of vorticity can drive a chosen flow in the region next door.</p>
+<p>The danger is error. A small mistake in one region is magnified in the next, and again in the one after. Paper three finds a correction, in a simplified model: an unstable shear, whose pressure can push back against a disturbance. Paper four closes the loop, and there the news comes late. In its toy example, each reading is one step old, and each correction takes one more step to act. We ran that toy with errors tripling at every step. Left alone, they explode. With the paper’s rule, an error is magnified once, and then cancelled, however many steps follow.</p>
+<p>In the fluid itself, small packets of vorticity carry the readings and the corrections from one region to the next. The last part of the proof compares this plan with the true, uncut flow. It says the true flow stays close, through any number of steps, with a margin that does not shrink. That fixed margin is what leaves room for a whole ball of starting velocities, and not just one.</p>
+<p>Paper II’s theorem is about flow without viscosity, with an arbitrarily small force outside the region being driven, and Paper III’s about a modified equation in a periodic chamber with a prescribed incoming flow, where the cancellation holds in averages over time. The papers credit earlier ideas: Terence Tao’s cascade for an averaged version of the equations, and the work of Diego Córdoba and Luis Martínez-Zoroa (with Fan Zheng for a weaker viscosity) on layers that amplify the next layer.</p>
 </section>
 
 <section aria-labelledby="stands">
 <h2 id="stands">Where it stands</h2>
-<dl class="ledger ledger-auto">
+<p>Where does it stand? Five preprints in OpenAI’s repository, not <a class="gl-term" data-gl="peer-review" href="../../glossary/#peer-review" title="Before a journal publishes a paper, the editor sends it to experts, the referees, who read it and recommend accepting, revising or rejecting it.">peer reviewed</a>, and we found no <a class="gl-term" data-gl="arxiv" href="../../glossary/#arxiv" title="The free online server, run by Cornell, where most mathematics and physics preprints are posted.">arXiv</a> version. We read the introductions, the main theorems and all seven Lean statement files, not the full proofs. On the day of release we looked for outside checks and expert comment, and found none yet. OpenAI itself calls its manuscripts raw research data, and defers to mathematicians on credit.</p>
+<p>OpenAI also published Lean. One file states that A and B both fail, with force zero, at every positive viscosity. Another states the stable blowup, ball and all. By our count, the code behind the seven statement files runs to about 3,800 files and 1.6 million lines, and a text search finds no <a class="gl-term" data-gl="sorry" href="../../glossary/#sorry" title="A Lean keyword that stands in for a missing proof.">sorry</a>, Lean’s mark for a missing proof. We did not build or run it, and we found no public record that anyone outside OpenAI has.</p>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
   <div class="ledger-row is-done">
-    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
-    <dd>OpenAI, dated December 28, 2026, added to the catalogue December 31</dd>
+    <dt><span class="box" aria-hidden="true"></span>Posted as preprints</dt>
+    <dd>OpenAI, five papers (450 + 483 + 408 + 265 + 95 = 1,701 pages, dated December 28, 2026), byline “OpenAI”, no named authors, in github.com/openai/math: <a href="https://github.com/openai/math/commit/c2ab1aacf3">commit c2ab1aa</a>, merged December 31, 2026, 22:34 UTC (<a href="https://github.com/openai/math/pull/12">pull request #12</a>).</dd>
   </div>
+<!-- review-step:start -->
   <div class="ledger-row">
     <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
     <dd>Not yet</dd>
   </div>
+<!-- review-step:end -->
   <div class="ledger-row">
     <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
-    <dd>Not yet</dd>
+    <dd>No, and we found no arXiv version (December 31, 2026, about 19:50 PST).</dd>
   </div>
   <div class="ledger-row is-done">
     <dt><span class="box" aria-hidden="true"></span>Checked in Lean</dt>
-    <dd>OpenAI published a Lean proof of the main theorem (<a href="https://github.com/openai/math/blob/main/lean/docs/388.md">scope notes</a>)</dd>
+    <dd>Seven Comparator files (<a href="https://github.com/openai/math/blob/main/lean/docs/388.md">scope note</a>). <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NavierStokes.lean">NavierStokes.lean</a>, adapted from Google DeepMind’s Formal Conjectures, states that (A) and (B) fail with zero force at every positive viscosity, and (C) and (D). <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NavierStokesStableBlowup.lean">NavierStokesStableBlowup.lean</a> states stable blowup on balls in H³, L^∞ and L³; it corresponds to Paper IV’s Theorem 1.1 and Corollary 2.6. We read all seven statement files; by our reading each matches the paper’s theorem it corresponds to, and two are slightly stronger (Paper V’s Theorem 1.1, for k ≥ 3 and not only k ≥ 4; Paper II’s Theorem 1.2, with bounds asked only on the time interval itself). The statement that (B) fails corresponds to no theorem in the papers. Paper III has no statement file. The scope note lists more than the seven files state: prescribed phase, orientation and profile class (Paper V, Theorems 1.5 and 1.6) and Paper III’s pressure response have no Comparator statement. Outside check of the Lean: none found. The pull request has no description, and its one public job does not build the proofs. Not built or run by us.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert assessment of the mathematics</dt>
+    <dd>None found as of December 31, 2026, about 19:50 PST, hours after the release. Checked: Hacker News (three small posts, <a href="https://news.ycombinator.com/item?id=51139752">the largest</a> without comments), arXiv, Andrew Sutherland’s site, the Clay Institute’s site and web searches.</dd>
   </div>
 </dl>
-<p class="ledger-note">Last checked December 31, 2026.</p>
-<p><a href="../../connections/#388">See its connections</a> to other results and the work it cites.</p>
+<p class="ledger-note"><!-- last-checked:start -->Last checked December 31, 2026.<!-- last-checked:end --> The reading behind this page was done by Claude, not by a human specialist. The repository’s <a href="https://github.com/openai/math/blob/main/README.md">README</a> calls its manuscripts a form of raw research data. We read the introductions, the main theorems, parts of Paper IV and all seven Lean statement files, not the full proofs.</p>
+<p>If it holds, a fluid left entirely alone can break down in finite time, and a small enough nudge will not save it. Related: <a href="../s01-navier-stokes-euler-blowup/">S01</a>, <a href="../376-navier-stokes-computation/">376</a>.</p>
 </section>
 
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: the cascade drawn with ratio 3. Sizes 1, 1/3, 1/9; speeds 1, 3, 9; step times 1, 1/9, 1/81, which add up to 1.125; energies 1, 1/3, 1/9, which add up to 1.5. The paper’s ratio is a fixed large number n.</li>
+  <li>Ours: Paper IV’s toy example with two delays (Section 1.5), with A = 3 and made-up errors of size at most 1. Left alone the error is 216,183 at step 12; with the paper’s rule the largest is 3.02, and the formula bounds it by 4. This illustrates the idea; it checks nothing in the proof.</li>
+  <li>Ours: Paper I’s out-and-back circles, for one sample field: both directions leave the same average push, 0.7639, half the local curl (0.7639).</li>
+  <li>Ours, text only: the import closure of the seven solution modules has 3,845 files and about 1.65 million lines, plus Mathlib, all new in this release. No sorry, axiom declaration or native_decide (comments stripped).</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/paper.pdf">Robust blowup in unforced 3D Navier–Stokes I: Vorticity preparation by potential flows</a> (PDF), 450 pages (<a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-I-Vorticity-preparation-by-potential-flows-December-28-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-II-Harmonic-fields-generated-by-vortex-layers-December-28-2026/paper.pdf">Robust blowup in unforced 3D Navier–Stokes II: Harmonic fields generated by vortex layers</a> (PDF), 483 pages (<a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-II-Harmonic-fields-generated-by-vortex-layers-December-28-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-III-Pressure-feedback-in-a-viscous-shear-flow-December-28-2026/paper.pdf">Robust blowup in unforced 3D Navier–Stokes III: Pressure feedback in a viscous shear flow</a> (PDF), 408 pages (<a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-III-Pressure-feedback-in-a-viscous-shear-flow-December-28-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf">Robust blowup in unforced 3D Navier–Stokes IV: Stability of a self-sustaining cascade</a> (PDF), 265 pages (<a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/build/main.tex">LaTeX</a>).</li>
+  <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf">Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities</a> (PDF), 95 pages (<a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/build/main.tex">LaTeX</a>).</li>
+  <li>The Lean <a href="https://github.com/openai/math/blob/main/lean/docs/388.md">scope note</a> and statements: <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NavierStokes.lean">NavierStokes</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NavierStokesStableBlowup.lean">NavierStokesStableBlowup</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NavierStokesPrescribedBlowup.lean">NavierStokesPrescribedBlowup</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NavierStokesVorticityPreparation.lean">NavierStokesVorticityPreparation</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/NavierStokesViscosityPreparation.lean">NavierStokesViscosityPreparation</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EulerLocalFlows.lean">EulerLocalFlows</a>, <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/EulerHarmonicJets.lean">EulerHarmonicJets</a>; <a href="https://github.com/openai/math/blob/main/CONTENTS.md#family-388">the collection’s catalog</a> (family 388); OpenAI’s <a href="https://github.com/openai/math/blob/main/history.md#december-31-2026">history file</a>.</li>
+  <li>L. Alpöge and T. Buckmaster, <a href="https://github.com/tristanbuckmaster/navier-stokes">preprint, Lean and certificate links</a>.</li>
+  <li>Clay Mathematics Institute: <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">problem description</a> (C. Fefferman); <a href="https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf">prize rules</a>.</li>
+  <li>Background the papers cite: T. Tao (averaged Navier–Stokes, 2016); D. Córdoba, L. Martínez-Zoroa and F. Zheng; S. Klainerman.</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with OpenAI.</p>
+</section>
+
+<!-- papers-list:start -->
 <section aria-labelledby="papers-in-result">
 <h2 id="papers-in-result">The 5 papers in this result</h2>
 <p class="papers-intro">OpenAI groups related papers, such as alternative proofs, supporting results and consequences, into one result; we label the first paper it lists the main paper and the others companions.</p>
@@ -94,18 +191,38 @@
   <li><a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf">Robust blowup in unforced 3D Navier–Stokes V: Returning profiles and control across viscosities</a> <span class="ptag">companion</span></li>
 </ul>
 </section>
+<!-- papers-list:end -->
 
-<section class="coming" aria-labelledby="coming">
-<h2 id="coming">Episode coming</h2>
-<p>There’s no episode about this result yet. <a href="https://www.youtube.com/@AIProvedWhat">Subscribe on YouTube</a> to see new episodes as they come out.</p>
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question: a fluid left alone</h3>
+<p>Stir a thick fluid, then let go. The Navier-Stokes equations say how its velocity changes. The flow carries itself along. Pressure keeps it from being squeezed. And viscosity, its internal friction, smooths it out. Now start from a perfectly smooth velocity, and apply no force at all. Does the flow stay smooth forever? Or can its speed run away to infinity, at some point, in a finite time? That is called blowup. It would not mean that real water breaks. It would mean that these equations can stop having a smooth answer.</p>
+<h3><span class="t num">0:34</span>Clay’s four statements</h3>
+<p>The question is one of the Clay Institute’s prize problems. The official statement, by Charles Fefferman, asks for a proof of any one of four statements. A and B say that, with no force, smoothness always lasts: A in all of space, B in a periodic box. C and D say that it can fail, for some smooth start and some smooth force. In our Special S01, OpenAI claimed C and D, using a force that drives the fluid from rest. What happens when the fluid is left alone stayed open in those papers. Now OpenAI claims an answer: blowup, in all of space, with no force.</p>
+<h3><span class="t num">1:11</span>An earlier claim</h3>
+<p>It is not the first such claim. On November 20, 2026, Levent Alpöge, of Anthropic, and Tristan Buckmaster, of New York University, posted a preprint claiming unforced blowup both in space and in the periodic box. It rests on a computer-checked certificate for a flow that repeats itself at smaller and smaller scales. They released the certificate’s data on December 31, the day OpenAI’s papers appeared, and report that their own run of the checks passed. We found no outside confirmation yet. They say they used Claude throughout. Anthropic makes Claude, which helps make this series. OpenAI’s paper cites their work, says its own argument is independent, and makes no claims of priority.</p>
+<h3><span class="t num">1:57</span>The claim</h3>
+<p>Result 388 is five OpenAI preprints, 1,701 pages, dated December 28. The headline theorem is in the fourth. For every positive viscosity, it says, there is a smooth starting velocity, zero outside a bounded region, with a whole ball of other starting velocities around it. From every one of them, with no force, the solution breaks down in finite time. It does so at exactly one point. And when the start shifts slightly, the time and the place shift only slightly. The word to notice is ball. Picture each starting velocity as one point in an enormous space. A blowup could be like a pencil balanced on its tip, lost at the slightest nudge. Sergiu Klainerman has suggested that instability could make singularities hard to detect. Here the claim is the opposite. Nudge the start in any direction, by little enough, and it still blows up. The theorem doesn’t say how little. Alpöge and Buckmaster claim something different: near their flow, a start blows up after a correction in finitely many directions. They don’t say how many are needed.</p>
+<h3><span class="t num">3:07</span>What it says about A, B, C and D</h3>
+<p>What does this say about Clay’s four statements? Zero counts as a smooth force. So the paper says its theorem gives statement C, with force zero, and that makes statement A false. The paper makes no such claim about B, the periodic box. That one appears only in OpenAI’s Lean code and its notes, which state that B fails too, at every positive viscosity. The Alpöge and Buckmaster preprint claims both. The fifth paper plays with strength. Take one velocity pattern, and multiply it by a few different numbers. At viscosity one, the paper claims, a pattern can be designed so that each strength does what you chose: stay smooth forever, or blow up, at a time and a place you pick. So three rising strengths could give blowup, then smoothness, then blowup again.</p>
+<h3><span class="t num">3:53</span>What is not claimed</h3>
+<p>So what is not claimed? Not that every flow blows up. Small enough starts are known to stay smooth. Not a size for the ball, and not a statement about real fluids, where these equations are only a model. Not priority. And nobody has been awarded the prize. Clay’s rules ask for publication in a qualifying outlet, at least two years after that, and general acceptance by mathematicians.</p>
+<h3><span class="t num">4:18</span>How the proof goes: a cascade</h3>
+<p>How could a fluid do this with no outside help? By a cascade. At one scale, the flow sets up a smaller region inside itself, ready to do the same again. Make a region three times smaller, and its speed is three times larger, while its step takes nine times less time. So infinitely many steps fit into a finite time, and the energy they need shrinks at every step. Three is our choice, for the picture. The paper’s ratio is a large number it leaves unspecified. And viscosity gives no discount. In each region’s own units, friction is as strong as in the last. Each region has to prepare spin, or vorticity, for the next. Paper one shows how a motion can go out, come back, and still leave something behind. Slide each level of the fluid a tiny way, in a direction that turns with height, and a straight thread becomes a corkscrew. Slide the opposite way, and it winds in the same sense. A pause between the two lets viscosity blur away the part that would cancel, so the gain survives. Paper two goes the other way. It shows how, in a fluid without friction, a moving layer of vorticity can drive a chosen flow in the region next door.</p>
+<h3><span class="t num">5:30</span>Correcting errors that arrive late</h3>
+<p>The danger is error. A small mistake in one region is magnified in the next, and again in the one after. Paper three finds a correction, in a simplified model: an unstable shear, whose pressure can push back against a disturbance. Paper four closes the loop, and there the news comes late. In its toy example, each reading is one step old, and each correction takes one more step to act. We ran that toy with errors tripling at every step. Left alone, they explode. With the paper’s rule, an error is magnified once, and then cancelled, however many steps follow. In the fluid itself, small packets of vorticity carry the readings and the corrections from one region to the next. The last part of the proof compares this plan with the true, uncut flow. It says the true flow stays close, through any number of steps, with a margin that does not shrink. That fixed margin is what leaves room for a whole ball of starting velocities, and not just one.</p>
+<h3><span class="t num">6:30</span>Where it stands</h3>
+<p>Where does it stand? Five preprints in OpenAI’s repository, not peer reviewed, and we found no arXiv version. We read the introductions, the main theorems and all seven Lean statement files, not the full proofs. On the day of release we looked for outside checks and expert comment, and found none yet. OpenAI itself calls its manuscripts raw research data, and defers to mathematicians on credit. OpenAI also published Lean. One file states that A and B both fail, with force zero, at every positive viscosity. Another states the stable blowup, ball and all. By our count, the code behind the seven statement files runs to about 3,800 files and 1.6 million lines, and a text search finds no sorry, Lean’s mark for a missing proof. We did not build or run it, and we found no public record that anyone outside OpenAI has. If it holds, a fluid left entirely alone can break down in finite time, and a small enough nudge will not save it.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=Episode%20388%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
 </section>
 </div>
-
-<nav class="pager" aria-label="Other results">
-  <a class="prev" href="../387-birch-swinnerton-dyer-abelian-varieties/"><span class="dir">Previous · 387</span><span class="pt">The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields</span></a>
-  <a class="next" href="../389-arithmetic-tensor-curve/"><span class="dir">Next · 389</span><span class="pt">The arithmetic tensor curve</span></a>
-</nav>
-<p class="pager-sub"><a href="../../subjects/partial-differential-equations/">More in partial differential equations</a> · <a href="../">All results</a></p>
 </main>
 <footer class="site-foot">
   <ul class="foot-links">
