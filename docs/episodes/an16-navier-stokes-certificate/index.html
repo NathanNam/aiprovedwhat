@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a fluid break down with no force? The Alpöge–Buckmaster claim and its certificate | AI Proved What?</title>
+<meta name="description" content="Levent Alpöge (Anthropic) and Tristan Buckmaster (NYU) claim that the 3D Navier–Stokes equations blow up in finite time with no force, in space and in a periodic box. The argument rests on a computer certificate of about 1.4 TB. Not peer reviewed; no outside run found. Disclosure: Anthropic makes Claude, which helps make this series.">
+<link rel="canonical" href="https://aiprovedwhat.com/episodes/an16-navier-stokes-certificate/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AI Proved What?">
+<meta property="og:title" content="Can a fluid break down with no force?">
+<meta property="og:description" content="Levent Alpöge (Anthropic) and Tristan Buckmaster (NYU) claim that the 3D Navier–Stokes equations blow up in finite time with no force, in space and in a periodic box. The argument rests on a computer certificate of about 1.4 TB. Not peer reviewed; no outside run found. Disclosure: Anthropic makes Claude, which helps make this series.">
+<meta property="og:url" content="https://aiprovedwhat.com/episodes/an16-navier-stokes-certificate/">
+<meta property="og:image" content="https://aiprovedwhat.com/episodes/an16-navier-stokes-certificate/thumbnail.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="AN16: a fluid that copies itself? Pinwheels of spiral arms, each half the size of the last, shrinking to a point, with the words force = 0 and 1.4 terabytes to check.">
+<meta name="twitter:image:alt" content="AN16: a fluid that copies itself? Pinwheels of spiral arms, each half the size of the last, shrinking to a point, with the words force = 0 and 1.4 terabytes to check.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1117">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "169d54e4d5724e27a0a05413ba6369a2"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-head">
+  <a class="wordmark" href="../../"><svg class="mark" viewBox="194 92 413 639" aria-hidden="true" focusable="false"><path d="M 243.20 298.08 A 156.80 156.80 0 1 1 400.00 454.88 L 400.00 535.52" fill="none" stroke="currentColor" stroke-width="87.36" stroke-linecap="round"/><rect x="351.84" y="628.48" width="96.32" height="96.32" fill="var(--gold)"/></svg><span>AI Proved What?</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      <li><a href="../../episodes/">Results</a></li>
+      <li><a href="../../subjects/">Subjects</a></li>
+      <li><a href="../../labs/">Labs</a></li>
+      <li><a href="../../specials/" aria-current="page">Specials</a></li>
+      <li><a href="../../connections/">Connections</a></li>
+      <li><a href="../../updates/">Updates</a></li>
+      <li><a href="../../about/">About</a></li>
+      <li><a href="../../glossary/">Glossary</a></li>
+      <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<p class="meta">AN16 (Specials), January 2027</p>
+<h1>Can a fluid break down with no force?</h1>
+<p class="subtitle">Levent Alpöge and Tristan Buckmaster claim that the three-dimensional Navier–Stokes equations blow up in finite time with no force, in all of space and in a periodic box. The argument rests on a computer certificate of about 1.4 terabytes. It is not peer reviewed, and we found no outside run of the check.</p>
+<p class="disclosure"><strong>Disclosure.</strong> Anthropic makes Claude, which helps make this series. Alpöge works at Anthropic, which the paper thanks for supporting the collaboration and which, Buckmaster says, approved the release of the data. The authors say they used Claude throughout. We hold this claim to the same standard as OpenAI’s in <a href="../388-robust-blowup-unforced-3d-navier/">episode 388</a>.</p>
+
+<div class="player" data-youtube="Wkq_oa7dYD0" data-title="AN16: can a fluid break down with no force?">
+  <a href="https://youtu.be/Wkq_oa7dYD0">
+    <img src="thumbnail.jpg" width="1280" height="720" alt="Play AN16: a fluid that copies itself? Pinwheels of spiral arms, each half the size of the last, shrinking to a point, with the words force = 0 and 1.4 terabytes to check.">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</div>
+<p class="player-caption">8:09. English captions available. The video loads from YouTube when you press play.</p>
+
+<section aria-labelledby="chapters">
+<h2 id="chapters">Chapters</h2>
+<ol class="chapters">
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=0" data-t="0"><span class="t">0:00</span><span>The question: a flow that copies itself</span></a></li>
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=70" data-t="70"><span class="t">1:10</span><span>The claim</span></a></li>
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=103" data-t="103"><span class="t">1:43</span><span>Found by a computer is not proved</span></a></li>
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=157" data-t="157"><span class="t">2:37</span><span>What a certificate does</span></a></li>
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=231" data-t="231"><span class="t">3:51</span><span>What rests on what</span></a></li>
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=337" data-t="337"><span class="t">5:37</span><span>Outside checks</span></a></li>
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=383" data-t="383"><span class="t">6:23</span><span>Compared with OpenAI’s claim</span></a></li>
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=422" data-t="422"><span class="t">7:02</span><span>The order of events</span></a></li>
+  <li><a href="https://youtu.be/Wkq_oa7dYD0?t=455" data-t="455"><span class="t">7:35</span><span>Where it stands</span></a></li>
+</ol>
+</section>
+
+<div class="measure">
+<section aria-labelledby="question">
+<h2 id="question">The question</h2>
+<p>Picture a swirl in a fluid that copies itself. After a moment the same pattern is back, only smaller and faster. Then again, smaller and faster still. Say each copy is half the size. By the scaling of the equations of fluid motion, the fluid then moves twice as fast, and each copy needs only a quarter of the time. So infinitely many copies fit into a finite time. At the end of it, at one point, the speed has run away to infinity. Can a solution of the Navier-Stokes equations really do this, with no force pushing it?</p>
+</section>
+
+<section aria-labelledby="claim">
+<h2 id="claim">The claim</h2>
+<p>Clay’s prize problem asks for a proof of any one of four statements. A and B say that, with no force, a smooth start stays smooth forever: A in all of space, B in a periodic box. C and D say that this can fail, for some smooth start and some smooth force. The paper claims a smooth start in space, zero outside a bounded region, and another one in the box, and says that both blow up in finite time with no force, at any viscosity. In its words, this <a class="gl-term" data-gl="disproof" href="../../glossary/#disproof" title="A proof that a statement is false.">disproves</a> A and B, and hence proves C and D.</p>
+<p>The paper is <a href="https://github.com/tristanbuckmaster/navier-stokes">“Finite-time blow-up for the Navier–Stokes equations”</a>. The four statements are in Charles Fefferman’s <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">official problem description</a>; ours are short forms (the full ones also ask for decay or periodicity, and for bounded energy in all of space). The paper’s words: this “disproves the statements (A) and (B)” “and hence proves the statements (C) and (D)”. It works at viscosity one and gets every other viscosity by rescaling. Nobody has been awarded the prize.</p>
+<p>Who did what, in the paper’s words: “We used Anthropic models (Claude) throughout this work; Google’s Gemini models were also used for some of the Lean proofs” in the audit of the program. The authors thank Anthropic for supporting the collaboration. Buckmaster <a href="https://mastodon.social/@tristanbuckmaster/117883185303731119">writes</a> that Anthropic approved the release of the profile on December 16 and of the remaining data on December 27. The checking program was written by Alpöge.</p>
+</section>
+
+<section aria-labelledby="found">
+<h2 id="found">Found by a computer is not proved</h2>
+<p>The argument begins with a search. A computer looked for a flow that repeats itself at smaller and smaller scales, using ordinary rounded arithmetic. What it found is a column of spin, with nineteen spiral arms above a plane and nineteen below, turning opposite ways. From the period the paper gives, we worked out the ratio. In every cycle the pattern shrinks to about five sixths of its size, and the time left shrinks to about seven tenths. But this flow solves the equations only approximately.</p>
+<p>And almost is not enough. Here is a small example of ours. Take x squared, minus two x, plus 1.0001. At x equals one, it is almost zero. Yet it never reaches zero, for any real number. So a tiny error does not prove that a true solution is nearby. That a computer found something is a clue, not a proof.</p>
+<p>Now another equation: x cubed, plus x, minus one. This time, compute with ranges instead of single numbers. Every range is rounded outward, so it is sure to contain the exact value. At 0.682, the answer is surely below zero. At 0.683, it is surely above. The curve has no gaps, so somewhere in between there is a true solution, even though we never wrote it down. Those two numbers, with their ranges, are a tiny certificate. That is what it means for a computer to check something.</p>
+<p>The paper’s certificate does this job for a whole flow. It works differently, not by a change of sign. It is a family of approximate flows, with extra data that control how much an error can grow. If a long list of inequalities holds, the paper argues, the error stays under control, and by its Theorem 7.1 a true self-repeating flow exists close by. Then Theorem 1.1 turns any such flow into a blowup from a smooth start, in space and in the box. Computer-assisted proofs of this kind have been used before. Chen and Hou used one for a fluid without viscosity, in a region with a boundary.</p>
+</section>
+
+<section aria-labelledby="rests">
+<h2 id="rests">What rests on what</h2>
+<p>So what rests on what? There are three parts. The written paper argues that such a certificate gives a blowup. But two of its steps are proved only in <a class="gl-term" data-gl="lean" href="../../glossary/#lean" title="A programming language and proof assistant: you write definitions, statements and proofs in it, and it checks every step mechanically.">Lean</a>. The Lean code checks statements that begin with if. If some data meet fifteen listed conditions, then the equations break down, in space and in the box. No Lean theorem here says outright that they break down. The Lean contains no data. That this particular certificate meets the conditions is left to the third part: a separate program, outside Lean.</p>
+<p>The data take up about 1.4 terabytes. The program runs on graphics cards. The authors report a complete run at New York University, on eight cards, that ended with the word pass. They also published an audit of its rounding errors, partly in Lean. The audit itself says it is not an end-to-end formal proof. It lists what it assumes about the hardware and the software. And it says that no Lean theorem links a successful run to the formal conditions. That link, it says, is an argument on paper.</p>
+<p>A second program, written in Julia, is unfinished. On January 1 its page said that 556 of 866 conditions were proved, that this count doesn’t measure the work left, and that no conclusion should be based on it. Its code is not public yet. And it is written by Buckmaster himself, not by an outsider. The paper’s own files also say that the last patched version of the Lean package was not rebuilt when it was posted. Two outside accounts have since reported building it without errors, and one of them also ran the authors’ comparison checks. We have not confirmed that, and it doesn’t cover the certificate.</p>
+<p>Most of the fifteen conditions are not single numerical checks. They are bounds that must hold over continuous ranges, which the program covers with many interval computations. The Lean shows what follows from them, not that any data meet them. Its conclusion is that some smooth start has no smooth solution for all time; it gives no time or rate. The two steps proved only in Lean are Propositions B.1 and B.4. The Lean follows an earlier version of the argument, and its form of Theorem 7.1 gives only a weak solution of the profile equations.</p>
+<p>The <a href="https://github.com/tristanbuckmaster/navier-stokes-certificate-audit">audit</a>: “no Lean theorem says that a successful run implies the formal condition”.</p>
+</section>
+
+<section aria-labelledby="stands">
+<h2 id="stands">Where it stands</h2>
+<p>What about everyone else? On the code page, readers have raised questions. One reader points out that eight of the Lean theorems are on no <a class="gl-term" data-gl="comparator" href="../../glossary/#comparator" title="A checking tool from the Lean community.">comparator</a> list, the lists that tell a checking tool what to compare, and that the readable file with the fifteen conditions isn’t compared either. The same reader says that some conditions are written out only in the Lean, not in the paper. The authors’ own texts confirm the eight theorems and the unwritten conditions. On January 1 we found no reply there from the authors. We also found no completed run by anyone else, one day after the data came out. In November, before the data came out, Terence Tao wrote of the first version that the strategy was broadly clear, but that more work was needed for a proper, professionally written proof.</p>
+<p>The two questions are <a href="https://github.com/tristanbuckmaster/navier-stokes/issues/26">issue 26</a> and <a href="https://github.com/tristanbuckmaster/navier-stokes/issues/29">issue 29</a>. We checked them against the files: the comparator for the main theorem uses a short file that takes its definitions from the library itself, so the readable file with the fifteen conditions is not compared by machine.</p>
+<dl class="ledger">
+<!-- ledger-boxes: drawn by tools/site/build.py from the record -->
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Posted as a preprint</dt>
+    <dd>On GitHub: first version <a href="https://github.com/tristanbuckmaster/navier-stokes/commit/b86ec358">November 20, 2026</a> (79 pages), current version <a href="https://github.com/tristanbuckmaster/navier-stokes/commit/bde3c3d8">January 1, 2027</a> (89 pages). The January version adds one sentence of thanks to the version of December 31; we found no other change in the text.</dd>
+  </div>
+<!-- review-step:start -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Under expert review</dt>
+    <dd>Not yet</dd>
+  </div>
+<!-- review-step:end -->
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Peer reviewed</dt>
+    <dd>No, and we found no arXiv version (January 2, 2027, 00:40 UTC).</dd>
+  </div>
+  <div class="ledger-row is-done">
+    <dt><span class="box" aria-hidden="true"></span>Certificate data and program published</dt>
+    <dd>December 31, 2026: 1.36 terabytes in 80,670 files, and the program that checks them (153 source files). We did not download the data or run the program.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Outside run of the program</dt>
+    <dd>None found, one day after the data came out. The README estimates 35 to 40 hours on a machine with eight cards, and about 80 terabytes of disk. It reports the authors’ own run on eight graphics cards, which “ended with PASS”; the audit says that several starts of the program filled one output folder. Their second program, in <a href="https://github.com/tristanbuckmaster/navier-stokes-certificate-julia">Julia</a>, had 556 of 866 conditions when we recorded the episode on January 1, and 626 by 23:57 UTC that day. Its README says that the number “does not measure the amount of work” and that “no conclusion should be based on it”; its code is not public yet. The count rests in part on earlier versions of that program.</dd>
+  </div>
+  <div class="ledger-row is-partial">
+    <dt><span class="box" aria-hidden="true"></span>Lean</dt>
+    <dd>Conditional statements only: if a profile, a certificate or data with the listed properties exist, the equations break down. 2,257 files and about 601,000 lines behind the solution file (our count; more than a third of the files are in folders for fractional equations, which the paper does not treat; the main theorem still imports 267 of them). No sorry outside the statement files, no added axiom (text search). The README says the last patched package “was not rebuilt when this repository was assembled”. One GitHub user <a href="https://github.com/tristanbuckmaster/navier-stokes/pull/4">reports</a> a successful build (November 29) and six passing comparator runs (December 2). A second account, which says its posts are automated with human oversight, <a href="https://github.com/tristanbuckmaster/navier-stokes/pull/32">reports</a> a build of a lightly patched copy (January 1). We have not confirmed either, and did not build it ourselves. Neither covers the certificate.</dd>
+  </div>
+  <div class="ledger-row">
+    <dt><span class="box" aria-hidden="true"></span>Expert assessment</dt>
+    <dd>None of the finished argument found. On November 20, Terence Tao <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">wrote</a> of the first version that the strategy was “broadly clear” and that “more work needs to be done to create a proper, professionally written proof”. On December 22, P. K. Newton, J. D. Gibbon and K. R. Sreenivasan <a href="https://arxiv.org/abs/2612.09131">wrote</a>, before the data came out, that “the claimed result awaits independent verification”.</dd>
+  </div>
+</dl>
+<p class="ledger-note">Last checked January 2, 2027, 00:40 UTC. The reading behind this page was done by Claude, not by a human specialist. We read the main theorems, the account of the certificate, the appendix on verification, and the Lean statement files (one, on fractional equations, only in part), not the full proofs. We did not download the data, run the program, or build the Lean.</p>
+</section>
+
+<section aria-labelledby="compare">
+<h2 id="compare">Beside OpenAI’s claim</h2>
+<p>How does this compare with OpenAI’s claim? The headline is the same: blowup with no force. The methods differ. OpenAI’s papers describe a cascade, where each region of fluid builds the next, and they use no numerical certificate. They claim that a whole ball of starts blows up. Here, a nearby start blows up after a correction in finitely many directions, and the paper doesn’t say how many. This paper claims both space and the box. OpenAI’s papers claim space, and only its Lean states the box. But OpenAI’s Lean states the breakdown outright. This Lean states it with an if.</p>
+<p>Who was first? This paper appeared on November 20. It gave a fingerprint of the certificate, but not the data. Buckmaster announced the data on December 31, at 22:04 Universal Time. OpenAI’s papers, dated December 28, went public about thirty minutes after that. The times give the order. They don’t tell us why. OpenAI’s paper cites this one, calls its own argument independent, and makes no claims of priority. This paper doesn’t mention OpenAI’s.</p>
+<p>OpenAI’s <a href="https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf">Paper IV</a>: “We make no claims of priority, insofar as this notion is applicable.” It also says: “Our argument is independent of that construction.” OpenAI’s release is <a href="https://github.com/openai/math/pull/12">pull request #12</a>. The claim itself is in <a href="../388-robust-blowup-unforced-3d-navier/">episode 388</a>; the earlier claims with a force are in <a href="../s01-navier-stokes-euler-blowup/">Special S01</a>.</p>
+</section>
+
+<section aria-labelledby="numbers">
+<h2 id="numbers">The numbers in the video</h2>
+<ul class="sources">
+  <li>Ours: a pattern that halves at every step. Speeds 1, 2, 4; step times 1, 1/4, 1/16, which add up to 4/3.</li>
+  <li>Ours, from the paper’s period of about 0.36: in one cycle lengths shrink by a factor 0.835 and the time left by 0.698.</li>
+  <li>Ours: x² − 2x + 1.0001 equals (x − 1)² + 0.0001, so it is never below 0.0001.</li>
+  <li>Ours: x³ + x − 1 with four decimals, rounded outward, lies between -0.0009 and -0.0007 at 0.682 and between 0.0015 and 0.0017 at 0.683. The true solution is 0.682328….</li>
+  <li>The order of events: Buckmaster’s first post 22:04:18 UTC, OpenAI’s merge 22:34:18 UTC, 30 minutes; the pull request had been open since 22:32:43. Counted from the last push to the audit repository (22:02:14) it is 32 minutes.</li>
+  <li>The drawing with nineteen arms is a schematic of ours, after the paper’s description. It is not the computed flow.</li>
+</ul>
+</section>
+
+<section aria-labelledby="source">
+<h2 id="source">Read the source</h2>
+<ul class="sources">
+  <li>L. Alpöge and T. Buckmaster, <a href="https://github.com/tristanbuckmaster/navier-stokes">the preprint (89 pages), the Lean package, the program, and the link to the data</a>.</li>
+  <li>The authors’ <a href="https://github.com/tristanbuckmaster/navier-stokes-certificate-audit">audit of the program</a> and their unfinished <a href="https://github.com/tristanbuckmaster/navier-stokes-certificate-julia">second program in Julia</a>.</li>
+  <li>T. Buckmaster’s <a href="https://mastodon.social/@tristanbuckmaster/117883185303731119">announcement of the data</a>, December 31, 2026.</li>
+  <li>T. Tao’s <a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/">blog post</a> of November 20, 2026.</li>
+  <li>Clay Mathematics Institute: <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">problem description</a> (C. Fefferman).</li>
+  <li>Computer-assisted precedent the paper credits: J. Chen and T. Y. Hou, blowup for the Euler equations with a boundary.</li>
+</ul>
+<p>AI Proved What? is independent and not affiliated with Anthropic beyond using its product Claude.</p>
+</section>
+
+<section aria-labelledby="transcript-h">
+<h2 id="transcript-h">Transcript</h2>
+<details class="transcript">
+<summary>Read the full script</summary>
+<h3><span class="t num">0:00</span>The question: a flow that copies itself</h3>
+<p>Picture a swirl in a fluid that copies itself. After a moment the same pattern is back, only smaller and faster. Then again, smaller and faster still. Say each copy is half the size. By the scaling of the equations of fluid motion, the fluid then moves twice as fast, and each copy needs only a quarter of the time. So infinitely many copies fit into a finite time. At the end of it, at one point, the speed has run away to infinity. Can a solution of the Navier-Stokes equations really do this, with no force pushing it? This is AN16. Levent Alpöge, of Anthropic, and Tristan Buckmaster, of New York University, claim a version of this does happen. First, a disclosure. Anthropic makes Claude, which helps make this series. The paper thanks Anthropic for supporting the collaboration, and Buckmaster says it approved the release of the data. The authors say they used Claude throughout, and Google’s Gemini for some of the Lean proofs in an audit of their program. We hold this claim to the same standard as OpenAI’s, in our episode 388. It is not peer reviewed.</p>
+<h3><span class="t num">1:10</span>The claim</h3>
+<p>Clay’s prize problem asks for a proof of any one of four statements. A and B say that, with no force, a smooth start stays smooth forever: A in all of space, B in a periodic box. C and D say that this can fail, for some smooth start and some smooth force. The paper claims a smooth start in space, zero outside a bounded region, and another one in the box, and says that both blow up in finite time with no force, at any viscosity. In its words, this disproves A and B, and hence proves C and D.</p>
+<h3><span class="t num">1:43</span>Found by a computer is not proved</h3>
+<p>The argument begins with a search. A computer looked for a flow that repeats itself at smaller and smaller scales, using ordinary rounded arithmetic. What it found is a column of spin, with nineteen spiral arms above a plane and nineteen below, turning opposite ways. From the period the paper gives, we worked out the ratio. In every cycle the pattern shrinks to about five sixths of its size, and the time left shrinks to about seven tenths. But this flow solves the equations only approximately. And almost is not enough. Here is a small example of ours. Take x squared, minus two x, plus 1.0001. At x equals one, it is almost zero. Yet it never reaches zero, for any real number. So a tiny error does not prove that a true solution is nearby. That a computer found something is a clue, not a proof.</p>
+<h3><span class="t num">2:37</span>What a certificate does</h3>
+<p>Now another equation: x cubed, plus x, minus one. This time, compute with ranges instead of single numbers. Every range is rounded outward, so it is sure to contain the exact value. At 0.682, the answer is surely below zero. At 0.683, it is surely above. The curve has no gaps, so somewhere in between there is a true solution, even though we never wrote it down. Those two numbers, with their ranges, are a tiny certificate. That is what it means for a computer to check something. The paper’s certificate does this job for a whole flow. It works differently, not by a change of sign. It is a family of approximate flows, with extra data that control how much an error can grow. If a long list of inequalities holds, the paper argues, the error stays under control, and by its Theorem 7.1 a true self-repeating flow exists close by. Then Theorem 1.1 turns any such flow into a blowup from a smooth start, in space and in the box. Computer-assisted proofs of this kind have been used before. Chen and Hou used one for a fluid without viscosity, in a region with a boundary.</p>
+<h3><span class="t num">3:51</span>What rests on what</h3>
+<p>So what rests on what? There are three parts. The written paper argues that such a certificate gives a blowup. But two of its steps are proved only in Lean. The Lean code checks statements that begin with if. If some data meet fifteen listed conditions, then the equations break down, in space and in the box. No Lean theorem here says outright that they break down. The Lean contains no data. That this particular certificate meets the conditions is left to the third part: a separate program, outside Lean. The data take up about 1.4 terabytes. The program runs on graphics cards. The authors report a complete run at New York University, on eight cards, that ended with the word pass. They also published an audit of its rounding errors, partly in Lean. The audit itself says it is not an end-to-end formal proof. It lists what it assumes about the hardware and the software. And it says that no Lean theorem links a successful run to the formal conditions. That link, it says, is an argument on paper. A second program, written in Julia, is unfinished. On January 1 its page said that 556 of 866 conditions were proved, that this count doesn’t measure the work left, and that no conclusion should be based on it. Its code is not public yet. And it is written by Buckmaster himself, not by an outsider. The paper’s own files also say that the last patched version of the Lean package was not rebuilt when it was posted. Two outside accounts have since reported building it without errors, and one of them also ran the authors’ comparison checks. We have not confirmed that, and it doesn’t cover the certificate.</p>
+<h3><span class="t num">5:37</span>Outside checks</h3>
+<p>What about everyone else? On the code page, readers have raised questions. One reader points out that eight of the Lean theorems are on no comparator list, the lists that tell a checking tool what to compare, and that the readable file with the fifteen conditions isn’t compared either. The same reader says that some conditions are written out only in the Lean, not in the paper. The authors’ own texts confirm the eight theorems and the unwritten conditions. On January 1 we found no reply there from the authors. We also found no completed run by anyone else, one day after the data came out. In November, before the data came out, Terence Tao wrote of the first version that the strategy was broadly clear, but that more work was needed for a proper, professionally written proof.</p>
+<h3><span class="t num">6:23</span>Compared with OpenAI’s claim</h3>
+<p>How does this compare with OpenAI’s claim? The headline is the same: blowup with no force. The methods differ. OpenAI’s papers describe a cascade, where each region of fluid builds the next, and they use no numerical certificate. They claim that a whole ball of starts blows up. Here, a nearby start blows up after a correction in finitely many directions, and the paper doesn’t say how many. This paper claims both space and the box. OpenAI’s papers claim space, and only its Lean states the box. But OpenAI’s Lean states the breakdown outright. This Lean states it with an if.</p>
+<h3><span class="t num">7:02</span>The order of events</h3>
+<p>Who was first? This paper appeared on November 20. It gave a fingerprint of the certificate, but not the data. Buckmaster announced the data on December 31, at 22:04 Universal Time. OpenAI’s papers, dated December 28, went public about thirty minutes after that. The times give the order. They don’t tell us why. OpenAI’s paper cites this one, calls its own argument independent, and makes no claims of priority. This paper doesn’t mention OpenAI’s.</p>
+<h3><span class="t num">7:35</span>Where it stands</h3>
+<p>So where does it stand, on January 1, 2027? A preprint, with its program and its data in public. Not peer reviewed. No outside run of the program that we found. We read the main theorems, the account of the certificate, and the Lean statements. We did not download the data, run the program, or build the Lean. And nobody has been awarded the prize. If it holds, a fluid left alone can copy itself all the way down to a point, and part of the proof is a list of inequalities that only a computer could check.</p>
+</details>
+</section>
+
+<section aria-labelledby="fix">
+<h2 id="fix">Spot a mistake?</h2>
+<p>This episode simplifies on purpose, but it shouldn’t be wrong. If something is, <a href="https://github.com/NathanNam/aiprovedwhat/issues/new?title=AN16%3A%20">open an issue on GitHub</a> or leave a comment on YouTube. Corrections are noted here with a date.</p>
+</section>
+</div>
+</main>
+<footer class="site-foot">
+  <ul class="foot-links">
+    <li><a href="../../about/">About</a></li>
+    <li><a href="https://www.youtube.com/@AIProvedWhat">YouTube</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat">Source on GitHub</a></li>
+    <li><a href="https://github.com/NathanNam/aiprovedwhat/issues">Report a mistake</a></li>
+  </ul>
+  <p>AI Proved What? is an independent project. It is not affiliated with, sponsored by, or endorsed by OpenAI or any other organization whose work it covers.</p>
+  <p>AI Proved What? is made with Claude, Anthropic’s AI. Claims from Anthropic or credited to Claude (AN) are held to the same standards as every other lab’s, using only public sources.</p>
+  <p>Words and images are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a> and the site code under the MIT License. Papers belong to their authors.</p>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
