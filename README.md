@@ -1,10 +1,11 @@
 # AI Proved What?
 
+**[🌐 Visit AI Proved What?](https://aiprovedwhat.com/)**
+
 New AI mathematics, explained and checked.
 
-This repository holds the website at **aiprovedwhat.com**. Each episode explains
-one mathematical result that an AI system claims to have proved, and keeps a
-record of how far the proof has been checked. The videos live on the
+Each episode explains one mathematical result that an AI system claims to have
+proved, and keeps a record of how far the proof has been checked. The videos live on the
 [AI Proved What? YouTube channel](https://www.youtube.com/@AIProvedWhat).
 
 It covers every result in OpenAI's math catalogue (376 results in 736 papers as of
